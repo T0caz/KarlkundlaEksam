@@ -1,0 +1,24 @@
+# Sõltuvused ja build-kaustad — ei lähe Gitti
+node_modules/
+dist/
+build/
+.vite/
+
+# Saladused
+.env
+.env.*
+!.env.example
+
+# Andmebaas ja üleslaaditud failid (genereeritakse käsuga)
+*.sqlite
+*.sqlite-journal
+*.db
+moodul4/uploads/*
+!moodul4/uploads/.gitkeep
+
+# Zipid ja ajutised failid
+*.zip
+.DS_Store
+*.log
+coverage/
+.lighthouseci/
