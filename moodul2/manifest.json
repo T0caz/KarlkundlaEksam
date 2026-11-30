@@ -1,0 +1,786 @@
+[
+  {
+    "name": "hero-abyss",
+    "width": 2400,
+    "height": 1350,
+    "pngKb": 957,
+    "files": [
+      {
+        "fn": "hero-abyss-640.webp",
+        "kb": 5
+      },
+      {
+        "fn": "hero-abyss-640.avif",
+        "kb": 4
+      },
+      {
+        "fn": "hero-abyss-1024.webp",
+        "kb": 10
+      },
+      {
+        "fn": "hero-abyss-1024.avif",
+        "kb": 8
+      },
+      {
+        "fn": "hero-abyss-1600.webp",
+        "kb": 19
+      },
+      {
+        "fn": "hero-abyss-1600.avif",
+        "kb": 12
+      },
+      {
+        "fn": "hero-abyss-2400.webp",
+        "kb": 33
+      },
+      {
+        "fn": "hero-abyss-2400.avif",
+        "kb": 19
+      }
+    ]
+  },
+  {
+    "name": "exp-hobelovi-1",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 569,
+    "files": [
+      {
+        "fn": "exp-hobelovi-1-480.webp",
+        "kb": 5
+      },
+      {
+        "fn": "exp-hobelovi-1-480.avif",
+        "kb": 4
+      },
+      {
+        "fn": "exp-hobelovi-1-800.webp",
+        "kb": 9
+      },
+      {
+        "fn": "exp-hobelovi-1-800.avif",
+        "kb": 6
+      },
+      {
+        "fn": "exp-hobelovi-1-1200.webp",
+        "kb": 15
+      },
+      {
+        "fn": "exp-hobelovi-1-1200.avif",
+        "kb": 10
+      },
+      {
+        "fn": "exp-hobelovi-1-1600.webp",
+        "kb": 21
+      },
+      {
+        "fn": "exp-hobelovi-1-1600.avif",
+        "kb": 13
+      }
+    ]
+  },
+  {
+    "name": "exp-hobelovi-2",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 507,
+    "files": [
+      {
+        "fn": "exp-hobelovi-2-480.webp",
+        "kb": 5
+      },
+      {
+        "fn": "exp-hobelovi-2-480.avif",
+        "kb": 4
+      },
+      {
+        "fn": "exp-hobelovi-2-800.webp",
+        "kb": 10
+      },
+      {
+        "fn": "exp-hobelovi-2-800.avif",
+        "kb": 7
+      },
+      {
+        "fn": "exp-hobelovi-2-1200.webp",
+        "kb": 16
+      },
+      {
+        "fn": "exp-hobelovi-2-1200.avif",
+        "kb": 11
+      },
+      {
+        "fn": "exp-hobelovi-2-1600.webp",
+        "kb": 23
+      },
+      {
+        "fn": "exp-hobelovi-2-1600.avif",
+        "kb": 14
+      }
+    ]
+  },
+  {
+    "name": "exp-pohjataht-1",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 524,
+    "files": [
+      {
+        "fn": "exp-pohjataht-1-480.webp",
+        "kb": 5
+      },
+      {
+        "fn": "exp-pohjataht-1-480.avif",
+        "kb": 4
+      },
+      {
+        "fn": "exp-pohjataht-1-800.webp",
+        "kb": 12
+      },
+      {
+        "fn": "exp-pohjataht-1-800.avif",
+        "kb": 9
+      },
+      {
+        "fn": "exp-pohjataht-1-1200.webp",
+        "kb": 21
+      },
+      {
+        "fn": "exp-pohjataht-1-1200.avif",
+        "kb": 15
+      },
+      {
+        "fn": "exp-pohjataht-1-1600.webp",
+        "kb": 31
+      },
+      {
+        "fn": "exp-pohjataht-1-1600.avif",
+        "kb": 20
+      }
+    ]
+  },
+  {
+    "name": "exp-pohjataht-2",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 356,
+    "files": [
+      {
+        "fn": "exp-pohjataht-2-480.webp",
+        "kb": 4
+      },
+      {
+        "fn": "exp-pohjataht-2-480.avif",
+        "kb": 4
+      },
+      {
+        "fn": "exp-pohjataht-2-800.webp",
+        "kb": 9
+      },
+      {
+        "fn": "exp-pohjataht-2-800.avif",
+        "kb": 6
+      },
+      {
+        "fn": "exp-pohjataht-2-1200.webp",
+        "kb": 14
+      },
+      {
+        "fn": "exp-pohjataht-2-1200.avif",
+        "kb": 9
+      },
+      {
+        "fn": "exp-pohjataht-2-1600.webp",
+        "kb": 21
+      },
+      {
+        "fn": "exp-pohjataht-2-1600.avif",
+        "kb": 12
+      }
+    ]
+  },
+  {
+    "name": "exp-kuristiku-kroon-1",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 441,
+    "files": [
+      {
+        "fn": "exp-kuristiku-kroon-1-480.webp",
+        "kb": 4
+      },
+      {
+        "fn": "exp-kuristiku-kroon-1-480.avif",
+        "kb": 4
+      },
+      {
+        "fn": "exp-kuristiku-kroon-1-800.webp",
+        "kb": 9
+      },
+      {
+        "fn": "exp-kuristiku-kroon-1-800.avif",
+        "kb": 6
+      },
+      {
+        "fn": "exp-kuristiku-kroon-1-1200.webp",
+        "kb": 15
+      },
+      {
+        "fn": "exp-kuristiku-kroon-1-1200.avif",
+        "kb": 10
+      },
+      {
+        "fn": "exp-kuristiku-kroon-1-1600.webp",
+        "kb": 22
+      },
+      {
+        "fn": "exp-kuristiku-kroon-1-1600.avif",
+        "kb": 13
+      }
+    ]
+  },
+  {
+    "name": "exp-kuristiku-kroon-2",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 322,
+    "files": [
+      {
+        "fn": "exp-kuristiku-kroon-2-480.webp",
+        "kb": 5
+      },
+      {
+        "fn": "exp-kuristiku-kroon-2-480.avif",
+        "kb": 4
+      },
+      {
+        "fn": "exp-kuristiku-kroon-2-800.webp",
+        "kb": 10
+      },
+      {
+        "fn": "exp-kuristiku-kroon-2-800.avif",
+        "kb": 7
+      },
+      {
+        "fn": "exp-kuristiku-kroon-2-1200.webp",
+        "kb": 16
+      },
+      {
+        "fn": "exp-kuristiku-kroon-2-1200.avif",
+        "kb": 11
+      },
+      {
+        "fn": "exp-kuristiku-kroon-2-1600.webp",
+        "kb": 23
+      },
+      {
+        "fn": "exp-kuristiku-kroon-2-1600.avif",
+        "kb": 14
+      }
+    ]
+  },
+  {
+    "name": "exp-jaalind-1",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 568,
+    "files": [
+      {
+        "fn": "exp-jaalind-1-480.webp",
+        "kb": 4
+      },
+      {
+        "fn": "exp-jaalind-1-480.avif",
+        "kb": 3
+      },
+      {
+        "fn": "exp-jaalind-1-800.webp",
+        "kb": 8
+      },
+      {
+        "fn": "exp-jaalind-1-800.avif",
+        "kb": 6
+      },
+      {
+        "fn": "exp-jaalind-1-1200.webp",
+        "kb": 13
+      },
+      {
+        "fn": "exp-jaalind-1-1200.avif",
+        "kb": 9
+      },
+      {
+        "fn": "exp-jaalind-1-1600.webp",
+        "kb": 20
+      },
+      {
+        "fn": "exp-jaalind-1-1600.avif",
+        "kb": 12
+      }
+    ]
+  },
+  {
+    "name": "exp-jaalind-2",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 473,
+    "files": [
+      {
+        "fn": "exp-jaalind-2-480.webp",
+        "kb": 4
+      },
+      {
+        "fn": "exp-jaalind-2-480.avif",
+        "kb": 4
+      },
+      {
+        "fn": "exp-jaalind-2-800.webp",
+        "kb": 9
+      },
+      {
+        "fn": "exp-jaalind-2-800.avif",
+        "kb": 7
+      },
+      {
+        "fn": "exp-jaalind-2-1200.webp",
+        "kb": 15
+      },
+      {
+        "fn": "exp-jaalind-2-1200.avif",
+        "kb": 10
+      },
+      {
+        "fn": "exp-jaalind-2-1600.webp",
+        "kb": 21
+      },
+      {
+        "fn": "exp-jaalind-2-1600.avif",
+        "kb": 13
+      }
+    ]
+  },
+  {
+    "name": "exp-polaris-1",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 310,
+    "files": [
+      {
+        "fn": "exp-polaris-1-480.webp",
+        "kb": 4
+      },
+      {
+        "fn": "exp-polaris-1-480.avif",
+        "kb": 3
+      },
+      {
+        "fn": "exp-polaris-1-800.webp",
+        "kb": 8
+      },
+      {
+        "fn": "exp-polaris-1-800.avif",
+        "kb": 6
+      },
+      {
+        "fn": "exp-polaris-1-1200.webp",
+        "kb": 13
+      },
+      {
+        "fn": "exp-polaris-1-1200.avif",
+        "kb": 9
+      },
+      {
+        "fn": "exp-polaris-1-1600.webp",
+        "kb": 19
+      },
+      {
+        "fn": "exp-polaris-1-1600.avif",
+        "kb": 12
+      }
+    ]
+  },
+  {
+    "name": "exp-polaris-2",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 492,
+    "files": [
+      {
+        "fn": "exp-polaris-2-480.webp",
+        "kb": 9
+      },
+      {
+        "fn": "exp-polaris-2-480.avif",
+        "kb": 7
+      },
+      {
+        "fn": "exp-polaris-2-800.webp",
+        "kb": 19
+      },
+      {
+        "fn": "exp-polaris-2-800.avif",
+        "kb": 14
+      },
+      {
+        "fn": "exp-polaris-2-1200.webp",
+        "kb": 31
+      },
+      {
+        "fn": "exp-polaris-2-1200.avif",
+        "kb": 19
+      },
+      {
+        "fn": "exp-polaris-2-1600.webp",
+        "kb": 46
+      },
+      {
+        "fn": "exp-polaris-2-1600.avif",
+        "kb": 26
+      }
+    ]
+  },
+  {
+    "name": "exp-amfoorad-1",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 500,
+    "files": [
+      {
+        "fn": "exp-amfoorad-1-480.webp",
+        "kb": 5
+      },
+      {
+        "fn": "exp-amfoorad-1-480.avif",
+        "kb": 4
+      },
+      {
+        "fn": "exp-amfoorad-1-800.webp",
+        "kb": 9
+      },
+      {
+        "fn": "exp-amfoorad-1-800.avif",
+        "kb": 7
+      },
+      {
+        "fn": "exp-amfoorad-1-1200.webp",
+        "kb": 15
+      },
+      {
+        "fn": "exp-amfoorad-1-1200.avif",
+        "kb": 11
+      },
+      {
+        "fn": "exp-amfoorad-1-1600.webp",
+        "kb": 22
+      },
+      {
+        "fn": "exp-amfoorad-1-1600.avif",
+        "kb": 15
+      }
+    ]
+  },
+  {
+    "name": "exp-amfoorad-2",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 400,
+    "files": [
+      {
+        "fn": "exp-amfoorad-2-480.webp",
+        "kb": 5
+      },
+      {
+        "fn": "exp-amfoorad-2-480.avif",
+        "kb": 4
+      },
+      {
+        "fn": "exp-amfoorad-2-800.webp",
+        "kb": 10
+      },
+      {
+        "fn": "exp-amfoorad-2-800.avif",
+        "kb": 7
+      },
+      {
+        "fn": "exp-amfoorad-2-1200.webp",
+        "kb": 16
+      },
+      {
+        "fn": "exp-amfoorad-2-1200.avif",
+        "kb": 11
+      },
+      {
+        "fn": "exp-amfoorad-2-1600.webp",
+        "kb": 23
+      },
+      {
+        "fn": "exp-amfoorad-2-1600.avif",
+        "kb": 14
+      }
+    ]
+  },
+  {
+    "name": "meduus-tervitab",
+    "width": 1200,
+    "height": 1200,
+    "pngKb": 312,
+    "files": [
+      {
+        "fn": "meduus-tervitab-400.webp",
+        "kb": 37
+      },
+      {
+        "fn": "meduus-tervitab-400.avif",
+        "kb": 25
+      },
+      {
+        "fn": "meduus-tervitab-800.webp",
+        "kb": 100
+      },
+      {
+        "fn": "meduus-tervitab-800.avif",
+        "kb": 67
+      }
+    ]
+  },
+  {
+    "name": "meduus-avastaja",
+    "width": 1200,
+    "height": 1200,
+    "pngKb": 413,
+    "files": [
+      {
+        "fn": "meduus-avastaja-400.webp",
+        "kb": 42
+      },
+      {
+        "fn": "meduus-avastaja-400.avif",
+        "kb": 28
+      },
+      {
+        "fn": "meduus-avastaja-800.webp",
+        "kb": 114
+      },
+      {
+        "fn": "meduus-avastaja-800.avif",
+        "kb": 70
+      }
+    ]
+  },
+  {
+    "name": "sonar-hobelovi",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 1579,
+    "files": [
+      {
+        "fn": "sonar-hobelovi-480.webp",
+        "kb": 16
+      },
+      {
+        "fn": "sonar-hobelovi-480.avif",
+        "kb": 14
+      },
+      {
+        "fn": "sonar-hobelovi-800.webp",
+        "kb": 35
+      },
+      {
+        "fn": "sonar-hobelovi-800.avif",
+        "kb": 29
+      },
+      {
+        "fn": "sonar-hobelovi-1600.webp",
+        "kb": 84
+      },
+      {
+        "fn": "sonar-hobelovi-1600.avif",
+        "kb": 62
+      }
+    ]
+  },
+  {
+    "name": "sonar-pohjataht",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 1623,
+    "files": [
+      {
+        "fn": "sonar-pohjataht-480.webp",
+        "kb": 16
+      },
+      {
+        "fn": "sonar-pohjataht-480.avif",
+        "kb": 14
+      },
+      {
+        "fn": "sonar-pohjataht-800.webp",
+        "kb": 35
+      },
+      {
+        "fn": "sonar-pohjataht-800.avif",
+        "kb": 29
+      },
+      {
+        "fn": "sonar-pohjataht-1600.webp",
+        "kb": 84
+      },
+      {
+        "fn": "sonar-pohjataht-1600.avif",
+        "kb": 62
+      }
+    ]
+  },
+  {
+    "name": "sonar-kuristiku-kroon",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 1819,
+    "files": [
+      {
+        "fn": "sonar-kuristiku-kroon-480.webp",
+        "kb": 17
+      },
+      {
+        "fn": "sonar-kuristiku-kroon-480.avif",
+        "kb": 15
+      },
+      {
+        "fn": "sonar-kuristiku-kroon-800.webp",
+        "kb": 38
+      },
+      {
+        "fn": "sonar-kuristiku-kroon-800.avif",
+        "kb": 31
+      },
+      {
+        "fn": "sonar-kuristiku-kroon-1600.webp",
+        "kb": 94
+      },
+      {
+        "fn": "sonar-kuristiku-kroon-1600.avif",
+        "kb": 68
+      }
+    ]
+  },
+  {
+    "name": "sonar-jaalind",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 1614,
+    "files": [
+      {
+        "fn": "sonar-jaalind-480.webp",
+        "kb": 16
+      },
+      {
+        "fn": "sonar-jaalind-480.avif",
+        "kb": 14
+      },
+      {
+        "fn": "sonar-jaalind-800.webp",
+        "kb": 36
+      },
+      {
+        "fn": "sonar-jaalind-800.avif",
+        "kb": 30
+      },
+      {
+        "fn": "sonar-jaalind-1600.webp",
+        "kb": 86
+      },
+      {
+        "fn": "sonar-jaalind-1600.avif",
+        "kb": 63
+      }
+    ]
+  },
+  {
+    "name": "sonar-polaris",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 1661,
+    "files": [
+      {
+        "fn": "sonar-polaris-480.webp",
+        "kb": 16
+      },
+      {
+        "fn": "sonar-polaris-480.avif",
+        "kb": 14
+      },
+      {
+        "fn": "sonar-polaris-800.webp",
+        "kb": 35
+      },
+      {
+        "fn": "sonar-polaris-800.avif",
+        "kb": 29
+      },
+      {
+        "fn": "sonar-polaris-1600.webp",
+        "kb": 85
+      },
+      {
+        "fn": "sonar-polaris-1600.avif",
+        "kb": 62
+      }
+    ]
+  },
+  {
+    "name": "sonar-amfoorad",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 1568,
+    "files": [
+      {
+        "fn": "sonar-amfoorad-480.webp",
+        "kb": 15
+      },
+      {
+        "fn": "sonar-amfoorad-480.avif",
+        "kb": 13
+      },
+      {
+        "fn": "sonar-amfoorad-800.webp",
+        "kb": 34
+      },
+      {
+        "fn": "sonar-amfoorad-800.avif",
+        "kb": 27
+      },
+      {
+        "fn": "sonar-amfoorad-1600.webp",
+        "kb": 79
+      },
+      {
+        "fn": "sonar-amfoorad-1600.avif",
+        "kb": 58
+      }
+    ]
+  },
+  {
+    "name": "tekstuur-kontuur",
+    "width": 1600,
+    "height": 1000,
+    "pngKb": 205,
+    "files": [
+      {
+        "fn": "tekstuur-kontuur-800.webp",
+        "kb": 189
+      },
+      {
+        "fn": "tekstuur-kontuur-800.avif",
+        "kb": 219
+      },
+      {
+        "fn": "tekstuur-kontuur-1600.webp",
+        "kb": 124
+      },
+      {
+        "fn": "tekstuur-kontuur-1600.avif",
+        "kb": 64
+      }
+    ]
+  }
+]
