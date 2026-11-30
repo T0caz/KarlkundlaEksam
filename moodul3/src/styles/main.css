@@ -1,0 +1,8 @@
+/* Nautilus — peamine stiilifail.
+   Struktuur: tokenid → alus → komponendid → paigutus → lehed.
+   Vite ühendab @import'id build'i ajal üheks minimeeritud failiks. */
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './layout.css';
+@import './pages.css';

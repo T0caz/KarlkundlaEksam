@@ -22,3 +22,6 @@ moodul4/uploads/*
 *.log
 coverage/
 .lighthouseci/
+
+# Kohalikud tööriistade seaded
+.claude/
