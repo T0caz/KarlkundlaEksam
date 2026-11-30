@@ -15,7 +15,7 @@
     "setup": "npm run migrate && npm run seed",
     "dump": "node --disable-warning=ExperimentalWarning src/db/dump.js",
     "sync-assets": "node scripts/sync-assets.js",
-    "test": "node --disable-warning=ExperimentalWarning --test test/"
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
   },
   "dependencies": {
     "@picocss/pico": "^2.1.1",

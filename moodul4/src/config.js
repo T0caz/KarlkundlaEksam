@@ -26,6 +26,8 @@ export const config = {
     from: env.MAIL_FROM || 'Nautilus <no-reply@nautilus-uurimisjaam.ee>', to: env.MAIL_TO || 'info@nautilus-uurimisjaam.ee',
   },
   trustProxy: env.TRUST_PROXY === '1',
+  // https-i taga true; kohalikus Dockeris (http) saab välja lülitada: COOKIE_SECURE=0
+  cookieSecure: env.COOKIE_SECURE ? env.COOKIE_SECURE === '1' : env.NODE_ENV === 'production',
 };
 
 if (!config.sessionSecret || config.sessionSecret.length < 32) {

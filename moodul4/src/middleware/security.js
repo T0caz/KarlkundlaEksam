@@ -39,7 +39,7 @@ export function sessions() {
     resave: false,
     saveUninitialized: false,
     rolling: true,
-    cookie: { httpOnly: true, sameSite: 'lax', secure: config.isProd, maxAge: 2 * 3600e3 },
+    cookie: { httpOnly: true, sameSite: 'lax', secure: config.cookieSecure, maxAge: 2 * 3600e3 },
   });
 }
 
