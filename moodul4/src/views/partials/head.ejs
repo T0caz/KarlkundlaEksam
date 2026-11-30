@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="utf-8">
+    <title><%= title %></title>
+    <meta name="description" content="<%= typeof description !== 'undefined' ? description : 'Nautilus kaardistab maailma vrakke ja viib sind uurimisallveelaevaga nende juurde. Vaata ekspeditsioone ja toeta süvamere teadust.' %>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080B1D">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:title" content="<%= title %>">
+    <meta property="og:image" content="/img/og-image.jpg">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <% for (const f of assets.fonts) { %><link rel="preload" href="/assets/<%= f %>" as="font" type="font/woff2" crossorigin>
+    <% } %><link rel="stylesheet" href="/assets/<%= assets.css %>">
+    <script type="module" src="/assets/<%= assets.js %>"></script>
+  </head>

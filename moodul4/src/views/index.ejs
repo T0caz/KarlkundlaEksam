@@ -1,0 +1,116 @@
+<%- include('partials/top') %>
+    <main id="sisu">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__bg" data-parallax>
+          <%- T.picture('hero-abyss', { alt: '', sizes: '100vw', eager: true, priority: true, width: 2400, height: 1350 }) %>
+        </div>
+        <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="eyebrow">Süvamere uurimisjaam · vrakkide kaardistamine</p>
+            <h1 class="hero__title" id="hero-title">Sukeldu sinna, kuhu <span class="text-glow">valgus</span> ei ulatu</h1>
+            <p class="hero__lead">Nautilus kaardistab maailma vrakke ja viib sind uurimisallveelaevaga nende juurde — Läänemere galeonidest Filipiini süviku mustade suitsetajateni. Iga ekspeditsioon toetab avatud mereteadust.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary btn--lg" href="/ekspeditsioonid">Vaata ekspeditsioone<%- T.icon('arrow-right') %></a>
+              <a class="btn btn--ghost btn--lg" href="/registreeru#annetus"><%- T.icon('heart') %>Toeta uuringuid</a>
+            </div>
+          </div>
+          <ul class="hero__stats" aria-label="Nautilus numbrites">
+            <li><strong>1 247</strong><span>kaardistatud vrakki</span></li>
+            <li><strong>6 100 m</strong><span>sügavaim laskumine</span></li>
+            <li><strong>3 800+</strong><span>külalist vee all</span></li>
+            <li><strong>4,9 / 5</strong><span>osalejate hinnang</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section mission" id="missioon" aria-labelledby="mission-title">
+        <div class="container mission__grid">
+          <div class="mission__text" data-reveal>
+            <p class="eyebrow">Meie missioon</p>
+            <h2 class="section-title" id="mission-title">Iga vrakk on ajalookapsel</h2>
+            <p class="lead">Merepõhjas on üle kolme miljoni vraki ja enamikku neist pole keegi näinud. Nautilus on 2019. aastal loodud süvamere uurimisjaam, mis kaardistab vrakke sonari ja robotite abil ning avaldab kõik andmed tasuta.</p>
+            <p>Uurimistööd rahastame ekspeditsioonidega: sina saad istuda allveelaeva ja näha vrakki oma silmaga, teadlased saavad iga laskumisega uusi andmeid.</p>
+            <ul class="features">
+              <% for (const [ic, t, d] of [['sonar', 'Kaardistame', 'Mitmekiire sonar ja ROV-robotid teevad igast vrakist sentimeetri täpsusega 3D-mudeli.'], ['shield', 'Kaitseme', 'Me ei too pinnale ühtegi eset. Vrakid jäävad puutumata veealusteks mälestisteks.'], ['users', 'Kaasame', 'Iga külaline on meeskonna liige — sinu laskumise andmed lähevad avatud andmebaasi.']]) { %>
+              <li class="feature"><span class="feature__icon"><%- T.icon(ic) %></span><div><h3 class="feature__title"><%= t %></h3><p><%= d %></p></div></li>
+              <% } %>
+            </ul>
+          </div>
+          <figure class="mission__visual" data-reveal>
+            <div class="sonar-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+            <%- T.picture('meduus-tervitab', { alt: 'Nautiluse maskott meduus Medu lehvitab ja naeratab', sizes: '(min-width: 1200px) 520px, (min-width: 768px) 40vw, 80vw', width: 1200, height: 1200, cls: 'mascot-pic' }).replace('<img ', '<img class="mascot" ') %>
+            <figcaption><strong>Tere, mina olen Medu!</strong> Nautiluse maskott ja sinu giid süvamerre.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section latest" aria-labelledby="latest-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div><p class="eyebrow">Uusimad ekspeditsioonid</p><h2 class="section-title" id="latest-title">Värskelt kaardile lisatud</h2></div>
+            <a class="link-arrow" href="/ekspeditsioonid">Kõik ekspeditsioonid<%- T.icon('arrow-right') %></a>
+          </div>
+          <div class="grid-cards"><%- latest.map((e) => T.card(e, tpl)).join('') %></div>
+        </div>
+      </section>
+
+      <section class="section schedule-section" aria-labelledby="schedule-title">
+        <div class="container schedule-grid">
+          <div class="schedule-intro" data-reveal>
+            <p class="eyebrow">Ajakava ja uudised</p>
+            <h2 class="section-title" id="schedule-title">Mis toimub jaamas</h2>
+            <p>Avalikud loengud, uued 3D-mudelid ja eelseisvad laskumised. Kohad täituvad kiiresti — registreeri aegsasti.</p>
+            <a class="btn btn--ghost" href="/registreeru"><%- T.icon('calendar') %>Broneeri koht</a>
+          </div>
+          <div class="table-wrap" data-reveal>
+            <table class="schedule">
+              <caption class="sr-only">Nautiluse sündmuste ja ekspeditsioonide ajakava</caption>
+              <thead><tr><th scope="col">Kuupäev</th><th scope="col">Sündmus</th><th scope="col">Asukoht</th><th scope="col">Staatus</th></tr></thead>
+              <tbody><%- events.map(T.eventRow).join('') %></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <% if (popular.length) { %>
+      <section class="section popular" aria-labelledby="popular-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div><p class="eyebrow">Populaarseimad</p><h2 class="section-title" id="popular-title">Külaliste lemmikud</h2></div>
+            <div class="slider__controls">
+              <button class="icon-btn" type="button" data-slider-pause aria-label="Peata automaatne vahetus"><%- T.icon('pause', 'icon--pause') %><%- T.icon('play', 'icon--play') %></button>
+              <button class="icon-btn" type="button" data-slider-prev aria-label="Eelmine slaid"><%- T.icon('arrow-left') %></button>
+              <button class="icon-btn" type="button" data-slider-next aria-label="Järgmine slaid"><%- T.icon('arrow-right') %></button>
+            </div>
+          </div>
+        </div>
+        <div class="slider" data-slider aria-roledescription="karussell" aria-label="Populaarsed ekspeditsioonid">
+          <div class="slider__track" data-slider-track tabindex="0" aria-label="Slaidid, keri vasakule või paremale">
+            <%- popular.map((e, i) => T.slide(e, i, popular.length, tpl)).join('') %>
+          </div>
+          <div class="container slider__dots" role="group" aria-label="Vali slaid">
+            <% popular.forEach((e, i) => { %><button class="slider__dot" type="button" data-dot="<%= i %>" aria-label="Näita slaidi <%= i + 1 %>: <%= e.name %>"<% if (i === 0) { %> aria-current="true"<% } %>></button><% }) %>
+          </div>
+        </div>
+      </section>
+      <% } %>
+
+      <section class="section cta-section" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="cta-band" data-reveal>
+            <div class="cta-band__text">
+              <p class="eyebrow">Toeta teadust</p>
+              <h2 class="section-title" id="cta-title">Iga annetus viib meid sügavamale</h2>
+              <p>25 eurost piisab, et kaardistada sonariga üks ruutkilomeeter merepõhja. Kõik annetused lähevad otse uurimistööle ja andmed avaldame tasuta.</p>
+              <div class="hero__actions">
+                <a class="btn btn--accent btn--lg" href="/registreeru#annetus"><%- T.icon('heart') %>Anneta</a>
+                <a class="btn btn--ghost btn--lg" href="/kontakt?teema=koostoo">Koostöö ettevõtetele</a>
+              </div>
+            </div>
+            <%- T.picture('meduus-avastaja', { alt: 'Maskott Medu pealambi ja laternaga', sizes: '(min-width: 768px) 360px, 60vw', width: 1200, height: 1200, cls: 'cta-band__mascot' }) %>
+          </div>
+        </div>
+      </section>
+    </main>
+<%- include('partials/footer') %>

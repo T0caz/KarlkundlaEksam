@@ -1,0 +1,52 @@
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <img src="/logo/nautilus-big-horizontal-dark.svg" alt="Nautilus — süvamere uurimisjaam" width="260" height="58" loading="lazy">
+      <p>Kaardistame maailma vrakke ja viime uudishimulikud sinna, kuhu päikesevalgus ei ulatu. Iga ekspeditsioon toetab avatud mereteadust.</p>
+      <ul class="social" aria-label="Sotsiaalmeedia">
+        <% for (const [n, label] of [['instagram', 'Instagram'], ['youtube', 'YouTube'], ['facebook', 'Facebook']]) { %>
+        <li><a href="https://www.<%= n %>.com/" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-<%= n %>"></use></svg><span class="sr-only"><%= label %> (avaneb uues aknas)</span></a></li>
+        <% } %>
+      </ul>
+    </div>
+    <nav class="site-footer__col" aria-labelledby="footer-pages">
+      <h2 class="site-footer__title" id="footer-pages">Lehed</h2>
+      <ul>
+        <li><a href="/">Avaleht</a></li>
+        <li><a href="/ekspeditsioonid">Ekspeditsioonid</a></li>
+        <li><a href="/registreeru">Registreeru</a></li>
+        <li><a href="/registreeru#annetus">Toeta uuringuid</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer__col" aria-labelledby="footer-exp">
+      <h2 class="site-footer__title" id="footer-exp">Piirkonnad</h2>
+      <ul>
+        <% for (const [k, v] of [['laanemeri', 'Läänemeri'], ['arktika', 'Arktika'], ['vaikne', 'Vaikne ookean'], ['vahemeri', 'Vahemeri']]) { %>
+        <li><a href="/ekspeditsioonid?region=<%= k %>"><%= v %></a></li>
+        <% } %>
+      </ul>
+    </nav>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Kontakt</h2>
+      <address>
+        <p>Süvamere tee 1<br>10111 Tallinn, Eesti</p>
+        <p><a href="tel:+3726004040">+372 600 4040</a><br><a href="mailto:info@nautilus-uurimisjaam.ee">info@nautilus-uurimisjaam.ee</a></p>
+      </address>
+      <p><a class="link-arrow" href="/admin">Töötajatele: admin<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></p>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© <span data-year>2026</span> Nautilus — süvamere uurimisjaam</p>
+    <p>Illustratsioonid on AI-genereeritud (Claude) · Fondid: Unbounded, Manrope, JetBrains Mono (SIL OFL)</p>
+  </div>
+</footer>
+<div class="depth-gauge" aria-hidden="true">
+  <div class="depth-gauge__track"><span class="depth-gauge__marker" data-depth-marker></span></div>
+  <ol class="depth-gauge__zones">
+    <li>0 m<span>Päikesevöönd</span></li><li>200 m<span>Hämarusvöönd</span></li><li>1 000 m<span>Kesköövöönd</span></li>
+    <li>4 000 m<span>Kuristik</span></li><li>6 000 m<span>Süvikud</span></li><li>11 000 m</li>
+  </ol>
+</div>
+  </body>
+</html>

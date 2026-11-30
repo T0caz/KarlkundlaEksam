@@ -1,0 +1,61 @@
+<%- include('partials/top') %>
+    <main id="sisu">
+      <%- include('partials/page-hero', { crumb: 'Kontakt', eyebrow: 'Võta ühendust', heading: 'Kirjuta meile pinnale', lead: 'Küsimus ekspeditsiooni, kingituse või koostöö kohta? Meie meeskond vastab ühe tööpäeva jooksul.' }) %>
+      <section class="section section--tight" aria-label="Kontaktivorm ja andmed">
+        <div class="container contact-grid">
+          <div class="form-card">
+            <h2 class="form-card__title">Saada sõnum</h2>
+            <% if (sent) { %>
+            <div class="form-success" role="status"><%- T.icon('check') %><div><strong>Aitäh, sõnum jõudis pinnale!</strong><p>Vastame ühe tööpäeva jooksul aadressile, mille sisestasid.</p></div></div>
+            <p><a class="link-arrow" href="/kontakt">Saada uus sõnum<%- T.icon('arrow-right') %></a></p>
+            <% } else { %>
+            <p class="form-card__hint">Tärniga <span class="req" aria-hidden="true">*</span> märgitud väljad on kohustuslikud.</p>
+            <form class="form" action="/kontakt" method="post" novalidate data-form="contact" data-submit="native">
+              <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+              <%- include('partials/errors') %>
+              <div class="form__row">
+                <%- include('partials/field', { id: 'c-name', name: 'name', label: 'Nimi', required: true, attrs: 'autocomplete="name" minlength="2" maxlength="80"' }) %>
+                <%- include('partials/field', { id: 'c-email', name: 'email', label: 'E-post', type: 'email', required: true, attrs: 'autocomplete="email" maxlength="120"' }) %>
+              </div>
+              <div class="form__row">
+                <%- include('partials/field', { id: 'c-phone', name: 'phone', label: 'Telefon', type: 'tel', attrs: 'autocomplete="tel" maxlength="20" pattern="^\\+?[0-9 ]{7,20}$"' }) %>
+                <div class="field">
+                  <label for="c-topic">Teema</label>
+                  <select id="c-topic" name="topic">
+                    <% for (const [k, v] of [['uldine', 'Üldine küsimus'], ['ekspeditsioon', 'Ekspeditsioon'], ['annetus', 'Annetused ja toetus'], ['koostoo', 'Koostöö ja meedia']]) { %>
+                    <option value="<%= k %>"<% if (old.topic === k) { %> selected<% } %>><%= v %></option>
+                    <% } %>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="c-message">Sõnum <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="c-message" name="message" rows="6" required minlength="10" maxlength="2000" aria-describedby="c-message-hint c-message-err"<% if (errors.message) { %> aria-invalid="true"<% } %>><%= old.message || '' %></textarea>
+                <p class="field__hint" id="c-message-hint"><span data-counter><%= (old.message || '').length %></span> / 2000 tähemärki</p>
+                <p class="field__error" id="c-message-err" data-error><%= errors.message || '' %></p>
+              </div>
+              <div class="hp" aria-hidden="true"><label for="c-website">Ära täida seda välja</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+              <div class="field field--check">
+                <input id="c-consent" name="consent" type="checkbox" value="1" required aria-describedby="c-consent-err"<% if (old.consent) { %> checked<% } %><% if (errors.consent) { %> aria-invalid="true"<% } %>>
+                <label for="c-consent">Nõustun, et Nautilus kasutab minu andmeid ainult sellele sõnumile vastamiseks. <span class="req" aria-hidden="true">*</span></label>
+                <p class="field__error" id="c-consent-err" data-error><%= errors.consent || '' %></p>
+              </div>
+              <button class="btn btn--primary btn--lg" type="submit">Saada sõnum<%- T.icon('arrow-right') %></button>
+            </form>
+            <% } %>
+          </div>
+          <aside class="contact-info" aria-label="Kontaktandmed">
+            <ul class="info-list">
+              <% for (const [ic, t, v, href] of [['pin', 'Külastuskeskus', 'Süvamere tee 1, 10111 Tallinn'], ['phone', 'Telefon', '+372 600 4040', 'tel:+3726004040'], ['mail', 'E-post', 'info@nautilus-uurimisjaam.ee', 'mailto:info@nautilus-uurimisjaam.ee'], ['clock', 'Lahtiolekuajad', 'E–R 9.00–17.00']]) { %>
+              <li class="info-card"><span class="feature__icon"><%- T.icon(ic) %></span><div><h2 class="info-card__title"><%= t %></h2><p><% if (href) { %><a href="<%= href %>"><%= v %></a><% } else { %><%= v %><% } %></p></div></li>
+              <% } %>
+            </ul>
+            <figure class="map-card">
+              <%- T.picture('sonar-pohjataht', { alt: 'Sonarikaart Soome lahe merepõhjast, kus asub aurik Põhjatäht', sizes: '(min-width: 1200px) 520px, 92vw', widths: [480, 800] }) %>
+              <figcaption><%- T.icon('compass') %>Meie lähim vrakk asub vaid 40 km kaugusel: aurik Põhjatäht, 86 m.</figcaption>
+            </figure>
+          </aside>
+        </div>
+      </section>
+    </main>
+<%- include('partials/footer') %>
