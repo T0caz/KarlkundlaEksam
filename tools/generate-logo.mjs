@@ -223,7 +223,7 @@ fs.copyFileSync(path.join(out, 'png', 'favicon.ico'), path.join(pub, 'favicon.ic
 fs.copyFileSync(path.join(out, 'png', 'apple-touch-icon.png'), path.join(pub, 'apple-touch-icon.png'));
 fs.copyFileSync(path.join(out, 'png', 'favicon-192.png'), path.join(pub, 'icon-192.png'));
 fs.copyFileSync(path.join(out, 'png', 'favicon-512.png'), path.join(pub, 'icon-512.png'));
-for (const n of ['nautilus-medium-horizontal-dark', 'nautilus-big-vertical-dark', 'nautilus-small-dark']) {
+for (const n of ['nautilus-medium-horizontal-dark', 'nautilus-big-horizontal-dark', 'nautilus-big-vertical-dark', 'nautilus-small-dark']) {
   fs.copyFileSync(path.join(out, 'svg', `${n}.svg`), path.join(assetsLogo, `${n}.svg`));
 }
 console.log(`Valmis: ${files.length} logovarianti + favicon + kontrastitest -> ${path.relative(root, out)}`);
