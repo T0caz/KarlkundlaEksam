@@ -1,0 +1,36 @@
+{
+  "name": "nautilus-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nautilus — süvamere uurimisjaam. Moodul 4: custom back-end (Node.js, Express, SQLite).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "migrate": "node --disable-warning=ExperimentalWarning src/db/migrate.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/db/seed.js",
+    "setup": "npm run migrate && npm run seed",
+    "dump": "node --disable-warning=ExperimentalWarning src/db/dump.js",
+    "sync-assets": "node scripts/sync-assets.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/"
+  },
+  "dependencies": {
+    "@picocss/pico": "^2.1.1",
+    "bcryptjs": "^3.0.3",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.2",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
