@@ -12,6 +12,8 @@ build/
 # Andmebaas ja üleslaaditud failid (genereeritakse käsuga)
 *.sqlite
 *.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
 *.db
 moodul4/uploads/*
 !moodul4/uploads/.gitkeep
@@ -25,3 +27,6 @@ coverage/
 
 # Kohalikud tööriistade seaded
 .claude/
+
+# Pakkimise väljund
+valjund/
