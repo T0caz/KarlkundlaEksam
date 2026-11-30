@@ -1,0 +1,23 @@
+<%- include('top') %>
+<hgroup><h1>Registreerimised ja annetused</h1><p>Registreerimisvormi kaudu tulnud broneeringud ja annetused.</p></hgroup>
+<% if (!rows.length) { %><p>Registreerimisi veel pole.</p><% } else { %>
+<div class="overflow-auto">
+<table class="striped">
+  <thead><tr><th scope="col">Aeg</th><th scope="col">Nimi</th><th scope="col">Tüüp</th><th scope="col">Ekspeditsioon</th><th scope="col">Osalejad</th><th scope="col">Annetus</th><th scope="col">Kokku</th></tr></thead>
+  <tbody>
+  <% for (const r of rows) { %>
+    <tr>
+      <td><%= r.created_at %></td>
+      <td><%= r.first_name %> <%= r.last_name %><small><%= r.email %><%= r.phone ? ' · ' + r.phone : '' %></small></td>
+      <td><%= r.mode === 'donate' ? 'Annetus' : 'Registreerimine' %></td>
+      <td><%= r.expedition_name || '—' %></td>
+      <td><%= r.people || '—' %></td>
+      <td><%= T.fmtPrice(r.donation_eur) %><%= r.monthly ? ' / kuus' : '' %></td>
+      <td><%= T.fmtPrice(r.total_eur) %></td>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+</div>
+<% } %>
+<%- include('bottom') %>
