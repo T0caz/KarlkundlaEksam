@@ -1,0 +1,10 @@
+<div class="field">
+  <label for="<%= id %>"><%= label %><% if (locals.required) { %> <span class="req" aria-hidden="true">*</span><% } %></label>
+  <% if (locals.textarea) { %>
+  <textarea id="<%= id %>" name="<%= name %>" rows="<%= locals.rows || 5 %>"<%- locals.attrs ? ' ' + attrs : '' %><% if (locals.required) { %> required<% } %> aria-describedby="<%= id %>-err"<% if (errors[name]) { %> aria-invalid="true"<% } %>><%= old[name] || '' %></textarea>
+  <% } else { %>
+  <input id="<%= id %>" name="<%= name %>" type="<%= locals.type || 'text' %>" value="<%= old[name] ?? '' %>"<%- locals.attrs ? ' ' + attrs : '' %><% if (locals.required) { %> required<% } %> aria-describedby="<%= id %>-err"<% if (errors[name]) { %> aria-invalid="true"<% } %>>
+  <% } %>
+  <% if (locals.hint) { %><p class="field__hint"><%= hint %></p><% } %>
+  <p class="field__error" id="<%= id %>-err" data-error><%= errors[name] || '' %></p>
+</div>

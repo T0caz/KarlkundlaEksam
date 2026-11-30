@@ -1,0 +1,30 @@
+<a class="skip-link" href="#sisu">Liigu sisu juurde</a>
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Nautilus — avalehele">
+      <img src="/logo/nautilus-medium-horizontal-dark.svg" alt="" width="190" height="42">
+    </a>
+    <nav class="nav" id="peamenuu" aria-label="Peamenüü" data-nav>
+      <ul class="nav__list">
+        <% const nav = [['/', 'index', 'Avaleht'], ['/ekspeditsioonid', 'ekspeditsioonid', 'Ekspeditsioonid'], ['/registreeru', 'registreeru', 'Registreeru ja toeta'], ['/kontakt', 'kontakt', 'Kontakt']];
+           const active = locals.page === 'ekspeditsioon' ? 'ekspeditsioonid' : locals.page;
+           for (const [href, key, label] of nav) { %>
+        <li><a class="nav__link" href="<%= href %>"<% if (key === active) { %> aria-current="page"<% } %>><%= label %></a></li>
+        <% } %>
+      </ul>
+      <div class="nav__extra">
+        <a class="btn btn--primary btn--block" href="/registreeru">Broneeri koht</a>
+        <p class="nav__note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg>+372 600 4040 · E–R 9–17</p>
+      </div>
+    </nav>
+    <div class="site-header__actions">
+      <p class="depth-readout" aria-hidden="true"><span class="depth-readout__label">Sügavus</span><span class="depth-readout__value"><span data-depth-readout>0</span> m</span></p>
+      <a class="btn btn--primary btn--sm site-header__cta" href="/registreeru">Broneeri</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="peamenuu" data-menu-toggle>
+        <svg class="icon icon--open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+        <span class="sr-only" data-menu-label>Ava menüü</span>
+      </button>
+    </div>
+  </div>
+</header>

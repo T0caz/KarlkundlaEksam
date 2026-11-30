@@ -1,0 +1,3 @@
+<% if (Object.keys(errors).length) { %>
+<div class="form-alert" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg><p>Vormis on vigu (<%= Object.keys(errors).length %>). Paranda märgitud väljad ja saada uuesti.<% if (errors._form) { %> <%= errors._form %><% } %></p></div>
+<% } %>
