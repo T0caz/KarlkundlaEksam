@@ -1,0 +1,18 @@
+# Käivita: docker compose up --build   ->  http://localhost:3000
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DB_FILE: /app/database/nautilus.sqlite
+      COOKIE_SECURE: "0"   # kohalikult http; avalikus serveris https-iga pane "1"
+    volumes:
+      - nautilus-db:/app/database
+      - nautilus-uploads:/app/uploads
+    restart: unless-stopped
+volumes:
+  nautilus-db:
+  nautilus-uploads:
