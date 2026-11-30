@@ -1,0 +1,20 @@
+/* Nautiluse admin — Pico.css + mõned täiendused brändi värvidega */
+:root { --pico-primary: #b47dd8; --pico-primary-background: #7e40a6; --pico-primary-hover-background: #9b5bc4; --pico-font-family: 'Manrope', system-ui, sans-serif; }
+[data-theme='dark'] { --pico-background-color: #080b1d; --pico-card-background-color: #0e1330; --pico-form-element-background-color: #04050d; }
+.admin-brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; }
+.admin-brand img { height: 28px; width: auto; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.stats article { margin: 0; padding: 1rem 1.25rem; }
+.stats strong { display: block; font-size: 1.8rem; color: #3cf0b1; }
+.flash { padding: .9rem 1.1rem; border-radius: .5rem; background: rgba(60, 240, 177, .12); border: 1px solid rgba(60, 240, 177, .4); margin-bottom: 1.5rem; }
+.form-errors { padding: .9rem 1.1rem; border-radius: .5rem; background: rgba(255, 138, 155, .12); border: 1px solid rgba(255, 138, 155, .5); color: #ff8a9b; margin-bottom: 1.5rem; }
+.actions { display: flex; gap: .5rem; align-items: center; margin: 0; }
+.actions form { margin: 0; }
+.actions a, .actions button { margin: 0; padding: .35rem .75rem; font-size: .875rem; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 1rem; }
+.thumbs figure { margin: 0; width: 180px; }
+.thumbs img { border-radius: .5rem; aspect-ratio: 16/10; object-fit: cover; }
+.badge-off { color: #8c91bd; }
+td small { display: block; color: #8c91bd; }
+.wrap-text { white-space: pre-wrap; max-width: 48ch; }
+.login-card { max-width: 28rem; margin: 4rem auto; }
