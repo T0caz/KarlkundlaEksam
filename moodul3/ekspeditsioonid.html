@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="utf-8">
+    <title>Ekspeditsioonid — Nautilus süvamere uurimisjaam</title>
+    <meta name="description" content="Kõik Nautiluse vrakiekspeditsioonid: Läänemeri, Arktika, Atlandi ja Vaikne ookean, Vahemeri. Filtreeri asukoha, sügavuse ja kestuse järgi.">
+    <meta property="og:title" content="Ekspeditsioonid — Nautilus">
+    <meta property="og:description" content="Vali vrakk ja sukeldu: 62 kuni 6100 meetrit.">
+    <!-- @include head -->
+  </head>
+  <body data-page="ekspeditsioonid">
+    <!-- @include icons -->
+    <!-- @include header -->
+
+    <main id="sisu">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container page-hero__inner">
+          <nav class="breadcrumb" aria-label="Leivapuru">
+            <ol><li><a href="index.html">Avaleht</a></li><li><span aria-current="page">Ekspeditsioonid</span></li></ol>
+          </nav>
+          <p class="eyebrow">2027. aasta hooaeg</p>
+          <h1 class="page-title" id="page-title">Ekspeditsioonid</h1>
+          <p class="lead">Kuus vrakki, viis merd, 62 kuni 6100 meetrit sügavust. Vali endale sobiv laskumine — iga ekspeditsioon aitab vraki täpselt kaardile kanda.</p>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-label="Ekspeditsioonide nimekiri">
+        <div class="container">
+          <button class="btn btn--ghost filters-toggle" type="button" aria-expanded="false" aria-controls="filtrid" data-filters-toggle>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-filter"></use></svg>Filtrid ja sorteerimine
+          </button>
+          <form class="filters" id="filtrid" role="search" aria-label="Filtreeri ekspeditsioone" data-filters>
+            <div class="filters__top">
+              <div class="field field--search">
+                <label for="f-q">Otsi</label>
+                <div class="input-icon">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+                  <input id="f-q" name="q" type="search" placeholder="Vraki nimi või koht" autocomplete="off">
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-region">Asukoht</label>
+                <select id="f-region" name="region">
+                  <option value="">Kõik asukohad</option>
+                  <option value="laanemeri">Läänemeri</option>
+                  <option value="arktika">Arktika</option>
+                  <option value="atlandi">Atlandi ookean</option>
+                  <option value="vaikne">Vaikne ookean</option>
+                  <option value="vahemeri">Vahemeri</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-sort">Sorteeri</label>
+                <select id="f-sort" name="sort">
+                  <option value="date">Kuupäev (varasem enne)</option>
+                  <option value="price-asc">Hind (odavam enne)</option>
+                  <option value="price-desc">Hind (kallim enne)</option>
+                  <option value="depth-desc">Sügavus (sügavam enne)</option>
+                </select>
+              </div>
+            </div>
+            <div class="filters__chips">
+              <fieldset class="chips">
+                <legend>Sügavus</legend>
+                <input type="radio" id="d-all" name="depth" value="" checked><label for="d-all">Kõik</label>
+                <input type="radio" id="d-madal" name="depth" value="madal"><label for="d-madal">Kuni 200 m</label>
+                <input type="radio" id="d-keskmine" name="depth" value="keskmine"><label for="d-keskmine">200–1000 m</label>
+                <input type="radio" id="d-sugav" name="depth" value="sugav"><label for="d-sugav">Üle 1000 m</label>
+              </fieldset>
+              <fieldset class="chips">
+                <legend>Kestus</legend>
+                <input type="radio" id="t-all" name="duration" value="" checked><label for="t-all">Kõik</label>
+                <input type="radio" id="t-1" name="duration" value="1"><label for="t-1">1 päev</label>
+                <input type="radio" id="t-23" name="duration" value="2-3"><label for="t-23">2–3 päeva</label>
+                <input type="radio" id="t-4" name="duration" value="4"><label for="t-4">4+ päeva</label>
+              </fieldset>
+            </div>
+            <div class="filters__bar">
+              <p class="filters__count" role="status" aria-live="polite" data-count>Leitud 6 ekspeditsiooni</p>
+              <button class="btn btn--text" type="reset">Tühjenda filtrid</button>
+            </div>
+          </form>
+
+          <div class="grid-cards grid-cards--list" data-results>
+            <!-- @render all -->
+          </div>
+          <div class="empty-state" hidden data-empty>
+            <img src="/img/meduus-tervitab-400.webp" alt="" width="200" height="200" loading="lazy">
+            <h2>Ühtegi ekspeditsiooni ei leitud</h2>
+            <p>Proovi teisi filtreid — või kirjuta meile ja koostame sulle eriekspeditsiooni.</p>
+            <button class="btn btn--primary" type="button" data-reset>Näita kõiki ekspeditsioone</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+  </body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="utf-8">
+    <title>Registreeru ja toeta — Nautilus süvamere uurimisjaam</title>
+    <meta name="description" content="Registreeru Nautiluse vrakiekspeditsioonile või toeta süvamere uuringuid annetusega. Turvaline registreerimine, kinnitus e-postiga.">
+    <meta property="og:title" content="Registreeru ja toeta — Nautilus">
+    <meta property="og:description" content="Broneeri koht allveelaevas või anneta mereteadusele.">
+    <!-- @include head -->
+  </head>
+  <body data-page="registreeru">
+    <!-- @include icons -->
+    <!-- @include header -->
+
+    <main id="sisu">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container page-hero__inner">
+          <nav class="breadcrumb" aria-label="Leivapuru">
+            <ol><li><a href="index.html">Avaleht</a></li><li><span aria-current="page">Registreeru ja toeta</span></li></ol>
+          </nav>
+          <p class="eyebrow">Registreerimine ja annetus</p>
+          <h1 class="page-title" id="page-title">Broneeri koht allveelaevas</h1>
+          <p class="lead">Täida vorm ja saad kinnituse e-postiga. Soovi korral lisa annetus — iga euro läheb merepõhja kaardistamisele.</p>
+          <ol class="steps" aria-label="Registreerimise sammud">
+            <li class="steps__item is-current"><span>1</span>Ekspeditsioon</li>
+            <li class="steps__item"><span>2</span>Sinu andmed</li>
+            <li class="steps__item"><span>3</span>Annetus</li>
+            <li class="steps__item"><span>4</span>Kinnitus</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-label="Registreerimisvorm">
+        <form class="container register-grid form" action="/registreeru" method="post" novalidate data-form="register">
+          <div class="register-main">
+            <fieldset class="form-card mode-switch">
+              <legend class="form-card__title">Mida soovid teha?</legend>
+              <div class="segmented">
+                <input type="radio" id="m-both" name="mode" value="register" checked><label for="m-both"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sub"></use></svg>Registreerun ekspeditsioonile</label>
+                <input type="radio" id="m-donate" name="mode" value="donate"><label for="m-donate"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"></use></svg>Soovin ainult annetada</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-card" data-step="1" data-expedition-fields>
+              <legend class="form-card__title"><span class="step-num">1</span>Vali ekspeditsioon</legend>
+              <div class="form__row">
+                <div class="field">
+                  <label for="r-expedition">Ekspeditsioon <span class="req" aria-hidden="true">*</span></label>
+                  <select id="r-expedition" name="expedition" required aria-describedby="r-expedition-err">
+                    <option value="">Vali ekspeditsioon…</option>
+                    <!-- @render expedition-options -->
+                  </select>
+                  <p class="field__error" id="r-expedition-err" data-error></p>
+                </div>
+                <div class="field">
+                  <label for="r-people">Osalejate arv <span class="req" aria-hidden="true">*</span></label>
+                  <div class="stepper">
+                    <button type="button" class="icon-btn" data-step-down aria-label="Vähenda osalejate arvu">−</button>
+                    <input id="r-people" name="people" type="number" inputmode="numeric" min="1" max="4" value="1" required aria-describedby="r-people-hint">
+                    <button type="button" class="icon-btn" data-step-up aria-label="Suurenda osalejate arvu">+</button>
+                  </div>
+                  <p class="field__hint" id="r-people-hint">Ühes allveelaevas on kuni 4 külalist.</p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="r-experience">Varasem kogemus</label>
+                <select id="r-experience" name="experience">
+                  <option value="none">Pole varem sukeldunud</option>
+                  <option value="some">Olen snorgeldanud või sukeldunud</option>
+                  <option value="pro">Kogenud sukelduja</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-card" data-step="2">
+              <legend class="form-card__title"><span class="step-num">2</span>Sinu andmed</legend>
+              <div class="form__row">
+                <div class="field">
+                  <label for="r-first">Eesnimi <span class="req" aria-hidden="true">*</span></label>
+                  <input id="r-first" name="firstName" type="text" autocomplete="given-name" required minlength="2" maxlength="60" aria-describedby="r-first-err">
+                  <p class="field__error" id="r-first-err" data-error></p>
+                </div>
+                <div class="field">
+                  <label for="r-last">Perekonnanimi <span class="req" aria-hidden="true">*</span></label>
+                  <input id="r-last" name="lastName" type="text" autocomplete="family-name" required minlength="2" maxlength="60" aria-describedby="r-last-err">
+                  <p class="field__error" id="r-last-err" data-error></p>
+                </div>
+              </div>
+              <div class="form__row">
+                <div class="field">
+                  <label for="r-email">E-post <span class="req" aria-hidden="true">*</span></label>
+                  <input id="r-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="r-email-err">
+                  <p class="field__error" id="r-email-err" data-error></p>
+                </div>
+                <div class="field">
+                  <label for="r-phone">Telefon</label>
+                  <input id="r-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" pattern="^\+?[0-9 ]{7,20}$" aria-describedby="r-phone-err">
+                  <p class="field__error" id="r-phone-err" data-error></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-card" id="annetus" data-step="3">
+              <legend class="form-card__title"><span class="step-num">3</span>Toeta uuringuid</legend>
+              <p class="form-card__hint">25 € kaardistab ühe ruutkilomeetri merepõhja. Annetus on vabatahtlik.</p>
+              <div class="chips chips--amounts" role="radiogroup" aria-label="Annetuse summa">
+                <input type="radio" id="a-0" name="amount" value="0" checked><label for="a-0">Mitte praegu</label>
+                <input type="radio" id="a-10" name="amount" value="10"><label for="a-10">10 €</label>
+                <input type="radio" id="a-25" name="amount" value="25"><label for="a-25">25 €</label>
+                <input type="radio" id="a-50" name="amount" value="50"><label for="a-50">50 €</label>
+                <input type="radio" id="a-100" name="amount" value="100"><label for="a-100">100 €</label>
+                <input type="radio" id="a-custom" name="amount" value="custom"><label for="a-custom">Muu summa</label>
+              </div>
+              <div class="field" hidden data-custom-amount>
+                <label for="r-custom">Sinu summa (€)</label>
+                <input id="r-custom" name="customAmount" type="number" inputmode="numeric" min="1" max="10000" step="1" aria-describedby="r-custom-err">
+                <p class="field__error" id="r-custom-err" data-error></p>
+              </div>
+              <div class="field field--check">
+                <input id="r-monthly" name="monthly" type="checkbox" value="1">
+                <label for="r-monthly">Tee sellest igakuine annetus</label>
+              </div>
+              <div class="field">
+                <label for="r-note">Sõnum teadlastele (valikuline)</label>
+                <textarea id="r-note" name="note" rows="3" maxlength="500"></textarea>
+              </div>
+            </fieldset>
+
+            <div class="form-card">
+              <div class="field field--check">
+                <input id="r-terms" name="terms" type="checkbox" value="1" required aria-describedby="r-terms-err">
+                <label for="r-terms">Olen lugenud ja nõustun <a href="kontakt.html">ekspeditsiooni tingimustega</a> ning andmete töötlemisega. <span class="req" aria-hidden="true">*</span></label>
+                <p class="field__error" id="r-terms-err" data-error></p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary" aria-labelledby="summary-title">
+            <div class="summary__card">
+              <h2 class="summary__title" id="summary-title"><span class="step-num">4</span>Kokkuvõte</h2>
+              <dl class="summary__list">
+                <div data-sum-row="expedition"><dt>Ekspeditsioon</dt><dd data-sum="expedition">Valimata</dd></div>
+                <div data-sum-row="expedition"><dt>Kuupäev</dt><dd data-sum="date">—</dd></div>
+                <div data-sum-row="expedition"><dt>Osalejad</dt><dd data-sum="people">1 × 0 €</dd></div>
+                <div><dt>Annetus</dt><dd data-sum="donation">0 €</dd></div>
+              </dl>
+              <p class="summary__total"><span>Kokku</span><strong data-sum="total">0 €</strong></p>
+              <button class="btn btn--primary btn--lg btn--block" type="submit" data-submit-label>Kinnita registreerimine</button>
+              <p class="summary__note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>Makset ei võeta kohe. Saadame arve e-postiga pärast koha kinnitamist.</p>
+              <div class="form-success" role="status" aria-live="polite" hidden data-success>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>
+                <div><strong>Aitäh! Oled meeskonnas.</strong><p>Saatsime kinnituse e-postile. Kohtumiseni sügavuses!</p></div>
+              </div>
+            </div>
+          </aside>
+        </form>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+  </body>
+</html>
