@@ -85,6 +85,6 @@ if (page === 'ekspeditsioon') import('./detail.js').then((m) => m.initDetail());
 if (page === 'kontakt' || page === 'registreeru') import('./forms.js').then((m) => m.initForms());
 
 // ---------- PWA: offline-tugi (ainult toodangu build'is) ----------
-if (import.meta.env.PROD && 'serviceWorker' in navigator && window.location.protocol !== 'file:') {
+if (import.meta.env.PROD && document.documentElement.dataset.sw === 'on' && 'serviceWorker' in navigator && window.location.protocol !== 'file:') {
   window.addEventListener('load', () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {}));
 }
