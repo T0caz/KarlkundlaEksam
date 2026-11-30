@@ -12,13 +12,20 @@ export function initFilters() {
   const toggle = document.querySelector('[data-filters-toggle]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  cards.forEach((c) => { c.style.viewTransitionName = `card-${c.dataset.id}`; });
-
   toggle?.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open));
     form.classList.toggle('is-open', open);
   });
+
+  // Back-endis (moodul 4) filtreerib server: muudatus saadab vormi (GET), JS ainult mugavdab.
+  if (form.dataset.mode === 'server') {
+    form.addEventListener('change', (e) => { if (e.target.type !== 'search') form.requestSubmit(); });
+    form.addEventListener('reset', (e) => { e.preventDefault(); window.location.href = window.location.pathname; });
+    return;
+  }
+
+  cards.forEach((c) => { c.style.viewTransitionName = `card-${c.dataset.id}`; });
 
   // URL -> vorm
   const params = new URLSearchParams(window.location.search);
