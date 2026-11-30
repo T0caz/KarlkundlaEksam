@@ -1,0 +1,21 @@
+{
+  "name": "nautilus-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Nautilus — süvamere uurimisjaam. Moodul 3: front-end (HTML, CSS, JS).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^12.8.2",
+    "vite": "^7.3.8"
+  }
+}
