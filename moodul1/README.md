@@ -7,6 +7,7 @@
 
 | Kaust / fail | Mis see on |
 |---|---|
+| `logo-protsess/` | **Logo tegemise juhend ja mall:** [LOGO-JUHEND.md](logo-protsess/LOGO-JUHEND.md), [PROTSESS.md](logo-protsess/PROTSESS.md), prinditavad visandi- ja ruudustikulehed, fondivõrdlus |
 | `figma-plugin/` | Figma plugin, mis loob kogu disainifaili (vt [figma-plugin/README.md](figma-plugin/README.md)) |
 | `Nautilus-disain.fig` | **Sinu salvestatud Figma fail** (tekib pärast plugina käivitamist: File → Save local copy) |
 | `logo/svg/` | Logo 20 varianti SVG-na + favicon |
@@ -28,7 +29,8 @@ Lettermark **N**: N-tähe kohal on meduusi kelluke (embleem), külgedel kaks kom
 
 > ⚠️ **Eksami reegel:** „Logo pead ise kujundama ja looma — AI-genereeritud logo EI ole lubatud.”
 > Need logofailid on loodud koos AI-ga (Claude). Joonista logo Illustratoris või Figmas ise ümber (võid neid kasutada visandina)
-> ja asenda failid enne esitamist — ning ole kaitsmisel valmis selgitama oma disainiotsuseid.
+> ja asenda failid enne esitamist — juhend: [logo-protsess/LOGO-JUHEND.md](logo-protsess/LOGO-JUHEND.md).
+> Impordiskript `tools/import-own-logo.mjs` kontrollib sinu faile ja paneb need projekti.
 
 ## Värvipalett
 
