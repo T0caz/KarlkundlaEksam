@@ -1,0 +1,10 @@
+<section class="intro" aria-labelledby="page-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Station</a></li><li><span aria-current="page"><%= crumb %></span></li></ol></nav>
+    <h1 class="intro__title" id="page-title"><%= heading %></h1>
+    <div class="intro__row">
+      <p class="lead"><%= lead %></p>
+      <%- locals.extra || '' %>
+    </div>
+  </div>
+</section>

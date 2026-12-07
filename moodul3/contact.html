@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-sw="on">
+  <head>
+    <meta charset="utf-8">
+    <title>Contact — Nautilus Deep-Sea Research Station</title>
+    <meta name="description" content="Get in touch with Nautilus: questions about expeditions, partnerships and donations. We reply within one working day.">
+    <meta property="og:title" content="Contact — Nautilus">
+    <meta property="og:description" content="Send a message to the surface — we reply within one working day.">
+    <!-- @include head -->
+  </head>
+  <body data-page="contact">
+    <!-- @include icons -->
+    <!-- @include header -->
+
+    <main id="main">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Station</a></li><li><span aria-current="page">Contact</span></li></ol></nav>
+          <h1 class="intro__title" id="page-title">Signal the surface</h1>
+          <div class="intro__row">
+            <p class="lead">A question about an expedition, a gift or a partnership? The crew replies within one working day.</p>
+            <p class="kicker"><span>Channel 04</span><span>Open Mon–Fri 9–17</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-label="Contact form and details">
+        <div class="wrap contact">
+          <div class="panel" data-reveal>
+            <h2 class="panel__title">Send a message</h2>
+            <p class="panel__hint">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+            <form class="form" action="/contact" method="post" novalidate data-form="contact">
+              <div class="form__row">
+                <div class="field">
+                  <label for="c-name">Name <span class="req" aria-hidden="true">*</span></label>
+                  <input id="c-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="c-name-err">
+                  <p class="field__error" id="c-name-err" data-error></p>
+                </div>
+                <div class="field">
+                  <label for="c-email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="c-email-err">
+                  <p class="field__error" id="c-email-err" data-error></p>
+                </div>
+              </div>
+              <div class="form__row">
+                <div class="field">
+                  <label for="c-phone">Phone</label>
+                  <input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" pattern="^\+?[0-9 ]{7,20}$" aria-describedby="c-phone-err">
+                  <p class="field__error" id="c-phone-err" data-error></p>
+                </div>
+                <div class="field">
+                  <label for="c-topic">Topic</label>
+                  <select id="c-topic" name="topic">
+                    <option value="general">General question</option>
+                    <option value="expedition">An expedition</option>
+                    <option value="donation">Donations &amp; support</option>
+                    <option value="partnership">Partnerships &amp; press</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="c-message">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="c-message" name="message" rows="6" required minlength="10" maxlength="2000" aria-describedby="c-message-hint c-message-err"></textarea>
+                <p class="field__hint" id="c-message-hint"><span data-counter>0</span> / 2,000 characters</p>
+                <p class="field__error" id="c-message-err" data-error></p>
+              </div>
+              <div class="hp" aria-hidden="true">
+                <label for="c-website">Leave this field empty</label>
+                <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="field field--check">
+                <input id="c-consent" name="consent" type="checkbox" value="1" required aria-describedby="c-consent-err">
+                <label for="c-consent">I agree that Nautilus may use my details only to reply to this message. <span class="req" aria-hidden="true">*</span></label>
+                <p class="field__error" id="c-consent-err" data-error></p>
+              </div>
+              <button class="btn btn--plum btn--lg" type="submit">Send message<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></button>
+              <div class="notice notice--ok" role="status" aria-live="polite" hidden data-success>
+                <p><strong>Message received at the surface.</strong> We'll reply within one working day to the address you gave.</p>
+              </div>
+            </form>
+          </div>
+
+          <aside class="contact__side" aria-label="Contact details" data-reveal>
+            <dl class="coords">
+              <div><dt>Visitor centre</dt><dd>Süvamere tee 1, 10111 Tallinn</dd></div>
+              <div><dt>Phone</dt><dd><a href="tel:+3726004040">+372 600 4040</a></dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:hello@nautilus-station.ee">hello@nautilus-station.ee</a></dd></div>
+              <div><dt>Hours</dt><dd>Mon–Fri 9:00–17:00<br>Sat 10:00–15:00 on lecture days</dd></div>
+              <div><dt>Position</dt><dd>59°26′ N · 24°45′ E</dd></div>
+            </dl>
+            <figure class="mapcard">
+              <picture>
+                <source type="image/avif" srcset="/img/sonar-northern-star-480.avif 480w, /img/sonar-northern-star-800.avif 800w" sizes="(min-width: 1200px) 34vw, 92vw">
+                <source type="image/webp" srcset="/img/sonar-northern-star-480.webp 480w, /img/sonar-northern-star-800.webp 800w" sizes="(min-width: 1200px) 34vw, 92vw">
+                <img src="/img/sonar-northern-star-800.webp" alt="Multibeam sonar map of the seabed in the Gulf of Finland, where SS Northern Star lies" width="1600" height="1000" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Our nearest wreck is only 40 km away: SS Northern Star, 86 m.</figcaption>
+            </figure>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-title">
+        <div class="wrap">
+          <p class="rule"><span>?</span><span>Questions</span><span>Before you dive</span></p>
+          <div class="faq-grid">
+            <h2 class="display" id="faq-title" data-reveal>Frequently asked</h2>
+            <div class="faq" data-reveal>
+              <details class="faq__item" open>
+                <summary>Do I need diving experience?<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+                <p>No. You sit inside a dry, warm submersible at surface pressure. Our pilot gives a full safety briefing before every descent.</p>
+              </details>
+              <details class="faq__item">
+                <summary>How old do I need to be?<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+                <p>From 12 with an adult on the Baltic and Mediterranean dives, and from 18 on the deep expeditions.</p>
+              </details>
+              <details class="faq__item">
+                <summary>What if the weather turns?<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+                <p>Safety comes first. If a descent is cancelled because of weather, we offer a new date or a full refund.</p>
+              </details>
+              <details class="faq__item">
+                <summary>How are donations used?<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+                <p>All donations go to sonar mapping and publishing the data. We publish an annual report of where the money went.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+  </body>
+</html>

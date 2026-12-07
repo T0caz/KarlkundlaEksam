@@ -1,13 +1,13 @@
 {
-  "name": "Nautilus — süvamere uurimisjaam",
+  "name": "Nautilus Deep-Sea Research Station",
   "short_name": "Nautilus",
-  "description": "Vrakiekspeditsioonid uurimisallveelaevaga ja süvamere teaduse toetamine.",
-  "lang": "et",
+  "description": "Wreck expeditions by research submersible, and a way to fund the map of the seabed.",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080B1D",
-  "theme_color": "#080B1D",
+  "background_color": "#0B0812",
+  "theme_color": "#0B0812",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },

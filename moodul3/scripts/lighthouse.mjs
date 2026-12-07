@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'lighthouse');
 fs.mkdirSync(outDir, { recursive: true });
 const PORT = 4173;
-const pages = ['index.html', 'ekspeditsioonid.html', 'ekspeditsioon.html?id=jaalind', 'kontakt.html', 'registreeru.html'];
+const pages = ['index.html', 'expeditions.html', 'expedition.html?id=ice-bird', 'contact.html', 'register.html'];
 
 const server = spawn(process.execPath, [path.join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(PORT), '--strictPort'], { cwd: root, stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 2000));
@@ -41,9 +41,9 @@ try {
   server.kill();
 }
 
-const md = ['# Lighthouse tulemused', '', `Kuupäev: ${new Date().toISOString().slice(0, 10)} · Lighthouse ${lighthouse.version ?? '12'} · build (\`vite preview\`)`, '',
-  '| Leht | Seade | Performance | Accessibility | Best Practices | SEO | LCP | CLS |', '|---|---|---|---|---|---|---|---|',
+const md = ['# Lighthouse results', '', `Date: ${new Date().toISOString().slice(0, 10)} · Lighthouse ${lighthouse.version ?? '12'} · build (\`vite preview\`)`, '',
+  '| Page | Device | Performance | Accessibility | Best Practices | SEO | LCP | CLS |', '|---|---|---|---|---|---|---|---|',
   ...rows.map((r) => `| ${r.name} | ${r.formFactor} | ${r.perf} | ${r.a11y} | ${r.bp} | ${r.seo} | ${r.lcp} | ${r.cls} |`), '',
-  'Iga rea täisraport on samas kaustas HTML-failina (nt `index-mobile.html`).', ''];
+  'The full report for each row is an HTML file in this folder (e.g. `index-mobile.html`).', ''];
 fs.writeFileSync(path.join(outDir, 'README.md'), md.join('\n'));
 console.log('Raportid: lighthouse/');

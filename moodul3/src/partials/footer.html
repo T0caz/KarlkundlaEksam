@@ -1,57 +1,55 @@
-<footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div class="site-footer__brand">
-      <img src="/src/assets/logo/nautilus-big-horizontal-dark.svg" alt="Nautilus — süvamere uurimisjaam" width="260" height="58" loading="lazy">
-      <p>Kaardistame maailma vrakke ja viime uudishimulikud sinna, kuhu päikesevalgus ei ulatu. Iga ekspeditsioon toetab avatud mereteadust.</p>
-      <ul class="social" aria-label="Sotsiaalmeedia">
-        <li><a href="https://www.instagram.com/" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg><span class="sr-only">Instagram (avaneb uues aknas)</span></a></li>
-        <li><a href="https://www.youtube.com/" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-youtube"></use></svg><span class="sr-only">YouTube (avaneb uues aknas)</span></a></li>
-        <li><a href="https://www.facebook.com/" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-facebook"></use></svg><span class="sr-only">Facebook (avaneb uues aknas)</span></a></li>
-      </ul>
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__mark" aria-hidden="true">Nautilus</p>
+    <div class="footer__grid">
+      <div class="footer__about">
+        <p>Nautilus is a deep-sea research station. We map shipwrecks with sonar and robots, publish every scan for free, and take curious people down with us.</p>
+        <ul class="footer__social" aria-label="Social media">
+          <li><a href="https://www.instagram.com/" rel="noopener" target="_blank">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.youtube.com/" rel="noopener" target="_blank">YouTube<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.facebook.com/" rel="noopener" target="_blank">Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-station">
+        <h2 class="footer__title" id="f-station">Station</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="expeditions.html">Expeditions</a></li>
+          <li><a href="register.html">Book a dive</a></li>
+          <li><a href="register.html#donate">Fund the map</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-exp">
+        <h2 class="footer__title" id="f-exp">Next descents</h2>
+        <ul><!-- @render footer-expeditions --></ul>
+      </nav>
+      <div class="footer__col">
+        <h2 class="footer__title">Visit</h2>
+        <address>
+          <p>Süvamere tee 1<br>10111 Tallinn, Estonia</p>
+          <p><a href="tel:+3726004040">+372 600 4040</a><br><a href="mailto:hello@nautilus-station.ee">hello@nautilus-station.ee</a></p>
+        </address>
+        <form class="newsletter" action="#" method="post" data-newsletter novalidate>
+          <label for="nl-email">Dispatches from the deep</label>
+          <div class="newsletter__row">
+            <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <button class="btn btn--plum btn--sm" type="submit">Subscribe</button>
+          </div>
+          <p class="newsletter__msg" role="status" aria-live="polite" data-newsletter-msg></p>
+        </form>
+      </div>
     </div>
-    <nav class="site-footer__col" aria-labelledby="footer-pages">
-      <h2 class="site-footer__title" id="footer-pages">Lehed</h2>
-      <ul>
-        <li><a href="index.html">Avaleht</a></li>
-        <li><a href="ekspeditsioonid.html">Ekspeditsioonid</a></li>
-        <li><a href="registreeru.html">Registreeru</a></li>
-        <li><a href="registreeru.html#annetus">Toeta uuringuid</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-      </ul>
-    </nav>
-    <nav class="site-footer__col" aria-labelledby="footer-exp">
-      <h2 class="site-footer__title" id="footer-exp">Ekspeditsioonid</h2>
-      <ul><!-- @render footer-expeditions --></ul>
-    </nav>
-    <div class="site-footer__col">
-      <h2 class="site-footer__title">Kontakt</h2>
-      <address>
-        <p>Süvamere tee 1<br>10111 Tallinn, Eesti</p>
-        <p><a href="tel:+3726004040">+372 600 4040</a><br><a href="mailto:info@nautilus-uurimisjaam.ee">info@nautilus-uurimisjaam.ee</a></p>
-      </address>
-      <form class="newsletter" action="#" method="post" data-newsletter novalidate>
-        <label for="nl-email">Liitu uudiskirjaga</label>
-        <div class="newsletter__row">
-          <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="sinu@email.ee" required>
-          <button class="btn btn--accent btn--sm" type="submit">Liitu</button>
-        </div>
-        <p class="newsletter__msg" role="status" aria-live="polite" data-newsletter-msg></p>
-      </form>
+    <div class="footer__bottom">
+      <p>© <span data-year>2026</span> Nautilus Deep-Sea Research Station</p>
+      <p>All imagery: point-cloud renders generated with AI (Claude) · Type: Big Shoulders Display, Newsreader, IBM Plex Mono (SIL OFL)</p>
     </div>
-  </div>
-  <div class="container site-footer__bottom">
-    <p>© <span data-year>2026</span> Nautilus — süvamere uurimisjaam</p>
-    <p>Illustratsioonid on AI-genereeritud (Claude) · Fondid: Unbounded, Manrope, JetBrains Mono (SIL OFL)</p>
   </div>
 </footer>
-<div class="depth-gauge" aria-hidden="true">
-  <div class="depth-gauge__track"><span class="depth-gauge__marker" data-depth-marker></span></div>
-  <ol class="depth-gauge__zones">
-    <li>0 m<span>Päikesevöönd</span></li>
-    <li>200 m<span>Hämarusvöönd</span></li>
-    <li>1 000 m<span>Kesköövöönd</span></li>
-    <li>4 000 m<span>Kuristik</span></li>
-    <li>6 000 m<span>Süvikud</span></li>
-    <li>11 000 m</li>
+<div class="depth-scale" aria-hidden="true">
+  <span class="depth-scale__marker" data-depth-marker></span>
+  <ol>
+    <li>0<span>Sunlight</span></li><li>200<span>Twilight</span></li><li>1 000<span>Midnight</span></li>
+    <li>4 000<span>Abyss</span></li><li>6 000<span>Hadal</span></li><li>11 000</li>
   </ol>
 </div>

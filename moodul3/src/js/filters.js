@@ -6,8 +6,8 @@ export function initFilters() {
   const form = document.querySelector('[data-filters]');
   const grid = document.querySelector('[data-results]');
   if (!form || !grid) return;
-  const cards = [...grid.querySelectorAll('.card')];
-  const count = form.querySelector('[data-count]');
+  const cards = [...grid.querySelectorAll('[data-id]')];
+  const count = form.querySelector('[data-count-label]');
   const empty = document.querySelector('[data-empty]');
   const toggle = document.querySelector('[data-filters-toggle]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -61,7 +61,7 @@ export function initFilters() {
     }
     [...cards].sort(compare[sort] || compare.date).forEach((c) => grid.append(c));
 
-    count.textContent = shown === 1 ? 'Leitud 1 ekspeditsioon' : `Leitud ${shown} ekspeditsiooni`;
+    count.textContent = shown === 1 ? '1 expedition found' : `${shown} expeditions found`;
     empty.hidden = shown > 0;
     grid.hidden = shown === 0;
 

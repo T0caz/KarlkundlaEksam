@@ -15,7 +15,7 @@ export const upload = multer({
   limits: { fileSize: 8 * 1024 * 1024, files: 6, fields: 60 },
   fileFilter: (req, file, cb) => {
     if (TYPES.has(file.mimetype)) return cb(null, true);
-    req.fileValidationError = 'Lubatud on ainult JPG, PNG, WebP ja AVIF pildid.';
+    req.fileValidationError = 'Only JPG, PNG, WebP and AVIF images are allowed.';
     return cb(null, false);
   },
 });
@@ -23,7 +23,7 @@ export const upload = multer({
 // Tagastab baasnime (nt "u/1733412345-ab12cd"), mida mall kasutab: /img/u/<nimi>-800.webp
 export async function processImage(buffer) {
   const meta = await sharp(buffer).metadata(); // viskab vea, kui fail pole päris pilt
-  if (!meta.width || meta.width < 300) throw new Error('Pilt on liiga väike (vähemalt 300 px lai).');
+  if (!meta.width || meta.width < 300) throw new Error('Image is too small (at least 300 px wide).');
   fs.mkdirSync(config.uploadDir, { recursive: true });
   const name = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
   for (const w of WIDTHS) {

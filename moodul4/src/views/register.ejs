@@ -1,115 +1,98 @@
 <%- include('partials/top') %>
 <% const v = (k, d = '') => (old[k] ?? d); const mode = v('mode', 'register'); const amount = v('amount', '0'); %>
-    <main id="sisu">
-      <%- include('partials/page-hero', { crumb: 'Registreeru ja toeta', eyebrow: 'Registreerimine ja annetus', heading: 'Broneeri koht allveelaevas', lead: 'Täida vorm ja saad kinnituse e-postiga. Soovi korral lisa annetus — iga euro läheb merepõhja kaardistamisele.',
-        extra: '<ol class="steps" aria-label="Registreerimise sammud"><li class="steps__item is-current"><span>1</span>Ekspeditsioon</li><li class="steps__item"><span>2</span>Sinu andmed</li><li class="steps__item"><span>3</span>Annetus</li><li class="steps__item"><span>4</span>Kinnitus</li></ol>' }) %>
-      <section class="section section--tight" aria-label="Registreerimisvorm">
+    <main id="main">
+      <%- include('partials/intro', { crumb: 'Join & donate', heading: 'Book a seat below', lead: 'Fill in the form and we’ll confirm by email. Add a donation if you like — every euro goes to mapping the seabed.',
+        extra: '<ol class="steps" aria-label="Booking steps"><li class="steps__item is-current"><span>1</span>Expedition</li><li class="steps__item"><span>2</span>Your details</li><li class="steps__item"><span>3</span>Donation</li><li class="steps__item"><span>4</span>Confirm</li></ol>' }) %>
+      <section class="section section--tight" aria-label="Booking form">
         <% if (done) { %>
-        <div class="container">
-          <div class="form-success" role="status"><%- T.icon('check') %><div><strong><%= done === 'annetus' ? 'Aitäh annetuse eest!' : 'Aitäh! Oled meeskonnas.' %></strong><p>Saatsime kinnituse e-postile. <%= done === 'annetus' ? 'Iga euro viib meid sügavamale.' : 'Kohtumiseni sügavuses!' %></p></div></div>
-          <p><a class="link-arrow" href="/ekspeditsioonid">Vaata teisi ekspeditsioone<%- T.icon('arrow-right') %></a></p>
-        </div>
+        <div class="wrap"><div class="notice notice--ok" role="status"><p><strong><%= done === 'donation' ? 'Thank you for your donation.' : 'Welcome aboard.' %></strong> Your confirmation is on its way by email. <%= done === 'donation' ? 'Every euro takes us deeper.' : 'See you at depth.' %></p></div>
+          <p><a class="link" href="/expeditions">See other expeditions<%- T.icon('arrow-right') %></a></p></div>
         <% } else { %>
-        <form class="container register-grid form" action="/registreeru" method="post" novalidate data-form="register" data-submit="native">
+        <form class="wrap booking form" action="/register" method="post" novalidate data-form="register" data-submit="native">
           <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
-          <div class="register-main">
+          <div class="booking__main">
             <%- include('partials/errors') %>
-            <fieldset class="form-card mode-switch">
-              <legend class="form-card__title">Mida soovid teha?</legend>
+            <fieldset class="panel">
+              <legend class="panel__title">What would you like to do?</legend>
               <div class="segmented">
-                <input type="radio" id="m-both" name="mode" value="register"<% if (mode !== 'donate') { %> checked<% } %>><label for="m-both"><%- T.icon('sub') %>Registreerun ekspeditsioonile</label>
-                <input type="radio" id="m-donate" name="mode" value="donate"<% if (mode === 'donate') { %> checked<% } %>><label for="m-donate"><%- T.icon('heart') %>Soovin ainult annetada</label>
+                <input type="radio" id="m-both" name="mode" value="register"<% if (mode !== 'donate') { %> checked<% } %>><label for="m-both"><span class="segmented__k">A</span>Book an expedition</label>
+                <input type="radio" id="m-donate" name="mode" value="donate"<% if (mode === 'donate') { %> checked<% } %>><label for="m-donate"><span class="segmented__k">B</span>Only donate</label>
               </div>
             </fieldset>
-
-            <fieldset class="form-card" data-step="1" data-expedition-fields>
-              <legend class="form-card__title"><span class="step-num">1</span>Vali ekspeditsioon</legend>
+            <fieldset class="panel" data-step="1" data-expedition-fields>
+              <legend class="panel__title"><span class="step-num">1</span>Choose an expedition</legend>
               <div class="form__row">
                 <div class="field">
-                  <label for="r-expedition">Ekspeditsioon <span class="req" aria-hidden="true">*</span></label>
+                  <label for="r-expedition">Expedition <span class="req" aria-hidden="true">*</span></label>
                   <select id="r-expedition" name="expedition" required aria-describedby="r-expedition-err"<% if (errors.expedition) { %> aria-invalid="true"<% } %>>
-                    <option value="">Vali ekspeditsioon…</option>
-                    <% for (const e of expeditions) { %>
-                    <option value="<%= e.id %>" data-price="<%= e.price %>" data-date="<%= e.date %>"<% if (e.seatsLeft <= 0) { %> disabled<% } %><% if (v('expedition') === e.id) { %> selected<% } %>><%= e.name %> — <%= T.fmtDate(e.date) %><%= e.seatsLeft <= 0 ? ' (välja müüdud)' : '' %></option>
-                    <% } %>
+                    <option value="">Choose an expedition…</option>
+                    <% for (const e of expeditions) { %><option value="<%= e.id %>" data-price="<%= e.price %>" data-date="<%= e.date %>"<% if (e.seatsLeft <= 0) { %> disabled<% } %><% if (v('expedition') === e.id) { %> selected<% } %>><%= e.name %> — <%= T.fmtDate(e.date) %><%= e.seatsLeft <= 0 ? ' (sold out)' : '' %></option><% } %>
                   </select>
                   <p class="field__error" id="r-expedition-err" data-error><%= errors.expedition || '' %></p>
                 </div>
                 <div class="field">
-                  <label for="r-people">Osalejate arv <span class="req" aria-hidden="true">*</span></label>
+                  <label for="r-people">Guests <span class="req" aria-hidden="true">*</span></label>
                   <div class="stepper">
-                    <button type="button" class="icon-btn" data-step-down aria-label="Vähenda osalejate arvu">−</button>
+                    <button type="button" class="icon-btn" data-step-down aria-label="Fewer guests">−</button>
                     <input id="r-people" name="people" type="number" inputmode="numeric" min="1" max="4" value="<%= v('people', '1') %>" required aria-describedby="r-people-hint r-people-err"<% if (errors.people) { %> aria-invalid="true"<% } %>>
-                    <button type="button" class="icon-btn" data-step-up aria-label="Suurenda osalejate arvu">+</button>
+                    <button type="button" class="icon-btn" data-step-up aria-label="More guests">+</button>
                   </div>
-                  <p class="field__hint" id="r-people-hint">Ühes allveelaevas on kuni 4 külalist.</p>
+                  <p class="field__hint" id="r-people-hint">Up to four guests per submersible.</p>
                   <p class="field__error" id="r-people-err" data-error><%= errors.people || '' %></p>
                 </div>
               </div>
               <div class="field">
-                <label for="r-experience">Varasem kogemus</label>
-                <select id="r-experience" name="experience">
-                  <% for (const [k, t] of [['none', 'Pole varem sukeldunud'], ['some', 'Olen snorgeldanud või sukeldunud'], ['pro', 'Kogenud sukelduja']]) { %>
-                  <option value="<%= k %>"<% if (v('experience') === k) { %> selected<% } %>><%= t %></option>
-                  <% } %>
-                </select>
+                <label for="r-experience">Diving experience</label>
+                <select id="r-experience" name="experience"><% for (const [k, t] of [['none', 'I’ve never dived'], ['some', 'I’ve snorkelled or dived'], ['pro', 'Experienced diver']]) { %><option value="<%= k %>"<% if (v('experience') === k) { %> selected<% } %>><%= t %></option><% } %></select>
               </div>
             </fieldset>
-
-            <fieldset class="form-card" data-step="2">
-              <legend class="form-card__title"><span class="step-num">2</span>Sinu andmed</legend>
+            <fieldset class="panel" data-step="2">
+              <legend class="panel__title"><span class="step-num">2</span>Your details</legend>
               <div class="form__row">
-                <%- include('partials/field', { id: 'r-first', name: 'firstName', label: 'Eesnimi', required: true, attrs: 'autocomplete="given-name" minlength="2" maxlength="60"' }) %>
-                <%- include('partials/field', { id: 'r-last', name: 'lastName', label: 'Perekonnanimi', required: true, attrs: 'autocomplete="family-name" minlength="2" maxlength="60"' }) %>
+                <%- include('partials/field', { id: 'r-first', name: 'firstName', label: 'First name', required: true, attrs: 'autocomplete="given-name" minlength="2" maxlength="60"' }) %>
+                <%- include('partials/field', { id: 'r-last', name: 'lastName', label: 'Last name', required: true, attrs: 'autocomplete="family-name" minlength="2" maxlength="60"' }) %>
               </div>
               <div class="form__row">
-                <%- include('partials/field', { id: 'r-email', name: 'email', label: 'E-post', type: 'email', required: true, attrs: 'autocomplete="email" maxlength="120"' }) %>
-                <%- include('partials/field', { id: 'r-phone', name: 'phone', label: 'Telefon', type: 'tel', attrs: 'autocomplete="tel" maxlength="20" pattern="^\\+?[0-9 ]{7,20}$"' }) %>
+                <%- include('partials/field', { id: 'r-email', name: 'email', label: 'Email', type: 'email', required: true, attrs: 'autocomplete="email" maxlength="120"' }) %>
+                <%- include('partials/field', { id: 'r-phone', name: 'phone', label: 'Phone', type: 'tel', attrs: 'autocomplete="tel" maxlength="20" pattern="^\\+?[0-9 ]{7,20}$"' }) %>
               </div>
             </fieldset>
-
-            <fieldset class="form-card" id="annetus" data-step="3">
-              <legend class="form-card__title"><span class="step-num">3</span>Toeta uuringuid</legend>
-              <p class="form-card__hint">25 € kaardistab ühe ruutkilomeetri merepõhja. Annetus on vabatahtlik.</p>
-              <div class="chips chips--amounts" role="radiogroup" aria-label="Annetuse summa">
-                <% for (const [k, t] of [['0', 'Mitte praegu'], ['10', '10 €'], ['25', '25 €'], ['50', '50 €'], ['100', '100 €'], ['custom', 'Muu summa']]) { %>
-                <input type="radio" id="a-<%= k %>" name="amount" value="<%= k %>"<% if (amount === k) { %> checked<% } %>><label for="a-<%= k %>"><%= t %></label>
-                <% } %>
+            <fieldset class="panel" id="donate" data-step="3">
+              <legend class="panel__title"><span class="step-num">3</span>Fund the map</legend>
+              <p class="panel__hint">€25 maps one square kilometre of seabed. A donation is optional.</p>
+              <div class="chips" role="radiogroup" aria-label="Donation amount">
+                <% for (const [k, t] of [['0', 'Not now'], ['10', '€10'], ['25', '€25'], ['50', '€50'], ['100', '€100'], ['custom', 'Other']]) { %><input type="radio" id="a-<%= k %>" name="amount" value="<%= k %>"<% if (amount === k) { %> checked<% } %>><label for="a-<%= k %>"><%= t %></label><% } %>
               </div>
               <% if (errors.amount) { %><p class="field__error"><%= errors.amount %></p><% } %>
               <div class="field" hidden data-custom-amount>
-                <label for="r-custom">Sinu summa (€)</label>
+                <label for="r-custom">Your amount (€)</label>
                 <input id="r-custom" name="customAmount" type="number" inputmode="numeric" min="1" max="10000" step="1" value="<%= v('customAmount') %>" aria-describedby="r-custom-err"<% if (errors.customAmount) { %> aria-invalid="true"<% } %>>
                 <p class="field__error" id="r-custom-err" data-error><%= errors.customAmount || '' %></p>
               </div>
-              <div class="field field--check">
-                <input id="r-monthly" name="monthly" type="checkbox" value="1"<% if (old.monthly) { %> checked<% } %>>
-                <label for="r-monthly">Tee sellest igakuine annetus</label>
-              </div>
-              <%- include('partials/field', { id: 'r-note', name: 'note', label: 'Sõnum teadlastele (valikuline)', textarea: true, rows: 3, attrs: 'maxlength="500"' }) %>
+              <div class="field field--check"><input id="r-monthly" name="monthly" type="checkbox" value="1"<% if (old.monthly) { %> checked<% } %>><label for="r-monthly">Make it a monthly donation</label></div>
+              <%- include('partials/field', { id: 'r-note', name: 'note', label: 'A note for the science team (optional)', textarea: true, rows: 3, attrs: 'maxlength="500"' }) %>
             </fieldset>
-
-            <div class="form-card">
+            <div class="panel">
               <div class="field field--check">
                 <input id="r-terms" name="terms" type="checkbox" value="1" required aria-describedby="r-terms-err"<% if (old.terms) { %> checked<% } %><% if (errors.terms) { %> aria-invalid="true"<% } %>>
-                <label for="r-terms">Olen lugenud ja nõustun <a href="/kontakt">ekspeditsiooni tingimustega</a> ning andmete töötlemisega. <span class="req" aria-hidden="true">*</span></label>
+                <label for="r-terms">I have read and accept the <a href="/contact">expedition terms</a> and how my data is handled. <span class="req" aria-hidden="true">*</span></label>
                 <p class="field__error" id="r-terms-err" data-error><%= errors.terms || '' %></p>
               </div>
             </div>
           </div>
-
-          <aside class="summary" aria-labelledby="summary-title">
-            <div class="summary__card">
-              <h2 class="summary__title" id="summary-title"><span class="step-num">4</span>Kokkuvõte</h2>
-              <dl class="summary__list">
-                <div data-sum-row="expedition"><dt>Ekspeditsioon</dt><dd data-sum="expedition">Valimata</dd></div>
-                <div data-sum-row="expedition"><dt>Kuupäev</dt><dd data-sum="date">—</dd></div>
-                <div data-sum-row="expedition"><dt>Osalejad</dt><dd data-sum="people">1 × 0 €</dd></div>
-                <div><dt>Annetus</dt><dd data-sum="donation">0 €</dd></div>
+          <aside class="ticket" aria-labelledby="summary-title">
+            <div class="ticket__card">
+              <p class="ticket__head"><span>Nautilus · boarding pass</span><span>No. 0001</span></p>
+              <h2 class="ticket__title" id="summary-title"><span class="step-num">4</span>Summary</h2>
+              <dl class="ticket__list">
+                <div data-sum-row="expedition"><dt>Expedition</dt><dd data-sum="expedition">Not chosen</dd></div>
+                <div data-sum-row="expedition"><dt>Departure</dt><dd data-sum="date">—</dd></div>
+                <div data-sum-row="expedition"><dt>Guests</dt><dd data-sum="people">1 × €0</dd></div>
+                <div><dt>Donation</dt><dd data-sum="donation">€0</dd></div>
               </dl>
-              <p class="summary__total"><span>Kokku</span><strong data-sum="total">0 €</strong></p>
-              <button class="btn btn--primary btn--lg btn--block" type="submit" data-submit-label>Kinnita registreerimine</button>
-              <p class="summary__note"><%- T.icon('shield') %>Makset ei võeta kohe. Saadame arve e-postiga pärast koha kinnitamist.</p>
+              <p class="ticket__total"><span>Total</span><strong data-sum="total">€0</strong></p>
+              <button class="btn btn--plum btn--lg btn--block" type="submit" data-submit-label>Confirm booking</button>
+              <p class="ticket__note">No payment is taken now. We'll email an invoice once your seat is confirmed.</p>
             </div>
           </aside>
         </form>

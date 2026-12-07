@@ -14,13 +14,12 @@ const out = path.join(root, 'moodul1', 'logo');
 fs.mkdirSync(path.join(out, 'svg'), { recursive: true });
 fs.mkdirSync(path.join(out, 'png'), { recursive: true });
 
-const fontDir = path.join(here, 'node_modules/@fontsource/unbounded/files');
 const loadFont = (f) => {
-  const buf = fs.readFileSync(path.join(fontDir, f));
+  const buf = fs.readFileSync(path.join(here, 'node_modules/@fontsource', f));
   return opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
 };
-const fontBold = loadFont('unbounded-latin-600-normal.woff');
-const fontReg = loadFont('unbounded-latin-400-normal.woff');
+const fontBold = loadFont('big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff');
+const fontReg = loadFont('ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff');
 
 // Tekst -> kontuurid, käsitsi tähevahega. Tagastab { d, width }
 function outline(font, str, size, tracking = 0, x = 0, y = 0) {
@@ -80,13 +79,13 @@ function emblem(theme, detail, id) {
 }
 
 // ---- Sõnamärk ----
-const WORD_SIZE = 64;
+const WORD_SIZE = 78;
 const WORD_TRACK = 4;
 const word = outline(fontBold, 'NAUTILUS', WORD_SIZE, WORD_TRACK);
 const capH = (fontBold.tables.os2.sCapHeight / fontBold.unitsPerEm) * WORD_SIZE;
 // Alapealkiri joondatakse täpselt sõnamärgi laiuseks
-const TAG = 'SÜVAMERE UURIMISJAAM';
-const TAG_SIZE = 14.5;
+const TAG = 'DEEP-SEA RESEARCH STATION';
+const TAG_SIZE = 13;
 const tagRaw = outline(fontReg, TAG, TAG_SIZE, 0);
 const tagTrack = (word.width - tagRaw.width) / (TAG.length - 1);
 const tagCapH = (fontReg.tables.os2.sCapHeight / fontReg.unitsPerEm) * TAG_SIZE;
@@ -114,7 +113,7 @@ function svgDoc(w, h, body, title) {
 function build(size, layout, theme) {
   const detail = size === 'big' ? 'full' : size === 'medium' ? 'simple' : 'icon';
   const id = `nl-${size}-${layout}-${theme}`;
-  const title = 'Nautilus — süvamere uurimisjaam';
+  const title = 'Nautilus Deep-Sea Research Station';
   if (size === 'small') {
     return svgDoc(128, 128, emblem(theme, detail, id), title);
   }
@@ -186,16 +185,16 @@ for (const s of [16, 32, 48, 180, 192, 512]) {
 {
   const W = 1920, H = 1240;
   const panels = [
-    { bg: '#FFFFFF', theme: 'light', name: 'Hele taust #FFFFFF', fg: themes.light.word },
-    { bg: p.plum[50], theme: 'light', name: `Lillakas hele ${p.plum[50]}`, fg: themes.light.word },
-    { bg: p.plum[600], theme: 'white', name: `Brändivärv ${p.plum[600]}`, fg: '#FFFFFF' },
-    { bg: p.abyss[900], theme: 'dark', name: `Tume taust ${p.abyss[900]}`, fg: themes.dark.word },
-    { bg: '#FFFFFF', theme: 'black', name: 'Ühevärviline must', fg: '#000000' },
-    { bg: p.abyss[950], theme: 'white', name: 'Ühevärviline valge', fg: '#FFFFFF' },
+    { bg: '#FFFFFF', theme: 'light', name: 'Light background #FFFFFF', fg: themes.light.word },
+    { bg: p.plum[50], theme: 'light', name: `Pale lilac ${p.plum[50]}`, fg: themes.light.word },
+    { bg: p.plum[600], theme: 'white', name: `Brand colour ${p.plum[600]}`, fg: '#FFFFFF' },
+    { bg: p.abyss[900], theme: 'dark', name: `Dark background ${p.abyss[900]}`, fg: themes.dark.word },
+    { bg: '#FFFFFF', theme: 'black', name: 'One colour, black', fg: '#000000' },
+    { bg: p.abyss[950], theme: 'white', name: 'One colour, white', fg: '#FFFFFF' },
   ];
   const pw = 960, ph = 360;
   let body = `<rect width="${W}" height="${H}" fill="${p.abyss[800]}"/>`;
-  const title = outline(fontBold, 'NAUTILUS — LOGO KONTRASTITEST (WCAG)', 30, 1.5, 60, 72);
+  const title = outline(fontBold, 'NAUTILUS — LOGO CONTRAST TEST (WCAG)', 30, 1.5, 60, 72);
   body += `<path d="${title.d}" fill="${p.text.primary}"/>`;
   panels.forEach((pn, i) => {
     const x = (i % 2) * pw, y = 120 + Math.floor(i / 2) * (ph + 13);
@@ -203,7 +202,7 @@ for (const s of [16, 32, 48, 180, 192, 512]) {
     const logo = build('big', 'horizontal', pn.theme).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title[^>]*>.*?<\/title>/, '');
     body += `<g transform="translate(${x + 80} ${y + 100}) scale(.92)">${logo}</g>`;
     const ratio = contrast(pn.fg, pn.bg);
-    const label = outline(fontReg, `${pn.name}   KONTRAST ${ratio.toFixed(1)}:1   ${ratio >= 4.5 ? 'AA OK' : 'VAATA'}`, 17, 1, x + 80, y + ph - 44);
+    const label = outline(fontReg, `${pn.name}   CONTRAST ${ratio.toFixed(1)}:1   ${ratio >= 4.5 ? 'AA OK' : 'CHECK'}`, 17, 1, x + 80, y + ph - 44);
     const lc = contrast('#000000', pn.bg) > contrast('#FFFFFF', pn.bg) ? '#000000' : '#FFFFFF';
     body += `<path d="${label.d}" fill="${lc}" fill-opacity=".75"/>`;
   });
@@ -226,4 +225,4 @@ fs.copyFileSync(path.join(out, 'png', 'favicon-512.png'), path.join(pub, 'icon-5
 for (const n of ['nautilus-medium-horizontal-dark', 'nautilus-big-horizontal-dark', 'nautilus-big-vertical-dark', 'nautilus-small-dark']) {
   fs.copyFileSync(path.join(out, 'svg', `${n}.svg`), path.join(assetsLogo, `${n}.svg`));
 }
-console.log(`Valmis: ${files.length} logovarianti + favicon + kontrastitest -> ${path.relative(root, out)}`);
+console.log(`Done: ${files.length} logo variants + favicon + contrast test -> ${path.relative(root, out)}`);

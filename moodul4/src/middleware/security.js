@@ -57,7 +57,7 @@ function tokensMatch(a, b) {
 export function verifyCsrf(req, res, next) {
   const sent = req.body?._csrf || req.get('x-csrf-token');
   if (tokensMatch(sent, req.session?.csrfToken)) return next();
-  res.status(403).render('error', { title: 'Turvakontroll ebaõnnestus', message: 'Vormi turvavõti (CSRF) puudub või on aegunud. Laadi leht uuesti ja proovi veel kord.' });
+  res.status(403).render('error', { title: 'Security check failed', message: 'The form security token (CSRF) is missing or has expired. Reload the page and try again.' });
 }
 // Kõik olekut muutvad päringud vajavad tokenit. Faili üleslaadimisega vormid kontrollitakse
 // marsruudis pärast multer'it (verifyCsrf), sest enne seda pole vormi sisu loetud.
@@ -83,16 +83,16 @@ export function requireLogin(req, res, next) {
 }
 export const requireRole = (role) => (req, res, next) => {
   if (req.user?.role === role) return next();
-  res.status(403).render('error', { title: 'Õigused puuduvad', message: 'Selle toimingu jaoks on vaja administraatori õigusi.' });
+  res.status(403).render('error', { title: 'Not allowed', message: 'You need administrator rights for this action.' });
 };
 
 // ---------- Päringute piiramine (jõurünnakute vastu) ----------
 const limiter = (max, minutes, message) => rateLimit({
   windowMs: minutes * 60e3, limit: max, standardHeaders: 'draft-7', legacyHeaders: false,
   skip: () => config.isTest,
-  handler: (req, res) => res.status(429).render('error', { title: 'Liiga palju katseid', message }),
+  handler: (req, res) => res.status(429).render('error', { title: 'Too many attempts', message }),
 });
-export const loginLimiter = limiter(10, 15, 'Liiga palju sisselogimiskatseid. Proovi 15 minuti pärast uuesti.');
-export const formLimiter = limiter(8, 10, 'Liiga palju vormi saatmisi. Proovi mõne minuti pärast uuesti.');
+export const loginLimiter = limiter(10, 15, 'Too many sign-in attempts. Try again in 15 minutes.');
+export const formLimiter = limiter(8, 10, 'Too many form submissions. Try again in a few minutes.');
 
 export const ipHash = (ip) => crypto.createHmac('sha256', config.sessionSecret).update(String(ip)).digest('hex').slice(0, 32);

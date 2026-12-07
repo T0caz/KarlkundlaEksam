@@ -12,7 +12,7 @@ if (config.mail.host) {
 
 export async function sendMail({ to, subject, text, replyTo }) {
   if (!transport) {
-    if (!config.isTest) console.log(`[e-kiri, SMTP seadistamata] -> ${to}: ${subject}\n${text}\n`);
+    if (!config.isTest) console.log(`[email, SMTP not configured] -> ${to}: ${subject}\n${text}\n`);
     return false;
   }
   try {

@@ -1,6 +1,5 @@
-/* Nautilus — peamine stiilifail.
-   Struktuur: tokenid → alus → komponendid → paigutus → lehed.
-   Vite ühendab @import'id build'i ajal üheks minimeeritud failiks. */
+/* Nautilus v2 — main stylesheet.
+   tokens → base → components → layout → pages. Vite bundles the @imports into one minified file. */
 @import './tokens.css';
 @import './base.css';
 @import './components.css';

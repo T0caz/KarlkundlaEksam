@@ -15,7 +15,8 @@
     "setup": "npm run migrate && npm run seed",
     "dump": "node --disable-warning=ExperimentalWarning src/db/dump.js",
     "sync-assets": "node scripts/sync-assets.js",
-    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "reset": "node -e \"require('fs').rmSync('database/nautilus.sqlite',{force:true});['-wal','-shm'].forEach(s=>require('fs').rmSync('database/nautilus.sqlite'+s,{force:true}))\" && npm run setup"
   },
   "dependencies": {
     "@picocss/pico": "^2.1.1",
