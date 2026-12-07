@@ -9,14 +9,14 @@ import puppeteer from 'puppeteer-core';
 import * as chromeLauncher from 'chrome-launcher';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const out = path.resolve(root, '../moodul1/renderdused/veebileht');
+const out = path.resolve(root, '../moodul1/renderdused/website');
 fs.mkdirSync(out, { recursive: true });
 const PORT = 4174;
 const server = spawn(process.execPath, [path.join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(PORT), '--strictPort'], { cwd: root, stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 1500));
 
-const pages = { avaleht: 'index.html', ekspeditsioonid: 'ekspeditsioonid.html', detailleht: 'ekspeditsioon.html?id=hobelovi', kontakt: 'kontakt.html', registreerimine: 'registreeru.html' };
-const devices = { desktop: [1920, 1080], tablet: [768, 1024], mobiil: [390, 844] };
+const pages = { home: 'index.html', expeditions: 'expeditions.html', detail: 'expedition.html?id=silver-lion', contact: 'contact.html', register: 'register.html' };
+const devices = { desktop: [1920, 1080], tablet: [768, 1024], mobile: [390, 844] };
 const browser = await puppeteer.launch({ executablePath: chromeLauncher.Launcher.getInstallations()[0], headless: true, args: ['--no-sandbox'] });
 try {
   for (const [dev, [w, h]] of Object.entries(devices)) {
@@ -28,7 +28,7 @@ try {
         document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
         document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
         const st = document.createElement('style');
-        st.textContent = '*{animation:none!important;transition:none!important}.site-header{position:absolute!important}.depth-gauge{display:none!important}';
+        st.textContent = '*{animation:none!important;transition:none!important}.site-header{position:absolute!important}.depth-scale{display:none!important}.reticle{display:none!important}';
         document.head.append(st);
         const line = document.createElement('div');
         line.style.cssText = `position:absolute;left:0;right:0;top:${fold}px;height:0;border-top:2px dashed #ff4d6d;z-index:9999`;
@@ -39,7 +39,7 @@ try {
         document.body.style.position = 'relative';
         document.body.append(line);
       }, h);
-      await new Promise((r) => setTimeout(r, 600));
+      await new Promise((r) => setTimeout(r, 1800));
       await page.screenshot({ path: path.join(out, `${dev}-${w}-${name}.png`), fullPage: true });
       await page.close();
       console.log(`${dev} ${name}`);
