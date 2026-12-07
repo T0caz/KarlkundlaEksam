@@ -1,15 +1,15 @@
-# Sõltuvused ja build-kaustad — ei lähe Gitti
+# Dependencies and build folders — not in Git
 node_modules/
 dist/
 build/
 .vite/
 
-# Saladused
+# Secrets
 .env
 .env.*
 !.env.example
 
-# Andmebaas ja üleslaaditud failid (genereeritakse käsuga)
+# Database and uploads (created by npm run setup)
 *.sqlite
 *.sqlite-journal
 *.sqlite-wal
@@ -18,15 +18,15 @@ build/
 moodul4/uploads/*
 !moodul4/uploads/.gitkeep
 
-# Zipid ja ajutised failid
+# Zips and temporary files
 *.zip
 .DS_Store
 *.log
 coverage/
 .lighthouseci/
 
-# Kohalikud tööriistade seaded
+# Local tool settings
 .claude/
 
-# Pakkimise väljund
+# Packing output
 valjund/
