@@ -1,7 +1,7 @@
-// Ehitab Figma plugina faili moodul1/figma-plugin/code.js:
-//  - pildid (base64), logod (SVG), ikoonid (SVG) ja andmed lisatakse ASSETS objekti,
-//  - plugin.js transpileeritakse ES2017-ks (Figma liivakast).
-// Käivita: npm run figma   (kaustas tools/)
+// Builds the Figma plugin file moodul1/figma-plugin/code.js:
+//  - images (base64), logos (SVG), icons (SVG) and site data are put into one ASSETS object,
+//  - src/plugin.js is bundled down to ES2017 (the Figma plugin sandbox).
+// Run: npm run figma   (in tools/)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -14,68 +14,71 @@ const root = path.resolve(here, '..');
 const pluginDir = path.join(root, 'moodul1', 'figma-plugin');
 const orig = path.join(root, 'moodul2', 'originaalid');
 
-// ---- pildid ----
-const imgs = {
-  hero: ['hero-abyss', 1920, 'jpeg'],
-  'meduus-tervitab': ['meduus-tervitab', 640, 'png'],
-  'meduus-avastaja': ['meduus-avastaja', 640, 'png'],
-  tekstuur: ['tekstuur-kontuur', 1200, 'png'],
-  'sonar-hobelovi': ['sonar-hobelovi', 900, 'jpeg'],
-  'sonar-pohjataht': ['sonar-pohjataht', 900, 'jpeg'],
-  'exp-hobelovi-2': ['exp-hobelovi-2', 900, 'jpeg'],
-  'exp-jaalind-2': ['exp-jaalind-2', 900, 'jpeg'],
-};
 const { expeditions, events, regions } = await import(pathToFileURL(path.join(root, 'moodul3/src/js/data.js')).href);
 const T = await import(pathToFileURL(path.join(root, 'moodul3/src/js/templates.js')).href);
-for (const e of expeditions) imgs[`exp-${e.id}-1`] = [`exp-${e.id}-1`, 900, 'jpeg'];
+
+// ---- images: [source file, width] ----
+const imgs = {
+  'dot-field': ['dot-field', 1920],
+  'medu-1': ['medu-1', 720],
+  'sonar-northern-star': ['sonar-northern-star', 900],
+};
+for (const e of expeditions) {
+  imgs[`scan-${e.id}-1`] = [`scan-${e.id}-1`, 960];
+  if (e.popular || e === expeditions[0]) imgs[`scan-${e.id}-2`] = [`scan-${e.id}-2`, 960];
+}
+imgs[`sonar-${expeditions[0].id}`] = [`sonar-${expeditions[0].id}`, 960];
 
 const images = {};
 let total = 0;
-for (const [key, [file, width, fmt]] of Object.entries(imgs)) {
-  let s = sharp(path.join(orig, `${file}.png`)).resize({ width });
-  s = fmt === 'jpeg' ? s.jpeg({ quality: 80, mozjpeg: true }) : s.png({ palette: true, quality: 90, compressionLevel: 9 });
-  const buf = await s.toBuffer();
+for (const [key, [file, width]] of Object.entries(imgs)) {
+  const buf = await sharp(path.join(orig, `${file}.png`)).resize({ width }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
   images[key] = buf.toString('base64');
   total += buf.length;
 }
 
-// ---- logod ----
+// ---- logos ----
 const logos = {};
 for (const f of fs.readdirSync(path.join(root, 'moodul1/logo/svg'))) {
   if (!f.endsWith('.svg')) continue;
   logos[f.replace('nautilus-', '').replace('.svg', '')] = fs.readFileSync(path.join(root, 'moodul1/logo/svg', f), 'utf8');
 }
 
-// ---- ikoonid (samast spraidist, mida veebileht kasutab) ----
+// ---- icons (the same sprite the website uses) ----
 const icons = {};
 const sprite = fs.readFileSync(path.join(root, 'moodul3/src/partials/icons.html'), 'utf8');
 for (const m of sprite.matchAll(/<symbol id="i-([\w-]+)" viewBox="0 0 24 24">(.*?)<\/symbol>/g)) icons[m[1]] = m[2];
 
-// ---- andmed ----
+// ---- data ----
+const has = (k) => Boolean(images[k]);
 const data = {
-  expeditions: expeditions.map((e) => ({
-    id: e.id, name: e.name, tagline: e.tagline, description: e.description, program: e.program, included: e.included, wreck: e.wreck,
-    region: regions[e.region], place: e.place, coords: e.coords, depth: T.fmtDepth(e.depth), days: T.fmtDays(e.days),
-    date: T.fmtDate(e.date), dateIso: e.date, added: e.added, price: T.fmtPrice(e.price), rating: e.rating.toFixed(1).replace('.', ','),
-    reviews: e.reviews, temperature: e.temperature, visibility: e.visibility, seats: T.seatsInfo(e).text, seatsCls: T.seatsInfo(e).cls,
-    seatsLeft: e.seatsLeft, seatsTotal: e.seats, popular: e.popular,
-    image: `exp-${e.id}-1`, image2: imgs[`exp-${e.id}-2`] ? `exp-${e.id}-2` : `exp-${e.id}-1`,
-    images: e.id === 'hobelovi' ? ['exp-hobelovi-1', 'exp-hobelovi-2', 'sonar-hobelovi'] : [`exp-${e.id}-1`],
-  })),
+  expeditions: expeditions.map((e) => {
+    const seats = T.seatsInfo(e);
+    return {
+      id: e.id, cat: T.catOf(e), name: e.name, tagline: e.tagline, description: e.description, program: e.program, included: e.included, wreck: e.wreck,
+      region: regions[e.region], place: e.place, coords: e.coords, depth: T.fmtDepth(e.depth), depthScale: T.depthScale(e.depth), days: T.fmtDays(e.days),
+      date: T.fmtDate(e.date), dateShort: T.fmtDateShort(e.date), dateIso: e.date, added: e.added, price: T.fmtPrice(e.price), rating: e.rating.toFixed(1),
+      reviews: e.reviews, temperature: e.temperature, visibility: e.visibility, seats: seats.text, seatsCls: seats.cls,
+      seatsLeft: e.seatsLeft, seatsTotal: e.seats, popular: e.popular,
+      image: `scan-${e.id}-1`, image2: has(`scan-${e.id}-2`) ? `scan-${e.id}-2` : `scan-${e.id}-1`,
+      images: (e.images || []).filter(has),
+    };
+  }),
   events: events.map((ev) => Object.assign({}, ev, { dateShort: T.fmtDateShort(ev.date) })),
   contrast: [
-    ['Põhitekst #ECEAF7', P.text.primary], ['Summutatud tekst #B4B6D8', P.text.muted], ['Peen tekst #8C91BD', P.text.subtle],
-    ['Roheline aktsent #3CF0B1', P.glow[400]], ['Lilla link #C9A0E6', P.plum[300]], ['Koralli viga #FF8A9B', P.coral[400]],
-  ].map(([label, c]) => { const r = contrast(c, P.abyss[900]); return [label, r.toFixed(1), r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'ainult suur tekst']; })
-    .concat([['Valge tekst nupul plum-600 #7E40A6', contrast('#FFFFFF', P.plum[600]).toFixed(1), 'AA']]),
+    ['Bone text #EDE6DF', P.text.primary], ['Muted text #BCB2BD', P.text.muted], ['Subtle text #918699', P.text.subtle],
+    ['Plum accent #C29FDB', P.plum[300]], ['Plum core #A066C4', P.plum[500]], ['Signal orange #FF6B3D', P.glow[400]], ['Coral error #FF7D8E', P.coral[400]],
+  ].map(([label, c]) => { const r = contrast(c, P.abyss[900]); return [label, r.toFixed(2), r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'large text only']; })
+    .concat([['Ink text on plum-400 button #B085D2', contrast(P.abyss[900], P.plum[400]).toFixed(2), 'AA'], ['Ink text on bone ticket #EDE6DF', contrast(P.abyss[900], P.text.primary).toFixed(2), 'AAA']]),
 };
+for (const e of data.expeditions) for (const k of [e.image, e.image2, ...e.images]) if (!images[k]) throw new Error(`missing image ${k}`);
 
 // ---- bundle ----
 const result = await build({
   entryPoints: [path.join(pluginDir, 'src/plugin.js')],
   bundle: true, write: false, format: 'iife', target: 'es2017', charset: 'utf8', legalComments: 'none',
 });
-const header = `// GENEREERITUD FAIL — ära muuda käsitsi. Allikas: src/plugin.js, ehitaja: tools/build-figma-plugin.mjs\nconst ASSETS = ${JSON.stringify({ images, logos, icons, data })};\n`;
+const header = `// GENERATED FILE — do not edit. Source: src/plugin.js, built by tools/build-figma-plugin.mjs\nconst ASSETS = ${JSON.stringify({ images, logos, icons, data })};\n`;
 fs.writeFileSync(path.join(pluginDir, 'code.js'), header + result.outputFiles[0].text);
 const kb = (n) => `${Math.round(n / 1024)} KB`;
-console.log(`code.js valmis: ${kb(fs.statSync(path.join(pluginDir, 'code.js')).size)} (pildid ${kb(total)}, ${Object.keys(images).length} tk; ${Object.keys(logos).length} logo; ${Object.keys(icons).length} ikooni)`);
+console.log(`code.js ready: ${kb(fs.statSync(path.join(pluginDir, 'code.js')).size)} (images ${kb(total)}, ${Object.keys(images).length}; ${Object.keys(logos).length} logos; ${Object.keys(icons).length} icons)`);
