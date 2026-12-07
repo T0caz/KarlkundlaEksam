@@ -2,6 +2,7 @@
 
 **Author:** Karl Kundla · **Exam code:** 8F3E5A · **Variant 3:** deep-sea research station (shipwreck mapping)
 **Brand:** Nautilus · **Mascot:** jellyfish · **Logo:** lettermark · **Client colour:** plum-lilac
+**Live site:** <https://t0caz.github.io/KarlkundlaEksam/> · **Code:** <https://github.com/T0caz/KarlkundlaEksam>
 
 Nautilus is a deep-sea research station that maps shipwrecks with sonar and robots, publishes every scan for free,
 and takes curious people down in a research submersible — from a 17th-century galleon in the Baltic to the

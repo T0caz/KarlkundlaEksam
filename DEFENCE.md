@@ -11,7 +11,7 @@ choices.
 - [ ] Logo redrawn by you (exam rule!) and the files replaced (`node tools/import-own-logo.mjs`)
 - [ ] `moodul3`: `npm install && npm run dev` works
 - [ ] `moodul4`: `.env` filled in, `npm run setup && npm start` works, admin login works
-- [ ] GitHub link added to `moodul4/git-link.txt`, GitHub Pages works
+- [x] GitHub link added to `moodul4/git-link.txt`, GitHub Pages works
 - [ ] `bash tools/pack.sh` → `valjund/KarlkundlaEksam.zip` uploaded
 
 ## Demo order (about 10 minutes)

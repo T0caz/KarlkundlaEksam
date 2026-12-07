@@ -1,7 +1,8 @@
 Nautilus — exam project code repository (Git)
 
-GitHub: https://github.com/USERNAME/nautilus-exam
-(replace USERNAME after pushing to GitHub)
-
-Front-end on GitHub Pages: https://USERNAME.github.io/nautilus-exam/
+GitHub repository: https://github.com/T0caz/KarlkundlaEksam
+Front-end on GitHub Pages: https://t0caz.github.io/KarlkundlaEksam/
 Back-end folder in the repository: moodul4/
+
+Clone: git clone https://github.com/T0caz/KarlkundlaEksam.git
+Branches: main + the feature branches (feature/*, redesign/*), merged with --no-ff.

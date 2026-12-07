@@ -76,7 +76,7 @@ Performance 95–99, Accessibility, Best Practices and SEO 100.
 - **Real interactivity:** working filters + search + sort (state in the URL), reel (buttons, dots, keyboard, swipe),
   gallery + full-screen modal (`<dialog>`), form validation, donation calculator
 - **PWA:** manifest + service worker (offline)
-- **Hosting:** GitHub Pages (`.github/workflows/pages.yml` builds and publishes automatically)
+- **Hosting:** GitHub Pages — <https://t0caz.github.io/KarlkundlaEksam/> (`.github/workflows/pages.yml` builds and publishes on every push to `main`)
 
 ## Git and zip
 
