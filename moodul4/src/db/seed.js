@@ -13,14 +13,14 @@ export async function seed({ quiet = false, adminEmail, adminPassword } = {}) {
   const password = adminPassword || config.admin.password;
 
   if (email && password) {
-    if (password.length < 10) throw new Error('ADMIN_PASSWORD peab olema vähemalt 10 märki.');
+    if (password.length < 10) throw new Error('ADMIN_PASSWORD must be at least 10 characters.');
     const hash = await bcrypt.hash(password, 12);
     const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
     if (existing) db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hash, existing.id);
     else db.prepare('INSERT INTO users (email, name, password_hash, role) VALUES (?, ?, ?, ?)').run(email, config.admin.name, hash, 'admin');
-    if (!quiet) console.log(`✓ administraator ${email}`);
+    if (!quiet) console.log(`✓ administrator ${email}`);
   } else if (!quiet) {
-    console.warn('! ADMIN_EMAIL / ADMIN_PASSWORD puudub .env failis — administraatorit ei loodud.');
+    console.warn('! ADMIN_EMAIL / ADMIN_PASSWORD missing from .env — no administrator created.');
   }
 
   const count = db.prepare('SELECT COUNT(*) AS c FROM expeditions').get().c;
@@ -41,10 +41,10 @@ export async function seed({ quiet = false, adminEmail, adminPassword } = {}) {
         e.images.forEach((name, i) => img.run(lastInsertRowid, name, 'static', '', i));
       }
       const ev = d.prepare('INSERT INTO events (date, title, place, status, status_label, href) VALUES (?, ?, ?, ?, ?, ?)');
-      for (const x of events) ev.run(x.date, x.title, x.place, x.status, x.statusLabel, x.href ? x.href.replace(/^ekspeditsioon\.html\?id=/, '/ekspeditsioonid/') : null);
+      for (const x of events) ev.run(x.date, x.title, x.place, x.status, x.statusLabel, x.href ? x.href.replace(/^expedition\.html\?id=/, '/expeditions/') : null);
     });
-    if (!quiet) console.log(`✓ ${expeditions.length} ekspeditsiooni ja ${events.length} sündmust`);
-  } else if (!quiet) console.log('Ekspeditsioonid on juba olemas — jätan vahele.');
+    if (!quiet) console.log(`✓ ${expeditions.length} expeditions and ${events.length} events`);
+  } else if (!quiet) console.log('Expeditions already exist — skipping.');
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) seed().catch((e) => { console.error(e.message); process.exit(1); });
