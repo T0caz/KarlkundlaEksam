@@ -369,7 +369,7 @@ function buildFooter(bpKey) {
   ]);
 }
 function mark() {
-  const size = Math.round(inner() * 0.268);
+  const size = Math.round(inner() * 0.3); // "NAUTILUS" in Big Shoulders ExtraBold is ~3.28 × the font size wide
   return T('NAUTILUS', 'xl', { color: 'bone', name: 'footer mark', after: (t) => { try { t.fontSize = size; t.fills = []; t.strokes = [solid('bone', 0.3)]; t.strokeWeight = 1; } catch (e) { log('mark', e); } } });
 }
 function inst(comp, label, o) {
@@ -809,6 +809,9 @@ async function main() {
     for (const [node, target] of LINKS) {
       const dest = frames[target];
       if (!node || !dest) continue;
+      // Figma rejects a link to the frame the node is already in (e.g. "Station" on the Home page)
+      let inside = false; for (let p = node.parent; p; p = p.parent) if (p === dest) { inside = true; break; }
+      if (inside) continue;
       const transition = target === 'menu' ? { type: 'MOVE_IN', direction: 'LEFT', matchLayers: false, easing: { type: 'EASE_OUT' }, duration: 0.35 } : { type: 'SMART_ANIMATE', easing: { type: 'EASE_OUT' }, duration: 0.4 };
       try { await node.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: dest.id, navigation: 'NAVIGATE', transition }] }]); } catch (e) {
         try { await node.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: dest.id, navigation: 'NAVIGATE', transition: { type: 'DISSOLVE', easing: { type: 'EASE_OUT' }, duration: 0.3 } }] }]); } catch (e2) { log('link', e2); }
@@ -821,6 +824,11 @@ async function main() {
     rowY = top + rowH + 600;
   }
   try { page.flowStartingPoints = flows; } catch (e) { log('flow', e); }
+  // PNG export settings, so File → Export… renders every screen in one go
+  const png = (n, scale) => { try { n.exportSettings = [{ format: 'PNG', suffix: '', constraint: { type: 'SCALE', value: scale || 1 } }]; } catch (e) { log(`export ${n.name}`, e); } };
+  for (const n of pL.children) if (n.type === 'FRAME' && !n.name.startsWith('Row label')) png(n);
+  for (const n of pCover.children) if (n.type === 'FRAME' && n.name === 'Cover') png(n);
+  for (const n of pDS.children) if (n.type === 'FRAME') png(n);
   await figma.setCurrentPageAsync(pL);
   figma.viewport.scrollAndZoomIntoView(pL.children.slice(0, 2));
   if (ERRORS.length) { console.warn('Nautilus plugin warnings:\n' + ERRORS.join('\n')); await canvasLog(pCover, ERRORS.join('\n')); }

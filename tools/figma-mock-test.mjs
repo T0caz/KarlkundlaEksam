@@ -72,7 +72,7 @@ const ENUM = {
 const SETTABLE = new Set(['name', 'x', 'y', 'visible', 'opacity', 'fills', 'strokes', 'strokeWeight', 'strokeAlign', 'dashPattern', 'effects', 'cornerRadius', 'clipsContent',
   'layoutMode', 'itemSpacing', 'counterAxisSpacing', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'primaryAxisAlignItems', 'counterAxisAlignItems', 'layoutWrap',
   'layoutSizingHorizontal', 'layoutSizingVertical', 'layoutPositioning', 'layoutGrow', 'constraints', 'flowStartingPoints',
-  'strokeTopWeight', 'strokeRightWeight', 'strokeBottomWeight', 'strokeLeftWeight', ...TEXT_PROPS]);
+  'strokeTopWeight', 'strokeRightWeight', 'strokeBottomWeight', 'strokeLeftWeight', 'exportSettings', ...TEXT_PROPS]);
 
 const isAuto = (n) => n && n.layoutMode && n.layoutMode !== 'NONE';
 const insideInstance = (n) => { let p = n.parent; while (p) { if (p.type === 'INSTANCE') return true; p = p.parent; } return false; };
@@ -131,6 +131,7 @@ function makeNode(type, extra) {
           if (!d) fail('sihtmärk puudub');
           const pageOf = (x) => { let p = x; while (p && p.type !== 'PAGE') p = p.parent; return p; };
           if (pageOf(d) !== pageOf(proxy)) fail(`${n.name}: prototüübi sihtmärk teisel lehel`);
+          for (let p = proxy.parent; p; p = p.parent) if (p === d) fail(`${n.name}: prototype destination is its own ancestor (Figma rejects it)`);
           if (a.navigation === 'CHANGE_TO' && (n.type !== 'COMPONENT' || !n.parent || n.parent.type !== 'COMPONENT_SET' || d.parent !== n.parent)) fail(`${n.name}: CHANGE_TO ainult sama komplekti variantide vahel`);
           const tr = a.transition;
           if (tr) {
