@@ -1,54 +1,57 @@
-// Nautilus brändi ühised väärtused — kasutavad logo-, pildi- ja Figma-skriptid.
+// Nautilus brand values (v2) — shared by the logo, image and Figma scripts.
 // Põhivärv: kliendi soov "ploomililla" (plum-500). Palett on ehitatud selle ümber:
 // tumedad süvamere sinised (abyss), ploomililla skaala (plum) ja bioluminestsents-roheline aktsent (glow).
 
 export const palette = {
+  // "ink" — violet-black ocean at depth (backgrounds). Key name kept as `abyss` for older scripts.
   abyss: {
-    950: '#04050D',
-    900: '#080B1D',
-    800: '#0E1330',
-    700: '#161C44',
-    600: '#222A5E',
-    500: '#36407F',
+    950: '#070509',
+    900: '#0B0812',
+    800: '#120D1B',
+    700: '#1B1428',
+    600: '#2A2038',
+    500: '#3E3150',
   },
+  // Plum-lilac — the client's preferred colour ("ploomililla"); plum-500 is the brand core
   plum: {
-    50: '#F6EEFB',
-    100: '#EBDDF7',
-    200: '#DCC2F0',
-    300: '#C9A0E6',
-    400: '#B47DD8',
-    500: '#9B5BC4', // ploomililla — brändi põhivärv
-    600: '#7E40A6',
-    700: '#622F83',
-    800: '#45205D',
-    900: '#2A1238',
+    50: '#F5EEF8',
+    100: '#E9DDF1',
+    200: '#D7C1E7',
+    300: '#C29FDB',
+    400: '#B085D2',
+    500: '#A066C4',
+    600: '#8549AB',
+    700: '#67358A',
+    800: '#4A2464',
+    900: '#2C1540',
   },
+  // Signal orange — ROV / life-jacket orange, used sparingly for live data and sonar pings.
+  // Key name kept as `glow` for older scripts.
   glow: {
-    300: '#93F8D5',
-    400: '#3CF0B1', // bioluminestsents-roheline aktsent
-    500: '#19C98D',
-    600: '#0F9A6B',
+    300: '#FFA184',
+    400: '#FF6B3D',
+    500: '#E8522A',
+    600: '#B83E1E',
   },
-  ocean: {
-    400: '#4FB8F0',
-    500: '#2A8FD6',
-    700: '#123B6E',
-  },
-  coral: { 400: '#FF8A9B' }, // vead / hoiatused
+  ocean: { 400: '#7FA7C9', 500: '#4F7CA3', 700: '#22364F' },
+  coral: { 400: '#FF7D8E' },
   text: {
-    primary: '#ECEAF7',
-    muted: '#B4B6D8',
-    subtle: '#8C91BD',
-    onLight: '#0E1330',
+    primary: '#EDE6DF', // bone
+    muted: '#BCB2BD',
+    subtle: '#918699',
+    onLight: '#120D1B',
   },
   white: '#FFFFFF',
   black: '#000000',
 };
+palette.signal = palette.glow;
+palette.ink = palette.abyss;
+palette.bone = palette.text.primary;
 
 export const fonts = {
-  display: 'Unbounded', // pealkirjad, logo
-  body: 'Manrope', // sisu tekst
-  mono: 'JetBrains Mono', // andmed: sügavus, koordinaadid
+  display: 'Big Shoulders Display', // condensed headlines, numbers
+  serif: 'Newsreader', // body text and italic accents
+  mono: 'IBM Plex Mono', // instrument data: depth, coordinates, catalogue numbers
 };
 
 // WCAG kontrastsuhe

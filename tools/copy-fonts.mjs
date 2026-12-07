@@ -1,23 +1,20 @@
-// Kopeerib veebifondid (OFL-litsents) moodul1/fonts ja moodul3/src/assets/fonts kausta.
-// Ainult latin + latin-ext alamhulgad (eesti tähed õ ä ö ü š ž).
+// Copies the self-hosted web fonts (SIL OFL) to moodul1/fonts and moodul3/src/assets/fonts.
+// Latin + Latin Extended subsets only.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
-const pkgs = {
-  unbounded: '@fontsource-variable/unbounded',
-  manrope: '@fontsource-variable/manrope',
-  'jetbrains-mono': '@fontsource-variable/jetbrains-mono',
-};
+const files = [
+  ['@fontsource-variable/big-shoulders-display', ['big-shoulders-display-latin-wght-normal.woff2', 'big-shoulders-display-latin-ext-wght-normal.woff2'], 'big-shoulders-display'],
+  ['@fontsource-variable/newsreader', ['newsreader-latin-wght-normal.woff2', 'newsreader-latin-ext-wght-normal.woff2', 'newsreader-latin-wght-italic.woff2', 'newsreader-latin-ext-wght-italic.woff2'], 'newsreader'],
+  ['@fontsource/ibm-plex-mono', ['ibm-plex-mono-latin-400-normal.woff2', 'ibm-plex-mono-latin-500-normal.woff2', 'ibm-plex-mono-latin-ext-400-normal.woff2', 'ibm-plex-mono-latin-ext-500-normal.woff2'], 'ibm-plex-mono'],
+];
 const targets = [path.join(root, 'moodul1', 'fonts'), path.join(root, 'moodul3', 'src', 'assets', 'fonts')];
-for (const t of targets) fs.mkdirSync(t, { recursive: true });
-for (const [name, pkg] of Object.entries(pkgs)) {
+for (const t of targets) { fs.rmSync(t, { recursive: true, force: true }); fs.mkdirSync(t, { recursive: true }); }
+for (const [pkg, list, name] of files) {
   const dir = path.join(here, 'node_modules', pkg);
-  for (const sub of ['latin', 'latin-ext']) {
-    const f = `${name}-${sub}-wght-normal.woff2`;
-    for (const t of targets) fs.copyFileSync(path.join(dir, 'files', f), path.join(t, f));
-  }
+  for (const f of list) for (const t of targets) fs.copyFileSync(path.join(dir, 'files', f), path.join(t, f));
   fs.copyFileSync(path.join(dir, 'LICENSE'), path.join(targets[0], `${name}-OFL-LICENSE.txt`));
 }
-console.log('Fondid kopeeritud.');
+console.log('Fonts copied.');
