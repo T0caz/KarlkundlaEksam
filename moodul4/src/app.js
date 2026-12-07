@@ -49,10 +49,10 @@ export function createApp() {
   // mallidele kättesaadavad abifunktsioonid
   const assets = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/shared/assets.json'), 'utf8'));
   const urls = {
-    detail: (id) => `/ekspeditsioonid/${encodeURIComponent(id)}`,
-    register: (id) => `/registreeru?id=${encodeURIComponent(id)}`,
-    contact: () => '/kontakt?teema=ekspeditsioon',
-    list: () => '/ekspeditsioonid',
+    detail: (id) => `/expeditions/${encodeURIComponent(id)}`,
+    register: (id) => `/register?id=${encodeURIComponent(id)}`,
+    contact: () => '/contact?topic=expedition',
+    list: () => '/expeditions',
     home: () => '/',
   };
   app.locals.T = T;
@@ -63,12 +63,12 @@ export function createApp() {
   app.use('/admin', adminRoutes);
   app.use('/', publicRoutes);
 
-  app.use((req, res) => res.status(404).render('404', { page: '404', title: 'Lehte ei leitud — Nautilus' }));
+  app.use((req, res) => res.status(404).render('404', { page: '404', title: 'Page not found — Nautilus' }));
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {
-    if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).render('error', { page: 'error', title: 'Fail on liiga suur', message: 'Pildi suurus võib olla kuni 8 MB.' });
+    if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).render('error', { page: 'error', title: 'File too large', message: 'Images can be up to 8 MB.' });
     console.error(err);
-    res.status(500).render('error', { page: 'error', title: 'Midagi läks valesti', message: config.isProd ? 'Serveris tekkis viga. Proovi hiljem uuesti.' : err.message });
+    res.status(500).render('error', { page: 'error', title: 'Something went wrong', message: config.isProd ? 'The server hit an error. Please try again later.' : err.message });
   });
   return app;
 }
