@@ -68,7 +68,9 @@ for live data, pings and urgency.
 | Text | bone `#EDE6DF` / `#BCB2BD` / `#918699` | 16.1 / 9.6 / 5.7 ✅ |
 | Error | coral `#FF7D8E` | 8.0 : 1 ✅ |
 
-In Figma every colour is a **Variable**; the *Theme* collection has a Dark (ocean) and a Light (paper) mode.
+In Figma every colour is a **Variable** (*Nautilus / Primitives* + *Nautilus / Theme*). Figma's free plan allows
+one mode per collection, so the light (paper) theme is shown as a recoloured copy of the Contact page bound to the
+light tokens; on a paid plan the plugin adds a real Light mode.
 
 ## Type
 

@@ -660,7 +660,7 @@ function dsSection(title, desc, kids) {
 function buildDesignSystemContent(page) {
   BP = BPS.D;
   const sw = (k) => V(`colour/${k}`, { w: 196, gap: 8 }, [R(k, 196, 110, { fill: [solid(k)], stroke: ['bone', 0.14, 1] }), T(k, 'label'), T(C[k], 'mono', { color: 'bone-3' })]);
-  const palette = dsSection('Colour', 'Built around the client’s plum-lilac (plum-500 #A066C4). Ink is the violet-black of water at depth, bone is a warm paper white for text, and signal orange — the colour of ROVs and life jackets — is used only for live data, pings and urgency. All colours are Figma Variables; the Theme collection has Dark (ocean) and Light (paper) modes.', [
+  const palette = dsSection('Colour', `Built around the client’s plum-lilac (plum-500 #A066C4). Ink is the violet-black of water at depth, bone is a warm paper white for text, and signal orange — the colour of ROVs and life jackets — is used only for live data, pings and urgency. All colours are Figma Variables; ${LIGHT_MODE ? 'the Theme collection has Dark (ocean) and Light (paper) modes.' : 'the Theme collection has a Dark (ocean) mode, and the light (paper) theme is a copy of Contact bound to the light tokens (Figma’s free plan allows one mode).'}`, [
     H('ink', { gap: 16 }, ['ink-0', 'ink', 'ink-2', 'ink-3', 'ink-4'].map(sw)),
     H('bone', { gap: 16 }, ['bone', 'bone-2', 'bone-3'].map(sw)),
     H('plum', { gap: 16, wrap: true, w: 1720 }, ['plum-50', 'plum-200', 'plum-300', 'plum-400', 'plum-500', 'plum-600', 'plum-700', 'plum-800'].map(sw)),

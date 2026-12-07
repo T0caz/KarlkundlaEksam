@@ -18,7 +18,7 @@ choices.
 
 1. **Figma** (module 1): design system (colours = Variables, text styles, components with hover variants, motion
    notes) → desktop / tablet / mobile layouts with the above-the-fold line → ▶ Present: clickable prototype → light
-   theme (a Variables mode).
+   theme (Contact, recoloured with the light tokens — Figma's free plan allows one Variables mode).
 2. **Images** (module 2): `promptid.md` — tool, prompt, seed, iterations, post-processing, WebP/AVIF sizes.
 3. **Website** (module 3): `npm run dev` → move the pointer (lamp), click (sonar ping), scroll (depth readout and
    scale), filters, reel, gallery, form validation, mobile view (DevTools). Show the Lighthouse report.
