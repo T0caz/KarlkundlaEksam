@@ -68,7 +68,7 @@ Every requirement in the exam brief, and where it is met. ✅ done · ⚠️ nee
 | Lighthouse ≥ 90 in all 4 + report | ✅ | `moodul3/lighthouse/` (mobile 95–99, desktop 100) |
 | `node_modules` and `dist` in `.gitignore`, not in the zip | ✅ | `.gitignore`, `tools/pack.sh` |
 | ➕ WCAG 2.2 AA, CSS variables, animations, real interactivity, Vite, Lighthouse 95+, PWA | ✅ | `moodul3/README.md` |
-| ➕ Hosting (GitHub Pages) | ⚠️ | workflow ready (`.github/workflows/pages.yml`); needs the GitHub push |
+| ➕ Hosting (GitHub Pages) | ✅ | <https://t0caz.github.io/KarlkundlaEksam/> — built and published by `.github/workflows/pages.yml` |
 
 ## Module 4 — Back-end (30 + 10), variant B
 
@@ -86,7 +86,7 @@ Every requirement in the exam brief, and where it is met. ✅ done · ⚠️ nee
 | CSRF on state-changing forms | ✅ | `middleware/security.js` |
 | Secrets in `.env`, not in Git | ✅ | `.env.example`; `.env` ignored |
 | All code in Git, small imperative commits, feature branches | ✅ | `git log --oneline --graph` |
-| Git link as a text file in the zip | ⚠️ | `moodul4/git-link.txt` — fill in after the GitHub push |
+| Git link as a text file in the zip | ✅ | `moodul4/git-link.txt` → <https://github.com/T0caz/KarlkundlaEksam> |
 | ➕ REST API, roles, upload + image optimisation, Docker, CI, tests, search/filter/pagination, real e-mail | ✅ | `moodul4/README.md` §7–8 |
 | ➕ Publicly hosted back-end | — | not done (Render/Railway possible) |
 
