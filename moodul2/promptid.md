@@ -1,110 +1,149 @@
-# Moodul 2 — AI-pildid: promptid ja dokumentatsioon
+# Module 2 — AI images: prompts and documentation
 
-**Bränd:** Nautilus — süvamere uurimisjaam · **Teema:** vrakkide kaardistamine · **Põhivärv:** ploomililla `#9B5BC4`
+**Brand:** Nautilus — deep-sea research station · **Theme:** shipwreck mapping · **Client colour:** plum-lilac `#A066C4`
 
-> ⚠️ **Läbipaistvus:** KÕIK selle kausta pildid on AI-genereeritud.
-> Logo ja selle embleem (moodul1/logo) EI ole siit pärit — need on eraldi vektorkujundus.
+> ⚠️ **Transparency:** EVERY image in this folder was made with AI (Claude). They are not photographs and do not
+> show real wrecks. The logo (moodul1/logo) does **not** come from here.
 
-## Tööriist ja meetod
+## Tool and method
 
 | | |
 |---|---|
-| **AI-tööriist / mudel** | Claude Opus 5.5 (Anthropic), kasutatud Claude Code'i kaudu |
-| **Meetod** | Prompt → AI kirjutab pildi **koodina** (SVG-vektorillustratsioon või pikslipõhine müra + varjutus). Kood: [`tools/generate-images.mjs`](../tools/generate-images.mjs) |
-| **Renderdus** | sharp 0.34.5 (libvips 8.17, librsvg 2.61) — SVG → PNG |
-| **Seemned (seed)** | iga pildi juures; sama seeme annab alati täpselt sama pildi |
-| **Litsents** | Anthropicu kasutustingimuste järgi kuuluvad väljundi õigused kasutajale, ärikasutus lubatud. Vesimärke ei ole. |
-| **Taasloomine** | `cd tools && npm install && npm run images` |
+| **AI tool / model** | Claude Opus 5.5 (Anthropic), used through Claude Code |
+| **Method** | Prompt → the AI writes the image **as code**: a procedural 3D scene (a "point cloud" of up to ~120,000 points), a virtual camera and a renderer. Code: [`tools/generate-images.mjs`](../tools/generate-images.mjs) |
+| **Rendering** | Node.js + sharp 0.34 (libvips). Points are projected with a pinhole camera, depth-fogged, additively blended, then bloomed (blur + screen). HUD text is drawn from IBM Plex Mono glyph outlines (opentype.js) |
+| **Seeds** | listed for every image; the same seed always gives exactly the same picture |
+| **Licence** | Under Anthropic's terms the rights to the output belong to the user; commercial use allowed. No watermarks. |
+| **Re-create** | `cd tools && npm install && npm run images` (one image: `node generate-images.mjs scan-silver-lion-1`) |
 
-**Miks selline meetod?** Kood-genereeritud illustratsioonid on 100% brändi paletis (värvid tulevad otse failist `tools/brand.mjs`), ühtses stiilis, teravad igas suuruses ning neid saab muuta ühe parameetriga (nt allveelaeva asukoht, seeme). Kui õpetaja nõuab klassikalist pildimudelit (Firefly, Midjourney jne), on iga pildi juures ka **alternatiivne prompt**, millega saab sama faili asendada — failinimed ja mõõdud jäävad samaks.
+**Why this method?** Real wreck surveys are published as sonar point clouds and photogrammetry scans, so the whole
+site uses that visual language instead of "fantasy underwater art" that every AI site has. Code-generated renders
+are 100 % on the brand palette (colours come straight from `tools/brand.mjs`), consistent with each other, and can
+be changed with one parameter (camera angle, seed, point count). For each image there is also an **alternative
+prompt** for a classic image model (Firefly, Midjourney, etc.) — the file names and sizes stay the same, so a
+replacement drops straight in.
 
-## Järeltöötlus ja veebi-optimeerimine (kõigil piltidel)
+### Iterations (what changed and why)
 
-1. Originaal salvestatud kadudeta PNG-na → `originaalid/`
-2. Vähendatud mitmesse laiusesse (srcset jaoks) → `veeb/` ja `moodul3/public/img/`
-3. Formaadid: **AVIF** (kvaliteet 52, maskotil 60) ja **WebP** (kvaliteet 76, maskotil 82 + alfakanal)
-4. Maskotil on läbipaistev taust (alfakanal säilitatud)
-5. Sonarikaartidele lisati ülekiht: võrk, mõõtkava, sildid (tekst teisendatud kontuurideks)
-6. Open Graph pilt `og-image.jpg` (1200×630): hero kärbitud + logo peale (mozjpeg q82)
-
-Tulemus: hero 1600 px WebP ≈ 20 KB, AVIF ≈ 14 KB (originaal PNG ≈ 970 KB).
-
----
-
-## 1. Hero-pilt avalehele
-
-**Fail:** `hero-abyss` · 2400×1350 · seed 7 · laiused 640 / 1024 / 1600 / 2400
-**Otstarve:** avalehe hero taust (LCP-pilt, laaditakse eelisjärjekorras)
-
-**Prompt:**
-> Create a wide 16:9 deep-sea hero illustration for "Nautilus", a deep-sea research station that takes visitors on submersible expeditions to shipwrecks. Stylised flat-vector look with soft glows. Water gradient from dim blue at the top to almost black at the bottom; faint sunlight rays from the top; hundreds of tiny marine-snow particles. On the right: a domed research station on the seabed with glowing lilac and mint windows and a green beacon on its antenna. In the centre: a plum-coloured tourist submersible facing left, its headlight cone lighting a half-buried wooden galleon in the distance. Glowing jellyfish in plum (#C9A0E6) and bioluminescent mint (#3CF0B1). Dark silhouetted seabed and sea fans in the foreground. Keep the left 45% dark and calm for the headline text. Palette only: abyss navy #080B1D, plum #9B5BC4, mint #3CF0B1.
-
-**Alternatiivne prompt (Adobe Firefly / Midjourney):**
-> deep sea research station on the ocean floor, glowing dome windows, small purple submersible with headlight beam illuminating a sunken wooden galleon, bioluminescent jellyfish, marine snow, dark navy and plum purple palette with mint green glow accents, stylised vector illustration, cinematic, empty dark space on the left for text, 16:9 --no text, watermark
-
----
-
-## 2. Ekspeditsioonide pildid (galerii + detailleht) — 12 tk
-
-Iga ekspeditsiooni kohta 2 illustratsiooni + 1 sonarikaart (vt punkt 4). Mõõdud 1600×1000, laiused 480 / 800 / 1200 / 1600.
-
-| Fail | Seed | Prompt (lühidalt) |
+| Round | Problem | Fix |
 |---|---|---|
-| `exp-hobelovi-1` | 11 | 17. sajandi galeon "Hõbelõvi" Läänemere põhjas, kreenis −7°, murdunud mastid, auk pardas koos nähtavate roietega; vasakult tuleb ploomililla allveelaev, mille prožektor valgustab vraki; rohekas-sinine Läänemere vesi, valguskiired, kalaparv. |
-| `exp-hobelovi-2` | 12 | Sama galeoni ahtri lähivaade (2,1× suum), kahuriavad ja ahtriaknad; paremalt roheline ROV-robot valgusega; esiplaanil merelehvikud. |
-| `exp-pohjataht-1` | 21 | 1912. aasta aurik "Põhjatäht" Soome lahe põhjas; ROV skaneerib kere rohelise laservõrguga (kaardistamise efekt, hele skaneerimisjoon); laserikiired ROV-ist kerele. |
-| `exp-pohjataht-2` | 22 | Auriku vööri lähivaade: illuminaatorid, roostejooned; paremal ülal allveelaev prožektoriga; kaks helendavat meduusi. |
-| `exp-kuristiku-kroon-1` | 31 | Hüdrotermaalsed allikad 6100 m sügavusel: kolm musta korstnat suitsupilvedega, punaste otstega torujad ussid; nõlval lebab vana batüskaaf "Kroon"; ROV valgustab; peaaegu must vesi. |
-| `exp-kuristiku-kroon-2` | 32 | Kahe musta suitsetaja lähivaade, esiplaanil suur torujate usside koloonia; vasakult ROV valguskoonus; roheline meduus. |
-| `exp-jaalind-1` | 41 | Arktika: helesinine jäälagi koos jääpurikatega (brinicles), valgus paistab läbi jää; põhjas püstiste mastidega 1897. aasta parklaev "Jäälind"; allveelaev valgustab. |
-| `exp-jaalind-2` | 42 | Jäälae lähivaade, allveelaev tõuseb jää poole; all paistavad parklaeva mastid; kalaparv. |
-| `exp-polaris-1` | 51 | 1961. aastal tormis uppunud kaubalaev "Polaris Meridian" (meeskond päästeti) 1240 m sügavusel, kreenis −10°, lastikraanad; allveelaev prožektoriga; väga tume vesi. |
-| `exp-polaris-2` | 52 | Kaubalaeva kere lähivaade rohelise skaneerimisvõrguga, ROV-i laserikiired. |
-| `exp-amfoorad-1` | 61 | Rooma kaubalaeva amfooride kuhi liivasel põhjal 62 m sügavusel; heledam türkiissinine vesi, tugevad päikesekiired, kaks kalaparve, allveelaev. |
-| `exp-amfoorad-2` | 62 | Amfooride lähivaade (2,1× suum), kahe sangaga savinõud, karbid ja ladestused nende pinnal. |
+| 1 | Wrecks sank into the seabed, only the masts were visible | hull raised (`y 3.2 / 3.6`) and the seabed "scour" pit made shallower |
+| 2 | Renders too dark on a dark page | `gain` parameter added (0.6 scans, 1.1 mascot) and exposure 1.3 for the mascot |
+| 3 | Mascot seen from below looked like a blob | camera moved above the bell, so the ring of the bell and the trailing tentacles read |
+| 4 | HUD text was a system font | HUD labels drawn from IBM Plex Mono outlines so they match the site's data font |
 
-**Ühine stiiliosa (lisati igale promptile):**
-> Stylised flat-vector underwater illustration, 16:10, soft glows and blur for depth, vignette, palette strictly from: abyss navy #04050D–#36407F, plum #45205D–#F6EEFB, bioluminescent mint #3CF0B1, coral accent #FF8A9B. No text, no logos.
+## Post-processing and web optimisation (all images)
 
-**Alternatiivne prompt (näide, Firefly):**
-> sunken 17th century wooden galleon tilted on the Baltic seabed, broken masts, purple submersible headlight illuminating the hull, teal-blue water, light rays, fish school, stylised vector illustration, plum and mint accents, 16:10, no text
+1. Original saved as lossless PNG → `originaalid/`
+2. Resized to several widths for `srcset` → `veeb/` and `moodul3/public/img/`
+3. Formats: **AVIF** (quality 55, mascot 60) and **WebP** (quality 78, mascot 84 with alpha)
+4. The mascot keeps a transparent background (alpha channel)
+5. Scans get a HUD overlay (catalogue number, depth, point count, scale bar); sonar maps get a grid and labels
+6. Open Graph image `og-image.jpg` (1200×630): the hero scan cropped, mozjpeg q84
+
+Result: hero 1600 px — WebP 72 KB, AVIF 52 KB (original PNG 4.1 MB).
 
 ---
 
-## 3. Maskott "meduus" — 2 variatsiooni
+## 1. Hero scan — station and wreck
 
-**Failid:** `meduus-tervitab`, `meduus-avastaja` · 1200×1200 · läbipaistev taust · seed 71 / 72 · laiused 400 / 800
+**File:** `hero-scan` · 2400×1350 · seed 7 · widths 640 / 1024 / 1600 / 2400
+**Use:** Open Graph / social preview and the station section; the live page background is the WebGL dot field
 
-**Prompt (tervitab):**
-> Friendly cartoon jellyfish mascot named "Medu" for the Nautilus deep-sea station. Round translucent plum-lilac bell with a radial gradient (light lilac top-left → plum #9B5BC4 → deep plum), soft white highlight, scalloped bottom edge, glowing mint spots. Big dark eyes with white sparkles, coral blush cheeks, small smile. Three soft oral arms and seven wavy tentacles ending in glowing mint dots. Soft plum halo. Transparent background, centred, no text.
-
-**Prompt (avastaja):**
-> Same jellyfish mascot as an explorer: winking, wearing a dark headband with a glowing mint headlamp, one tentacle waving, another holding a small glowing mint lantern. Transparent background.
-
-**Järeltöötlus:** alfakanal säilitatud (WebP + AVIF läbipaistvusega).
-
----
-
-## 4. Taust / tekstuur ja sonarikaardid
-
-**Fail:** `tekstuur-kontuur` · 1600×1000 · läbipaistev · seed 909 · laiused 800 / 1600
 **Prompt:**
-> Seamless topographic contour-line texture for section backgrounds: thin lilac (#B47DD8) contour lines with every fifth line in mint (#3CF0B1), transparent background, subtle, like a bathymetric chart.
+> Render a wide 16:9 point-cloud scan of the seabed at night, as if captured by a research ROV's lidar. Only points,
+> no surfaces. Left: a 17th-century wooden galleon lying on its side, half buried, with a scour pit around the hull.
+> Right: a small domed research station on legs. Two jellyfish drift above it, the larger one in the upper centre.
+> Fill the water with 90,000 points of marine snow that fade with distance. Points are bone-white `#EDE6DF` and
+> plum `#A066C4`, a few signal-orange `#FF6B3D`, on ink `#0B0812`. Soft bloom, strong depth fog. Keep the left
+> third calm for text.
 
-**Failid:** `sonar-hobelovi`, `sonar-pohjataht`, `sonar-kuristiku-kroon`, `sonar-jaalind`, `sonar-polaris`, `sonar-amfoorad` · 1600×1000 · seed 101–106 · laiused 480 / 800 / 1600
+**Alternative prompt (image model):** *"Lidar point-cloud scan of a sunken wooden galleon and a small domed seabed
+research station, millions of tiny glowing dots, bone white and plum purple on near-black violet, depth fog,
+scientific visualisation, no text, 16:9"*
+
+## 2. Expedition scans — 6 wrecks × 2 views (12 images)
+
+**Files:** `scan-<id>-1` (wide view) and `scan-<id>-2` (close view) · 1600×1000 · widths 480 / 800 / 1200 / 1600
+**Use:** expedition cards (log entries), dive reel, gallery on the detail page
+
+| id | Catalogue | Scene | Seed |
+|---|---|---|---|
+| silver-lion | NX-0118 | 17th-c. galleon, intact masts, Baltic Sea, 118 m | 11 |
+| northern-star | NX-0086 | steamship broken at midships, Gulf of Finland, 86 m | 21 |
+| ice-bird | NX-0310 | three-masted barque under ice, Arctic, 310 m | 41 |
+| polaris-meridian | NX-1240 | 70 m freighter with deck cranes, North Atlantic, 1,240 m | 51 |
+| abyss-crown | NX-6100 | hydrothermal vent chimneys + a lost bathyscaphe, Pacific, 6,100 m | 31 |
+| amphora-wreck | NX-0062 | Roman amphora field, Mediterranean, 62 m | 61 |
+
+**Prompt (template, `<scene>` from the table):**
+> Build `<scene>` as a procedural 3D point cloud: a noisy seabed with a scour pit where the hull rests, the vessel
+> made of lines, cylinders and boxes sampled into points, slightly rolled and buried. Add 30,000 points of marine
+> snow. View 1: wide three-quarter view from 25 m away. View 2: close view of the most recognisable detail (stern,
+> boiler, cranes, chimneys, amphora pile). Palette: ink background, bone and plum points, signal orange only on the
+> highest points. Overlay a HUD in IBM Plex Mono: top-left "SCAN <catalogue> / <NAME>", top-right "DEPTH <m>",
+> bottom-left "POINTS <count> · RES 2 CM", bottom-right a scale bar (10 m or 2 m).
+
+**Alternative prompt:** *"Photogrammetry point-cloud scan of `<scene>` on the seabed, glowing dots, bone white and
+plum on black, technical HUD overlay with catalogue number and depth, scientific visualisation, 16:10"*
+
+## 3. Multibeam sonar maps (6 images)
+
+**Files:** `sonar-<id>` · 1600×1000 · seed 100 + index · widths 480 / 800 / 1200 / 1600
+**Use:** third gallery image on the detail page; the contact page map card (`sonar-northern-star`)
+
 **Prompt:**
-> Top-down multibeam sonar (MBES) bathymetry map of a shipwreck: hillshaded seabed relief with fine contour lines, the wreck as a raised elongated shape with a scour pit around it and a scattered debris field; colour map from abyss navy through plum and lilac to mint for the highest points. Overlay: faint grid, title label "MBES SKANN // <vraki nimi>", depth and ship type, 50 m scale bar, depth colour legend, north arrow, dashed survey circle.
+> Make a top-down multibeam sonar bathymetry map of the seabed around `<wreck>`: value-noise terrain, the wreck as a
+> raised elongated shape with a scour shadow, survey track lines. Colour map from ink → deep plum → plum → lilac →
+> bone → pale orange for the shallowest points. Add a fine grid, a north arrow, a scale bar and a label with the
+> catalogue number and depth.
 
-**Kasutus:** ekspeditsiooni detaillehe karusellis 3. pildina ja avalehe kaardistamise sektsioonis.
+**Alternative prompt:** *"Multibeam sonar bathymetry map of a shipwreck on the seabed, top-down, purple-to-white
+colour ramp on black, survey grid and scale bar, scientific chart style"*
+
+## 4. Mascot "Medu" the jellyfish — 2 variations
+
+**Files:** `medu-1` (resting, from above) and `medu-2` (pulsing, swaying, side view) · 1200×1200 · transparent ·
+seeds 71 / 72 · widths 400 / 800
+**Use:** "Specimen 001" card on the home page; brand character for social posts
+
+**Prompt:**
+> Build the brand mascot, a friendly moon jellyfish called Medu, as a point cloud: a dome-shaped bell with a ring of
+> four gonads (the "N" lettermark's bell), frilled oral arms and 24 long trailing tentacles. Variation 1: calm,
+> camera slightly above. Variation 2: the bell contracting (pulse 0.85) and tentacles swaying (1.6), camera from
+> the side. Plum and lilac points with a bone-white rim, transparent background, no text.
+
+**Alternative prompt:** *"Cute moon jellyfish mascot made of glowing particles, plum and lilac with white rim,
+transparent background, centred, no text"*
+
+## 5. Dot field (static frame of the live background)
+
+**File:** `dot-field` · 1920×1080 · seed 3 · widths 960 / 1920
+**Use:** background of every Figma layout; reference frame for the WebGL animation (`moodul3/src/js/ocean.js`)
+
+**Prompt:**
+> Scatter 54,000 points along three wide cubic-Bézier "currents" that cross the frame like plankton streams.
+> Points are distributed with a soft gaussian falloff across each current. 45 % bone, 51 % plum, 4 % signal orange,
+> random brightness 35–100 %, on ink `#0B0812`.
 
 ---
 
-## 5. Ikoonikomplekt
+## Files
 
-Veebilehe ikoonid (`moodul3/src/icons.svg`) on SVG-vektorid (2 px joon), mis on samuti Claude'i poolt koodina kirjutatud (mitte pildimudeli väljund). Need asuvad moodulis 1/3, sest neid kasutatakse kujunduses ja koodis otse vektorina.
+| Original (`originaalid/`) | Size | Web versions (`veeb/`) |
+|---|---|---|
+| hero-scan.png | 2400×1350 | 640 / 1024 / 1600 / 2400 · AVIF + WebP |
+| scan-<id>-1.png, scan-<id>-2.png (12) | 1600×1000 | 480 / 800 / 1200 / 1600 · AVIF + WebP |
+| sonar-<id>.png (6) | 1600×1000 | 480 / 800 / 1200 / 1600 · AVIF + WebP |
+| medu-1.png, medu-2.png | 1200×1200 (alpha) | 400 / 800 · AVIF + WebP |
+| dot-field.png | 1920×1080 | 960 / 1920 · AVIF + WebP |
 
-## Failide ülevaade
+**22 originals** (requirement: at least 6). `manifest.json` lists the exact pixel sizes.
 
-- `originaalid/` — 22 PNG originaali (kadudeta)
-- `veeb/` — optimeeritud WebP + AVIF (kõik srcset suurused) + `og-image.jpg`
-- `manifest.json` — iga pildi mõõdud ja failisuurused (genereeritakse automaatselt)
+## How the images are used on the site
+
+- `<picture>` with AVIF → WebP → `<img>` fallback and `srcset` + `sizes` for every width.
+- `width` / `height` attributes on every `<img>` (no layout shift), `loading="lazy"` + `decoding="async"` below the
+  fold.
+- Every image has a descriptive `alt` written for the content (e.g. *"Point-cloud scan of The Silver Lion galleon
+  lying on its side in the Gotland Deep"*).

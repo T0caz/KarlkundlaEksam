@@ -1,7 +1,7 @@
-Nautilus — eksamitöö koodihoidla (Git)
+Nautilus — exam project code repository (Git)
 
-GitHub: https://github.com/KASUTAJANIMI/nautilus-eksam
-(asenda KASUTAJANIMI pärast GitHubi üleslaadimist)
+GitHub: https://github.com/USERNAME/nautilus-exam
+(replace USERNAME after pushing to GitHub)
 
-Front-end GitHub Pagesis: https://KASUTAJANIMI.github.io/nautilus-eksam/
-Back-end kaust hoidlas: moodul4/
+Front-end on GitHub Pages: https://USERNAME.github.io/nautilus-exam/
+Back-end folder in the repository: moodul4/

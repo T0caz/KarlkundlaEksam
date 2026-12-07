@@ -1,4 +1,4 @@
-name: Front-end GitHub Pagesisse
+name: Publish front-end to GitHub Pages
 on:
   push:
     branches: [main]

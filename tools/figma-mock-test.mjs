@@ -19,9 +19,9 @@ let idc = 0;
 const all = new Map();
 const loadedFonts = new Set();
 const AVAILABLE = {
-  Unbounded: ['Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold', 'Black'],
-  Manrope: ['ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'],
-  'JetBrains Mono': ['Thin', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold'],
+  'Big Shoulders Display': ['Thin', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold', 'Black'],
+  Newsreader: ['Regular', 'Italic', 'Medium', 'Medium Italic', 'SemiBold'],
+  'IBM Plex Mono': ['Regular', 'Italic', 'Medium', 'SemiBold', 'Bold'],
   Inter: ['Regular', 'Medium', 'Semi Bold', 'Bold'],
 };
 const fail = (msg) => { throw new Error(msg); };
@@ -71,7 +71,8 @@ const ENUM = {
 };
 const SETTABLE = new Set(['name', 'x', 'y', 'visible', 'opacity', 'fills', 'strokes', 'strokeWeight', 'strokeAlign', 'dashPattern', 'effects', 'cornerRadius', 'clipsContent',
   'layoutMode', 'itemSpacing', 'counterAxisSpacing', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'primaryAxisAlignItems', 'counterAxisAlignItems', 'layoutWrap',
-  'layoutSizingHorizontal', 'layoutSizingVertical', 'layoutPositioning', 'layoutGrow', 'constraints', 'flowStartingPoints', ...TEXT_PROPS]);
+  'layoutSizingHorizontal', 'layoutSizingVertical', 'layoutPositioning', 'layoutGrow', 'constraints', 'flowStartingPoints',
+  'strokeTopWeight', 'strokeRightWeight', 'strokeBottomWeight', 'strokeLeftWeight', 'exportSettings', ...TEXT_PROPS]);
 
 const isAuto = (n) => n && n.layoutMode && n.layoutMode !== 'NONE';
 const insideInstance = (n) => { let p = n.parent; while (p) { if (p.type === 'INSTANCE') return true; p = p.parent; } return false; };
@@ -130,6 +131,7 @@ function makeNode(type, extra) {
           if (!d) fail('sihtmärk puudub');
           const pageOf = (x) => { let p = x; while (p && p.type !== 'PAGE') p = p.parent; return p; };
           if (pageOf(d) !== pageOf(proxy)) fail(`${n.name}: prototüübi sihtmärk teisel lehel`);
+          for (let p = proxy.parent; p; p = p.parent) if (p === d) fail(`${n.name}: prototype destination is its own ancestor (Figma rejects it)`);
           if (a.navigation === 'CHANGE_TO' && (n.type !== 'COMPONENT' || !n.parent || n.parent.type !== 'COMPONENT_SET' || d.parent !== n.parent)) fail(`${n.name}: CHANGE_TO ainult sama komplekti variantide vahel`);
           const tr = a.transition;
           if (tr) {
@@ -142,6 +144,8 @@ function makeNode(type, extra) {
       n.reactions = rs;
     },
     async setTextStyleIdAsync(id) { if (n.type !== 'TEXT') fail('stiil'); if (!STYLES.has(id)) fail('tundmatu stiil'); },
+    setRangeFontName(s, e, f) { if (n.type !== 'TEXT') fail('range'); if (e > n.characters.length || s < 0 || s >= e) fail(`setRangeFontName ${s}-${e}`); if (!loadedFonts.has(fk(f))) fail(`range font ${fk(f)} pole laaditud`); },
+    setRangeFontSize(s, e, v) { if (n.type !== 'TEXT') fail('range'); if (e > n.characters.length || s < 0 || s >= e || !(v > 0)) fail(`setRangeFontSize ${s}-${e}`); },
     setRangeFills(s, e, p) { if (n.type !== 'TEXT') fail('range'); if (e > n.characters.length || s < 0 || s >= e) fail(`setRangeFills ${s}-${e} / ${n.characters.length}`); checkPaints(p, 'rangeFills'); },
     createInstance() {
       if (n.type !== 'COMPONENT') fail(`${n.name}: createInstance ainult komponendil`);
@@ -150,6 +154,7 @@ function makeNode(type, extra) {
     clone() { const c = cloneNode(proxy); if (n.parent) n.parent.appendChild(c); return c; },
     setExplicitVariableModeForCollection(col, mode) { if (!col || !col.modes.some((m) => m.modeId === mode)) fail('variable mode'); },
     async loadAsync() {},
+    remove() { if (n.type === 'PAGE') { PAGES.list.splice(PAGES.list.indexOf(proxy), 1); return; } if (n.parent) n.parent.children.splice(n.parent.children.indexOf(proxy), 1); },
     _set(k, v) { n[k] = v; },
   });
   all.set(n.id, proxy);
@@ -174,7 +179,7 @@ const figma = {
   get currentPage() { return PAGES.current; },
   set currentPage(v) { fail('dynamic-page: kasuta setCurrentPageAsync'); },
   async setCurrentPageAsync(p) { PAGES.current = p; },
-  createPage() { return makePage('Page'); },
+  createPage() { if (process.env.FIGMA_FREE && PAGES.list.length >= 3) throw new Error('Starter plan: 3 pages per file'); return makePage('Page'); },
   createFrame() { const f = makeNode('FRAME'); PAGES.current.appendChild(f); return f; },
   createComponent() { const f = makeNode('COMPONENT'); PAGES.current.appendChild(f); return f; },
   createText() { const f = makeNode('TEXT'); PAGES.current.appendChild(f); return f; },
@@ -191,9 +196,12 @@ const figma = {
   combineAsVariants(nodes, parent) {
     if (!nodes.length || nodes.some((x) => x.type !== 'COMPONENT')) fail('combineAsVariants: ainult komponendid');
     for (const x of nodes) if (!/=/.test(x.name)) fail(`variandi nimi peab olema "Omadus=Väärtus": ${x.name}`);
+    const pageOf = (x) => { let q = x; while (q && q.type !== 'PAGE') q = q.parent; return q; };
+    for (const x of nodes) if (pageOf(x) !== pageOf(parent)) fail(`combineAsVariants: ${x.name} is on another page than the parent`);
     const set = makeNode('COMPONENT_SET'); parent.appendChild(set); for (const x of nodes) set.appendChild(x); return set;
   },
   async loadFontAsync(f) { if (!(AVAILABLE[f.family] || []).includes(f.style)) throw new Error(`font ${fk(f)} puudub`); loadedFonts.add(fk(f)); },
+  async getLocalTextStylesAsync() { return []; },
   createTextStyle() {
     const s = { id: `S:${++idc}`, name: '', fontSize: 12 };
     STYLES.add(s.id);
@@ -205,7 +213,7 @@ const figma = {
     createVariableCollection(name) {
       const col = { id: `VC:${++idc}`, name, modes: [{ modeId: `M:${++idc}`, name: 'Mode 1' }] };
       col.renameMode = (id, nm) => { const m = col.modes.find((x) => x.modeId === id); if (!m) fail('mode'); m.name = nm; };
-      col.addMode = (nm) => { const id = `M:${++idc}`; col.modes.push({ modeId: id, name: nm }); return id; };
+      col.addMode = (nm) => { if (process.env.FIGMA_FREE) throw new Error('Starter plan: 1 mode per collection'); const id = `M:${++idc}`; col.modes.push({ modeId: id, name: nm }); return id; };
       return col;
     },
     createVariable(name, col, type) {
@@ -213,6 +221,7 @@ const figma = {
       if (!['COLOR', 'FLOAT', 'STRING', 'BOOLEAN'].includes(type)) fail('tüüp');
       return { id: `V:${++idc}`, name, resolvedType: type, setValueForMode(m, v) { if (!col.modes.some((x) => x.modeId === m)) fail('mode'); if (type === 'COLOR' && v.type !== 'VARIABLE_ALIAS') checkColor(v, true, name); if (type === 'FLOAT' && typeof v !== 'number') fail('float'); } };
     },
+    async getLocalVariableCollectionsAsync() { return []; },
     createVariableAlias(v) { if (!v || !v.id) fail('alias'); return { type: 'VARIABLE_ALIAS', id: v.id }; },
     setBoundVariableForPaint(p, field, v) { if (p.type !== 'SOLID' || field !== 'color' || !v) fail('bind'); return Object.assign({}, p, { boundVariables: { color: { type: 'VARIABLE_ALIAS', id: v.id } } }); },
   },
@@ -230,7 +239,7 @@ console.log(`closePlugin: ${closed}  (${Date.now() - t0} ms)`);
 for (const w of warnings) console.log(w);
 for (const p of PAGES.list) {
   const count = p.findAll(() => true).length;
-  console.log(`  ${p.name.padEnd(20)} ${String(p.children.length).padStart(3)} ülataseme sõlme, ${count} kokku: ${p.children.map((c) => c.name).filter((x) => /—|Kaas|Nupp|Päis|Jalus|kaart/.test(x)).slice(0, 12).join(' | ')}`);
+  console.log(`  ${p.name.padEnd(20)} ${String(p.children.length).padStart(3)} ülataseme sõlme, ${count} kokku: ${p.children.map((c) => c.name).filter((x) => /—|Cover|Button|Header|Footer|card/.test(x)).slice(0, 12).join(' | ')}`);
 }
 const links = [...all.values()].filter((n) => n.reactions && n.reactions.length).length;
 console.log(`  prototüübi/hover interaktsioone: ${links}`);
