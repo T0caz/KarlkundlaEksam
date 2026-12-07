@@ -14,9 +14,9 @@ r.get('/expeditions', (req, res) => {
 
 r.get('/expeditions/:slug', (req, res) => {
   const exp = Exp.bySlug(req.params.slug);
-  if (!exp) return res.status(404).json({ error: 'Ekspeditsiooni ei leitud' });
+  if (!exp) return res.status(404).json({ error: 'Expedition not found' });
   res.json({ data: strip(exp) });
 });
 
-r.use((req, res) => res.status(404).json({ error: 'Tundmatu API aadress' }));
+r.use((req, res) => res.status(404).json({ error: 'Unknown API route' }));
 export default r;

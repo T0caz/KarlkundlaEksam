@@ -1,9 +1,9 @@
 <%- include('top') %>
-<hgroup><h1>Kontaktivormi sõnumid</h1><p>Avalehe kontaktivormi kaudu saadetud sõnumid (uusimad ees).</p></hgroup>
-<% if (!messages.length) { %><p>Sõnumeid veel pole.</p><% } else { %>
+<hgroup><h1>Contact form messages</h1><p>Messages sent through the contact form (newest first).</p></hgroup>
+<% if (!messages.length) { %><p>No messages yet.</p><% } else { %>
 <div class="overflow-auto">
 <table class="striped">
-  <thead><tr><th scope="col">Aeg</th><th scope="col">Saatja</th><th scope="col">Teema</th><th scope="col">Sõnum</th><th scope="col">Olek</th></tr></thead>
+  <thead><tr><th scope="col">Time</th><th scope="col">From</th><th scope="col">Topic</th><th scope="col">Message</th><th scope="col">Status</th></tr></thead>
   <tbody>
   <% for (const m of messages) { %>
     <tr>
@@ -12,10 +12,10 @@
       <td><%= m.topic %></td>
       <td class="wrap-text"><%= m.message %></td>
       <td>
-        <% if (m.is_read) { %><span class="badge-off">loetud</span><% } else { %>
-        <form method="post" action="/admin/sonumid/<%= m.id %>/loetud" class="actions"><input type="hidden" name="_csrf" value="<%= csrfToken() %>"><button class="secondary" type="submit">Märgi loetuks</button></form>
+        <% if (m.is_read) { %><span class="badge-off">read</span><% } else { %>
+        <form method="post" action="/admin/messages/<%= m.id %>/read" class="actions"><input type="hidden" name="_csrf" value="<%= csrfToken() %>"><button class="secondary" type="submit">Mark as read</button></form>
         <% } %>
-        <small><%= m.email_sent ? 'e-kiri saadetud' : 'e-kirja ei saadetud' %></small>
+        <small><%= m.email_sent ? 'email sent' : 'email not sent' %></small>
       </td>
     </tr>
   <% } %>

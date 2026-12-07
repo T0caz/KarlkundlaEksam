@@ -4,77 +4,77 @@
   const err = (k) => (errors[k] ? `aria-invalid="true" aria-describedby="err-${k}"` : '');
   const msg = (k) => (errors[k] ? `<small id="err-${k}">${T.esc(errors[k])}</small>` : '');
   const checked = (k) => (values[k] === true || values[k] === '1' || values[k] === 'on' ? 'checked' : '');
-  const action = exp ? `/admin/ekspeditsioonid/${exp.dbId}` : '/admin/ekspeditsioonid';
+  const action = exp ? `/admin/expeditions/${exp.dbId}` : '/admin/expeditions';
 %>
-<hgroup><h1><%= title %></h1><p>Tärniga * väljad on kohustuslikud. Kirjelduse lõigud eralda tühja reaga.</p></hgroup>
-<% if (Object.keys(errors).length) { %><p class="form-errors" role="alert">Vormis on <%= Object.keys(errors).length %> viga — vaata punaseks märgitud välju.</p><% } %>
+<hgroup><h1><%= title %></h1><p>Fields marked * are required. Separate description paragraphs with a blank line.</p></hgroup>
+<% if (Object.keys(errors).length) { %><p class="form-errors" role="alert">The form has <%= Object.keys(errors).length %> error(s) — see the highlighted fields.</p><% } %>
 <form method="post" action="<%= action %>" enctype="multipart/form-data" novalidate>
   <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
   <fieldset>
-    <legend><strong>Põhiandmed</strong></legend>
+    <legend><strong>Basics</strong></legend>
     <div class="grid">
-      <label>Nimi *<input name="name" required maxlength="120" value="<%- val('name') %>" <%- err('name') %>><%- msg('name') %></label>
-      <label>URL-nimi (slug)<input name="slug" maxlength="80" placeholder="luuakse nimest" value="<%- val('slug') %>" <%- err('slug') %>><%- msg('slug') %></label>
+      <label>Name *<input name="name" required maxlength="120" value="<%- val('name') %>" <%- err('name') %>><%- msg('name') %></label>
+      <label>URL slug<input name="slug" maxlength="80" placeholder="made from the name" value="<%- val('slug') %>" <%- err('slug') %>><%- msg('slug') %></label>
     </div>
-    <label>Lühikirjeldus<input name="tagline" maxlength="220" value="<%- val('tagline') %>" <%- err('tagline') %>><%- msg('tagline') %></label>
-    <label>Kirjeldus *<textarea name="description" rows="7" required maxlength="5000" <%- err('description') %>><%- val('description') %></textarea><%- msg('description') %></label>
+    <label>Tagline<input name="tagline" maxlength="220" value="<%- val('tagline') %>" <%- err('tagline') %>><%- msg('tagline') %></label>
+    <label>Description *<textarea name="description" rows="7" required maxlength="5000" <%- err('description') %>><%- val('description') %></textarea><%- msg('description') %></label>
   </fieldset>
   <fieldset>
-    <legend><strong>Asukoht, sügavus, kestus, hind, kuupäev</strong></legend>
+    <legend><strong>Location, depth, duration, price, date</strong></legend>
     <div class="grid">
-      <label>Piirkond *
+      <label>Region *
         <select name="region" <%- err('region') %>>
           <% for (const [k, v] of Object.entries(regions)) { %><option value="<%= k %>"<% if (values.region === k) { %> selected<% } %>><%= v %></option><% } %>
         </select><%- msg('region') %>
       </label>
-      <label>Asukoht *<input name="place" required maxlength="120" value="<%- val('place') %>" <%- err('place') %>><%- msg('place') %></label>
-      <label>Koordinaadid<input name="coords" maxlength="60" placeholder="57°41′ N, 19°02′ E" value="<%- val('coords') %>" <%- err('coords') %>><%- msg('coords') %></label>
+      <label>Location *<input name="place" required maxlength="120" value="<%- val('place') %>" <%- err('place') %>><%- msg('place') %></label>
+      <label>Coordinates<input name="coords" maxlength="60" placeholder="57°41′ N, 19°02′ E" value="<%- val('coords') %>" <%- err('coords') %>><%- msg('coords') %></label>
     </div>
     <div class="grid">
-      <label>Sügavus (m) *<input name="depth" type="number" min="1" max="11000" required value="<%- val('depth') %>" <%- err('depth') %>><%- msg('depth') %></label>
-      <label>Kestus (päeva) *<input name="days" type="number" min="1" max="30" required value="<%- val('days') %>" <%- err('days') %>><%- msg('days') %></label>
-      <label>Hind (€) *<input name="price" type="number" min="0" max="100000" required value="<%- val('price') %>" <%- err('price') %>><%- msg('price') %></label>
-      <label>Kuupäev *<input name="date" type="date" required value="<%- val('date') %>" <%- err('date') %>><%- msg('date') %></label>
+      <label>Depth (m) *<input name="depth" type="number" min="1" max="11000" required value="<%- val('depth') %>" <%- err('depth') %>><%- msg('depth') %></label>
+      <label>Duration (days) *<input name="days" type="number" min="1" max="30" required value="<%- val('days') %>" <%- err('days') %>><%- msg('days') %></label>
+      <label>Price (€) *<input name="price" type="number" min="0" max="100000" required value="<%- val('price') %>" <%- err('price') %>><%- msg('price') %></label>
+      <label>Date *<input name="date" type="date" required value="<%- val('date') %>" <%- err('date') %>><%- msg('date') %></label>
     </div>
     <div class="grid">
-      <label>Kohti kokku *<input name="seats" type="number" min="1" max="50" required value="<%- val('seats') %>" <%- err('seats') %>><%- msg('seats') %></label>
-      <label>Vabu kohti *<input name="seatsLeft" type="number" min="0" max="50" required value="<%- val('seatsLeft') %>" <%- err('seatsLeft') %>><%- msg('seatsLeft') %></label>
-      <label>Vee temperatuur<input name="temperature" maxlength="30" value="<%- val('temperature') %>"></label>
-      <label>Nähtavus<input name="visibility" maxlength="60" value="<%- val('visibility') %>"></label>
+      <label>Seats *<input name="seats" type="number" min="1" max="50" required value="<%- val('seats') %>" <%- err('seats') %>><%- msg('seats') %></label>
+      <label>Seats left *<input name="seatsLeft" type="number" min="0" max="50" required value="<%- val('seatsLeft') %>" <%- err('seatsLeft') %>><%- msg('seatsLeft') %></label>
+      <label>Water temperature<input name="temperature" maxlength="30" value="<%- val('temperature') %>"></label>
+      <label>Visibility<input name="visibility" maxlength="60" value="<%- val('visibility') %>"></label>
     </div>
   </fieldset>
   <fieldset>
-    <legend><strong>Pildid *</strong> (JPG, PNG, WebP; kuni 6 tk, max 8 MB — server teeb neist WebP/AVIF versioonid)</legend>
+    <legend><strong>Images *</strong> (JPG, PNG, WebP; up to 6, max 8 MB each — the server makes WebP/AVIF versions)</legend>
     <% if (exp && exp.imageRows.length) { %>
     <div class="thumbs">
       <% for (const img of exp.imageRows) { %>
       <figure>
         <img src="/img/<%= img.base_name %>-480.webp" alt="" width="180" height="113" loading="lazy">
-        <label><input type="checkbox" name="removeImages" value="<%= img.id %>"> Eemalda</label>
+        <label><input type="checkbox" name="removeImages" value="<%= img.id %>"> Remove</label>
       </figure>
       <% } %>
     </div>
     <% } %>
-    <label>Lisa pilte<input type="file" name="images" accept="image/jpeg,image/png,image/webp,image/avif" multiple <%- err('images') %>><%- msg('images') %></label>
+    <label>Add images<input type="file" name="images" accept="image/jpeg,image/png,image/webp,image/avif" multiple <%- err('images') %>><%- msg('images') %></label>
   </fieldset>
   <details>
-    <summary>Vraki andmed, päevakava ja hinna sisu (valikuline)</summary>
+    <summary>Wreck record, dive plan and what is included (optional)</summary>
     <div class="grid">
-      <label>Laeva tüüp<input name="wreckType" maxlength="60" value="<%- val('wreckType') %>"></label>
-      <label>Uppus<input name="wreckSank" maxlength="30" value="<%- val('wreckSank') %>"></label>
-      <label>Pikkus<input name="wreckLength" maxlength="30" value="<%- val('wreckLength') %>"></label>
-      <label>Leiti<input name="wreckFound" maxlength="30" value="<%- val('wreckFound') %>"></label>
+      <label>Vessel type<input name="wreckType" maxlength="60" value="<%- val('wreckType') %>"></label>
+      <label>Lost<input name="wreckSank" maxlength="30" value="<%- val('wreckSank') %>"></label>
+      <label>Length<input name="wreckLength" maxlength="30" value="<%- val('wreckLength') %>"></label>
+      <label>Found<input name="wreckFound" maxlength="30" value="<%- val('wreckFound') %>"></label>
     </div>
-    <label>Päevakava (üks rida = üks samm, kujul „aeg | tegevus”)<textarea name="program" rows="5"><%- val('program') %></textarea></label>
-    <label>Hinna sees (üks rida = üks punkt)<textarea name="included" rows="4"><%- val('included') %></textarea></label>
+    <label>Dive plan (one line per step, as “time | activity”)<textarea name="program" rows="5"><%- val('program') %></textarea></label>
+    <label>Included (one line per item)<textarea name="included" rows="4"><%- val('included') %></textarea></label>
   </details>
   <fieldset>
-    <label><input type="checkbox" role="switch" name="published" value="1" <%= checked('published') %>> Avaldatud (nähtav avalikul lehel)</label>
-    <label><input type="checkbox" role="switch" name="popular" value="1" <%= checked('popular') %>> Populaarne (avalehe slaideris)</label>
+    <label><input type="checkbox" role="switch" name="published" value="1" <%= checked('published') %>> Published (visible on the public site)</label>
+    <label><input type="checkbox" role="switch" name="popular" value="1" <%= checked('popular') %>> Popular (shown in the home page reel)</label>
   </fieldset>
   <div class="grid">
-    <button type="submit"><%= exp ? 'Salvesta muudatused' : 'Lisa ekspeditsioon' %></button>
-    <a role="button" class="secondary outline" href="/admin">Tühista</a>
+    <button type="submit"><%= exp ? 'Save changes' : 'Add expedition' %></button>
+    <a role="button" class="secondary outline" href="/admin">Cancel</a>
   </div>
 </form>
 <%- include('bottom') %>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="et" data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,17 +13,17 @@
   <body>
     <header class="container">
       <nav>
-        <ul><li><a class="admin-brand" href="/admin"><img src="/logo/nautilus-small-dark.svg" alt="">Nautilus admin</a></li></ul>
+        <ul><li><a class="admin-brand" href="/admin"><img src="/logo/nautilus-small-dark.svg" alt="">Nautilus crew</a></li></ul>
         <% if (locals.user) { %>
         <ul>
-          <li><a href="/admin">Ekspeditsioonid</a></li>
-          <li><a href="/admin/sonumid">Sõnumid</a></li>
-          <li><a href="/admin/registreerimised">Registreerimised</a></li>
-          <li><a href="/" target="_blank" rel="noopener">Vaata lehte ↗</a></li>
+          <li><a href="/admin">Expeditions</a></li>
+          <li><a href="/admin/messages">Messages</a></li>
+          <li><a href="/admin/bookings">Bookings</a></li>
+          <li><a href="/" target="_blank" rel="noopener">View site ↗</a></li>
           <li>
             <form method="post" action="/admin/logout" class="actions">
               <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
-              <button class="secondary outline" type="submit">Logi välja (<%= user.name %>)</button>
+              <button class="secondary outline" type="submit">Sign out (<%= user.name %>)</button>
             </form>
           </li>
         </ul>

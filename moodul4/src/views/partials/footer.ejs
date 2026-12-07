@@ -1,52 +1,41 @@
-<footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div class="site-footer__brand">
-      <img src="/logo/nautilus-big-horizontal-dark.svg" alt="Nautilus — süvamere uurimisjaam" width="260" height="58" loading="lazy">
-      <p>Kaardistame maailma vrakke ja viime uudishimulikud sinna, kuhu päikesevalgus ei ulatu. Iga ekspeditsioon toetab avatud mereteadust.</p>
-      <ul class="social" aria-label="Sotsiaalmeedia">
-        <% for (const [n, label] of [['instagram', 'Instagram'], ['youtube', 'YouTube'], ['facebook', 'Facebook']]) { %>
-        <li><a href="https://www.<%= n %>.com/" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-<%= n %>"></use></svg><span class="sr-only"><%= label %> (avaneb uues aknas)</span></a></li>
-        <% } %>
-      </ul>
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__mark" aria-hidden="true">Nautilus</p>
+    <div class="footer__grid">
+      <div class="footer__about">
+        <p>Nautilus is a deep-sea research station. We map shipwrecks with sonar and robots, publish every scan for free, and take curious people down with us.</p>
+        <ul class="footer__social" aria-label="Social media">
+          <% for (const [n, label] of [['instagram', 'Instagram'], ['youtube', 'YouTube'], ['facebook', 'Facebook']]) { %>
+          <li><a href="https://www.<%= n %>.com/" rel="noopener" target="_blank"><%= label %><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <% } %>
+        </ul>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-station">
+        <h2 class="footer__title" id="f-station">Station</h2>
+        <ul><li><a href="/">Home</a></li><li><a href="/expeditions">Expeditions</a></li><li><a href="/register">Book a dive</a></li><li><a href="/register#donate">Fund the map</a></li><li><a href="/contact">Contact</a></li></ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-regions">
+        <h2 class="footer__title" id="f-regions">Regions</h2>
+        <ul><% for (const [k, v] of [['baltic', 'Baltic Sea'], ['arctic', 'Arctic Ocean'], ['pacific', 'Pacific Ocean'], ['mediterranean', 'Mediterranean']]) { %><li><a href="/expeditions?region=<%= k %>"><%= v %></a></li><% } %></ul>
+      </nav>
+      <div class="footer__col">
+        <h2 class="footer__title">Visit</h2>
+        <address>
+          <p>Süvamere tee 1<br>10111 Tallinn, Estonia</p>
+          <p><a href="tel:+3726004040">+372 600 4040</a><br><a href="mailto:hello@nautilus-station.ee">hello@nautilus-station.ee</a></p>
+        </address>
+        <p><a class="link" href="/admin">Crew sign-in<%- T.icon('arrow-right') %></a></p>
+      </div>
     </div>
-    <nav class="site-footer__col" aria-labelledby="footer-pages">
-      <h2 class="site-footer__title" id="footer-pages">Lehed</h2>
-      <ul>
-        <li><a href="/">Avaleht</a></li>
-        <li><a href="/ekspeditsioonid">Ekspeditsioonid</a></li>
-        <li><a href="/registreeru">Registreeru</a></li>
-        <li><a href="/registreeru#annetus">Toeta uuringuid</a></li>
-        <li><a href="/kontakt">Kontakt</a></li>
-      </ul>
-    </nav>
-    <nav class="site-footer__col" aria-labelledby="footer-exp">
-      <h2 class="site-footer__title" id="footer-exp">Piirkonnad</h2>
-      <ul>
-        <% for (const [k, v] of [['laanemeri', 'Läänemeri'], ['arktika', 'Arktika'], ['vaikne', 'Vaikne ookean'], ['vahemeri', 'Vahemeri']]) { %>
-        <li><a href="/ekspeditsioonid?region=<%= k %>"><%= v %></a></li>
-        <% } %>
-      </ul>
-    </nav>
-    <div class="site-footer__col">
-      <h2 class="site-footer__title">Kontakt</h2>
-      <address>
-        <p>Süvamere tee 1<br>10111 Tallinn, Eesti</p>
-        <p><a href="tel:+3726004040">+372 600 4040</a><br><a href="mailto:info@nautilus-uurimisjaam.ee">info@nautilus-uurimisjaam.ee</a></p>
-      </address>
-      <p><a class="link-arrow" href="/admin">Töötajatele: admin<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></p>
+    <div class="footer__bottom">
+      <p>© <span data-year>2026</span> Nautilus Deep-Sea Research Station</p>
+      <p>All imagery: point-cloud renders generated with AI (Claude) · Type: Big Shoulders Display, Newsreader, IBM Plex Mono (SIL OFL)</p>
     </div>
-  </div>
-  <div class="container site-footer__bottom">
-    <p>© <span data-year>2026</span> Nautilus — süvamere uurimisjaam</p>
-    <p>Illustratsioonid on AI-genereeritud (Claude) · Fondid: Unbounded, Manrope, JetBrains Mono (SIL OFL)</p>
   </div>
 </footer>
-<div class="depth-gauge" aria-hidden="true">
-  <div class="depth-gauge__track"><span class="depth-gauge__marker" data-depth-marker></span></div>
-  <ol class="depth-gauge__zones">
-    <li>0 m<span>Päikesevöönd</span></li><li>200 m<span>Hämarusvöönd</span></li><li>1 000 m<span>Kesköövöönd</span></li>
-    <li>4 000 m<span>Kuristik</span></li><li>6 000 m<span>Süvikud</span></li><li>11 000 m</li>
-  </ol>
+<div class="depth-scale" aria-hidden="true">
+  <span class="depth-scale__marker" data-depth-marker></span>
+  <ol><li>0<span>Sunlight</span></li><li>200<span>Twilight</span></li><li>1 000<span>Midnight</span></li><li>4 000<span>Abyss</span></li><li>6 000<span>Hadal</span></li><li>11 000</li></ol>
 </div>
   </body>
 </html>

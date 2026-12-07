@@ -1,114 +1,119 @@
 <%- include('partials/top') %>
-    <main id="sisu">
+    <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__bg" data-parallax>
-          <%- T.picture('hero-abyss', { alt: '', sizes: '100vw', eager: true, priority: true, width: 2400, height: 1350 }) %>
-        </div>
-        <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="container hero__inner">
-          <div class="hero__content">
-            <p class="eyebrow">Süvamere uurimisjaam · vrakkide kaardistamine</p>
-            <h1 class="hero__title" id="hero-title">Sukeldu sinna, kuhu <span class="text-glow">valgus</span> ei ulatu</h1>
-            <p class="hero__lead">Nautilus kaardistab maailma vrakke ja viib sind uurimisallveelaevaga nende juurde — Läänemere galeonidest Filipiini süviku mustade suitsetajateni. Iga ekspeditsioon toetab avatud mereteadust.</p>
-            <div class="hero__actions">
-              <a class="btn btn--primary btn--lg" href="/ekspeditsioonid">Vaata ekspeditsioone<%- T.icon('arrow-right') %></a>
-              <a class="btn btn--ghost btn--lg" href="/registreeru#annetus"><%- T.icon('heart') %>Toeta uuringuid</a>
+        <div class="wrap hero__grid">
+          <p class="kicker hero__kicker"><span>Deep-sea research station</span><span>Est. 2019</span><span>57°41′ N · 19°02′ E</span></p>
+          <h1 class="hero__title" id="hero-title"><span class="hero__line">We map</span><span class="hero__line">the wrecks</span><span class="hero__line">the <em>light</em> forgot.</span></h1>
+          <div class="hero__side">
+            <p class="hero__lead">Nautilus scans shipwrecks with sonar and robots, publishes every model for free — and takes curious people down with us in a research submersible.</p>
+            <div class="actions">
+              <a class="btn btn--plum btn--lg" href="/expeditions">Choose an expedition<%- T.icon('arrow-right') %></a>
+              <a class="btn btn--line btn--lg" href="/register#donate">Fund the map</a>
             </div>
           </div>
-          <ul class="hero__stats" aria-label="Nautilus numbrites">
-            <li><strong>1 247</strong><span>kaardistatud vrakki</span></li>
-            <li><strong>6 100 m</strong><span>sügavaim laskumine</span></li>
-            <li><strong>3 800+</strong><span>külalist vee all</span></li>
-            <li><strong>4,9 / 5</strong><span>osalejate hinnang</span></li>
-          </ul>
+          <% if (next) { %>
+          <div class="next" aria-label="Next descent">
+            <a class="next__link" href="/expeditions/<%= next.id %>"><span class="next__label">Next descent · <%= T.catOf(next) %></span><strong class="next__name"><%= next.name %></strong></a>
+            <p class="next__clock" data-countdown="<%= next.date %>T07:30:00+02:00" aria-hidden="true">— d — h — m — s</p>
+            <p class="sr-only">Departs <%= T.fmtDate(next.date) %>.</p>
+            <dl class="next__data"><div><dt>Depth</dt><dd><%= T.fmtDepth(next.depth) %></dd></div><div><dt>Seats</dt><dd><%= next.seatsLeft %> / <%= next.seats %></dd></div><div><dt>From</dt><dd><%= T.fmtPrice(next.price) %></dd></div></dl>
+          </div>
+          <% } %>
+          <p class="hero__hint" aria-hidden="true"><span class="hero__hint-dot"></span>Move to steer the current · click to send a sonar ping</p>
+        </div>
+        <div class="wrap">
+          <dl class="stats" aria-label="Nautilus in numbers">
+            <div><dt>Wrecks mapped</dt><dd data-count="1247">1,247</dd></div>
+            <div><dt>Deepest descent</dt><dd><span data-count="6100">6,100</span> m</dd></div>
+            <div><dt>Guests below</dt><dd><span data-count="3800">3,800</span>+</dd></div>
+            <div><dt>Guest rating</dt><dd>4.9<small>/5</small></dd></div>
+          </dl>
         </div>
       </section>
 
-      <section class="section mission" id="missioon" aria-labelledby="mission-title">
-        <div class="container mission__grid">
-          <div class="mission__text" data-reveal>
-            <p class="eyebrow">Meie missioon</p>
-            <h2 class="section-title" id="mission-title">Iga vrakk on ajalookapsel</h2>
-            <p class="lead">Merepõhjas on üle kolme miljoni vraki ja enamikku neist pole keegi näinud. Nautilus on 2019. aastal loodud süvamere uurimisjaam, mis kaardistab vrakke sonari ja robotite abil ning avaldab kõik andmed tasuta.</p>
-            <p>Uurimistööd rahastame ekspeditsioonidega: sina saad istuda allveelaeva ja näha vrakki oma silmaga, teadlased saavad iga laskumisega uusi andmeid.</p>
-            <ul class="features">
-              <% for (const [ic, t, d] of [['sonar', 'Kaardistame', 'Mitmekiire sonar ja ROV-robotid teevad igast vrakist sentimeetri täpsusega 3D-mudeli.'], ['shield', 'Kaitseme', 'Me ei too pinnale ühtegi eset. Vrakid jäävad puutumata veealusteks mälestisteks.'], ['users', 'Kaasame', 'Iga külaline on meeskonna liige — sinu laskumise andmed lähevad avatud andmebaasi.']]) { %>
-              <li class="feature"><span class="feature__icon"><%- T.icon(ic) %></span><div><h3 class="feature__title"><%= t %></h3><p><%= d %></p></div></li>
-              <% } %>
-            </ul>
+      <section class="section" id="station" aria-labelledby="station-title">
+        <div class="wrap">
+          <p class="rule"><span>01</span><span>The station</span><span>Mission</span></p>
+          <div class="station">
+            <h2 class="display" id="station-title" data-reveal>Every wreck is a <em>time capsule</em>.</h2>
+            <div class="station__text" data-reveal>
+              <p class="lead">There are more than three million shipwrecks on the seabed and almost nobody has seen them. Nautilus is a deep-sea research station founded in 2019 to map them with sonar and robots — and to publish every scan for free.</p>
+              <p>We fund the science with expeditions. You get a seat in the submersible and see a wreck with your own eyes; the science team gets new data from every descent.</p>
+            </div>
+            <figure class="specimen" data-reveal>
+              <%- T.picture('medu-1', { alt: 'Medu, the Nautilus mascot: a glowing jellyfish rendered as a point cloud', sizes: '(min-width: 1200px) 30vw, 70vw', width: 1200, height: 1200 }) %>
+              <figcaption><span>Specimen 001</span>Medu — our mascot and your guide to the deep.</figcaption>
+            </figure>
           </div>
-          <figure class="mission__visual" data-reveal>
-            <div class="sonar-rings" aria-hidden="true"><span></span><span></span><span></span></div>
-            <%- T.picture('meduus-tervitab', { alt: 'Nautiluse maskott meduus Medu lehvitab ja naeratab', sizes: '(min-width: 1200px) 520px, (min-width: 768px) 40vw, 80vw', width: 1200, height: 1200, cls: 'mascot-pic' }).replace('<img ', '<img class="mascot" ') %>
-            <figcaption><strong>Tere, mina olen Medu!</strong> Nautiluse maskott ja sinu giid süvamerre.</figcaption>
-          </figure>
+          <ol class="principles">
+            <li data-reveal><span class="principles__num">P.01</span><h3>Map</h3><p>Multibeam sonar and ROVs turn every wreck into a centimetre-accurate 3D model.</p></li>
+            <li data-reveal><span class="principles__num">P.02</span><h3>Protect</h3><p>Nothing is ever brought to the surface. Wrecks stay untouched underwater monuments.</p></li>
+            <li data-reveal><span class="principles__num">P.03</span><h3>Include</h3><p>Every guest is crew. The data from your descent goes into the open archive.</p></li>
+          </ol>
         </div>
       </section>
 
-      <section class="section latest" aria-labelledby="latest-title">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div><p class="eyebrow">Uusimad ekspeditsioonid</p><h2 class="section-title" id="latest-title">Värskelt kaardile lisatud</h2></div>
-            <a class="link-arrow" href="/ekspeditsioonid">Kõik ekspeditsioonid<%- T.icon('arrow-right') %></a>
-          </div>
-          <div class="grid-cards"><%- latest.map((e) => T.card(e, tpl)).join('') %></div>
+      <section class="section" aria-labelledby="latest-title">
+        <div class="wrap">
+          <p class="rule"><span>02</span><span>Log</span><span>Latest entries</span></p>
+          <div class="head-row"><h2 class="display" id="latest-title" data-reveal>Fresh on the map</h2><a class="link" href="/expeditions">All expeditions<%- T.icon('arrow-right') %></a></div>
+          <div class="entries"><%- latest.map((e) => T.card(e, tpl)).join('') %></div>
         </div>
       </section>
 
-      <section class="section schedule-section" aria-labelledby="schedule-title">
-        <div class="container schedule-grid">
-          <div class="schedule-intro" data-reveal>
-            <p class="eyebrow">Ajakava ja uudised</p>
-            <h2 class="section-title" id="schedule-title">Mis toimub jaamas</h2>
-            <p>Avalikud loengud, uued 3D-mudelid ja eelseisvad laskumised. Kohad täituvad kiiresti — registreeri aegsasti.</p>
-            <a class="btn btn--ghost" href="/registreeru"><%- T.icon('calendar') %>Broneeri koht</a>
-          </div>
-          <div class="table-wrap" data-reveal>
-            <table class="schedule">
-              <caption class="sr-only">Nautiluse sündmuste ja ekspeditsioonide ajakava</caption>
-              <thead><tr><th scope="col">Kuupäev</th><th scope="col">Sündmus</th><th scope="col">Asukoht</th><th scope="col">Staatus</th></tr></thead>
-              <tbody><%- events.map(T.eventRow).join('') %></tbody>
-            </table>
+      <section class="section" aria-labelledby="log-title">
+        <div class="wrap">
+          <p class="rule"><span>03</span><span>Station log</span><span>Schedule &amp; news</span></p>
+          <div class="log">
+            <div class="log__intro" data-reveal>
+              <h2 class="display" id="log-title">What's happening on board</h2>
+              <p>Public lectures, new 3D models and upcoming descents. Seats go quickly — book early.</p>
+              <a class="btn btn--line" href="/register">Book a seat<%- T.icon('arrow-right') %></a>
+            </div>
+            <div class="table-wrap" data-reveal>
+              <table class="logtable">
+                <caption class="sr-only">Nautilus station log: events and expeditions</caption>
+                <thead><tr><th scope="col">Date</th><th scope="col">Entry</th><th scope="col">Location</th><th scope="col">Status</th></tr></thead>
+                <tbody><%- events.map(T.eventRow).join('') %></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
 
       <% if (popular.length) { %>
-      <section class="section popular" aria-labelledby="popular-title">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div><p class="eyebrow">Populaarseimad</p><h2 class="section-title" id="popular-title">Külaliste lemmikud</h2></div>
-            <div class="slider__controls">
-              <button class="icon-btn" type="button" data-slider-pause aria-label="Peata automaatne vahetus"><%- T.icon('pause', 'icon--pause') %><%- T.icon('play', 'icon--play') %></button>
-              <button class="icon-btn" type="button" data-slider-prev aria-label="Eelmine slaid"><%- T.icon('arrow-left') %></button>
-              <button class="icon-btn" type="button" data-slider-next aria-label="Järgmine slaid"><%- T.icon('arrow-right') %></button>
+      <section class="section reel-section" aria-labelledby="reel-title">
+        <div class="wrap">
+          <p class="rule"><span>04</span><span>Most requested</span><span>Dive reel</span></p>
+          <div class="head-row">
+            <h2 class="display" id="reel-title" data-reveal>Guests' favourites</h2>
+            <div class="reel__controls">
+              <button class="icon-btn" type="button" data-slider-pause aria-label="Pause automatic rotation"><%- T.icon('pause', 'icon--pause') %><%- T.icon('play', 'icon--play') %></button>
+              <button class="icon-btn" type="button" data-slider-prev aria-label="Previous slide"><%- T.icon('arrow-left') %></button>
+              <button class="icon-btn" type="button" data-slider-next aria-label="Next slide"><%- T.icon('arrow-right') %></button>
             </div>
           </div>
         </div>
-        <div class="slider" data-slider aria-roledescription="karussell" aria-label="Populaarsed ekspeditsioonid">
-          <div class="slider__track" data-slider-track tabindex="0" aria-label="Slaidid, keri vasakule või paremale">
-            <%- popular.map((e, i) => T.slide(e, i, popular.length, tpl)).join('') %>
-          </div>
-          <div class="container slider__dots" role="group" aria-label="Vali slaid">
-            <% popular.forEach((e, i) => { %><button class="slider__dot" type="button" data-dot="<%= i %>" aria-label="Näita slaidi <%= i + 1 %>: <%= e.name %>"<% if (i === 0) { %> aria-current="true"<% } %>></button><% }) %>
+        <div class="reel" data-slider aria-roledescription="carousel" aria-label="Most requested expeditions">
+          <div class="reel__track" data-slider-track tabindex="0" aria-label="Slides — scroll sideways or use the arrow keys"><%- popular.map((e, i) => T.slide(e, i, popular.length, tpl)).join('') %></div>
+          <div class="wrap reel__dots" role="group" aria-label="Choose a slide">
+            <% popular.forEach((e, i) => { %><button class="reel__dot" type="button" data-dot="<%= i %>" aria-label="Show slide <%= i + 1 %>: <%= e.name %>"<% if (i === 0) { %> aria-current="true"<% } %>></button><% }) %>
           </div>
         </div>
       </section>
       <% } %>
 
-      <section class="section cta-section" aria-labelledby="cta-title">
-        <div class="container">
-          <div class="cta-band" data-reveal>
-            <div class="cta-band__text">
-              <p class="eyebrow">Toeta teadust</p>
-              <h2 class="section-title" id="cta-title">Iga annetus viib meid sügavamale</h2>
-              <p>25 eurost piisab, et kaardistada sonariga üks ruutkilomeeter merepõhja. Kõik annetused lähevad otse uurimistööle ja andmed avaldame tasuta.</p>
-              <div class="hero__actions">
-                <a class="btn btn--accent btn--lg" href="/registreeru#annetus"><%- T.icon('heart') %>Anneta</a>
-                <a class="btn btn--ghost btn--lg" href="/kontakt?teema=koostoo">Koostöö ettevõtetele</a>
-              </div>
+      <section class="section fund" aria-labelledby="fund-title">
+        <div class="wrap">
+          <p class="rule"><span>05</span><span>Fund the map</span><span>Donations</span></p>
+          <div class="fund__grid">
+            <h2 class="display display--xl" id="fund-title" data-reveal><em>€25</em> maps one square kilometre of seabed.</h2>
+            <div class="fund__side" data-reveal>
+              <p class="fund__count"><span data-count="18420">18,420</span> km²<small>mapped this year with donations</small></p>
+              <p>Every euro goes to sonar time and publishing the data. We report where the money went every year.</p>
+              <div class="amounts"><% for (const a of [10, 25, 50, 100]) { %><a class="chip-link" href="/register?amount=<%= a %>#donate">€<%= a %></a><% } %></div>
+              <a class="btn btn--plum btn--lg" href="/register#donate">Donate<%- T.icon('arrow-right') %></a>
             </div>
-            <%- T.picture('meduus-avastaja', { alt: 'Maskott Medu pealambi ja laternaga', sizes: '(min-width: 768px) 360px, 60vw', width: 1200, height: 1200, cls: 'cta-band__mascot' }) %>
           </div>
         </div>
       </section>
