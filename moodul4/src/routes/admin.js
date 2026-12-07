@@ -14,16 +14,16 @@ const DUMMY_HASH = bcrypt.hashSync('nautilus-dummy-password', 12);
 
 r.get('/login', (req, res) => {
   if (req.user) return res.redirect('/admin');
-  res.render('admin/login', { title: 'Logi sisse', errors: {}, old: {} });
+  res.render('admin/login', { title: 'Sign in', errors: {}, old: {} });
 });
 
 r.post('/login', loginLimiter, async (req, res, next) => {
   const parsed = loginSchema.safeParse(req.body);
-  const fail = (status, errors) => res.status(status).render('admin/login', { title: 'Logi sisse', errors, old: { email: req.body.email || '' } });
+  const fail = (status, errors) => res.status(status).render('admin/login', { title: 'Sign in', errors, old: { email: req.body.email || '' } });
   if (!parsed.success) return fail(422, fieldErrors(parsed.error));
   const user = getDb().prepare('SELECT * FROM users WHERE email = ?').get(parsed.data.email);
   const ok = await bcrypt.compare(parsed.data.password, user ? user.password_hash : DUMMY_HASH);
-  if (!user || !ok) return fail(401, { _form: 'Vale e-post või parool.' });
+  if (!user || !ok) return fail(401, { _form: 'Wrong email or password.' });
   const returnTo = req.session.returnTo || '/admin';
   // uus sessiooni ID pärast sisselogimist (session fixation kaitse)
   req.session.regenerate((err) => {
@@ -46,7 +46,7 @@ r.use(requireLogin);
 r.get('/', (req, res) => {
   const db = getDb();
   res.render('admin/dashboard', {
-    title: 'Ekspeditsioonid',
+    title: 'Expeditions',
     expeditions: Exp.all(),
     stats: {
       expeditions: db.prepare('SELECT COUNT(*) AS c FROM expeditions').get().c,
@@ -58,14 +58,14 @@ r.get('/', (req, res) => {
   });
 });
 
-const emptyForm = { region: 'laanemeri', seats: 6, seatsLeft: 6, published: true, days: 1 };
-const formView = (res, status, exp, values, errors) => res.status(status).render('admin/form', { title: exp ? `Muuda: ${exp.name}` : 'Uus ekspeditsioon', exp, values, errors, regions });
+const emptyForm = { region: 'baltic', seats: 6, seatsLeft: 6, published: true, days: 1 };
+const formView = (res, status, exp, values, errors) => res.status(status).render('admin/form', { title: exp ? `Edit: ${exp.name}` : 'New expedition', exp, values, errors, regions });
 
-r.get('/ekspeditsioonid/uus', (req, res) => formView(res, 200, null, emptyForm, {}));
+r.get('/expeditions/new', (req, res) => formView(res, 200, null, emptyForm, {}));
 
-r.get('/ekspeditsioonid/:id/muuda', (req, res) => {
+r.get('/expeditions/:id/edit', (req, res) => {
   const exp = Exp.byId(Number(req.params.id));
-  if (!exp) return res.status(404).render('404', { title: 'Ei leitud' });
+  if (!exp) return res.status(404).render('404', { title: 'Not found' });
   formView(res, 200, exp, toForm(exp), {});
 });
 
@@ -77,12 +77,12 @@ async function handleSave(req, res, exp) {
   let slug = '';
   if (parsed.success) {
     slug = parsed.data.slug || slugify(parsed.data.name);
-    if (!slug) errors.slug = 'URL-nime ei saanud nimest luua — sisesta see käsitsi.';
-    else if (Exp.slugTaken(slug, exp ? exp.dbId : 0)) errors.slug = 'Sellise URL-nimega ekspeditsioon on juba olemas.';
+    if (!slug) errors.slug = 'Could not build a URL slug from the name — enter one by hand.';
+    else if (Exp.slugTaken(slug, exp ? exp.dbId : 0)) errors.slug = 'An expedition with this URL slug already exists.';
   }
   const remove = [].concat(req.body.removeImages || []).map(Number).filter(Number.isInteger);
   const keptImages = exp ? exp.imageRows.filter((i) => !remove.includes(i.id)).length : 0;
-  if (keptImages + files.length === 0) errors.images = 'Lisa vähemalt üks pilt.';
+  if (keptImages + files.length === 0) errors.images = 'Add at least one image.';
   if (Object.keys(errors).length) return formView(res, 422, exp, { ...req.body, popular: !!req.body.popular, published: !!req.body.published }, errors);
 
   const names = [];
@@ -90,44 +90,44 @@ async function handleSave(req, res, exp) {
     for (const f of files) names.push(await processImage(f.buffer));
   } catch (e) {
     names.forEach(deleteImageFiles);
-    return formView(res, 422, exp, req.body, { images: `Pildi töötlemine ebaõnnestus: ${e.message}` });
+    return formView(res, 422, exp, req.body, { images: `Image processing failed: ${e.message}` });
   }
   if (exp) {
     const removed = Exp.update(exp.dbId, parsed.data, slug, names, remove);
     removed.forEach((i) => deleteImageFiles(i.base_name));
-    flash(req, `Ekspeditsioon „${parsed.data.name}” on salvestatud.`);
+    flash(req, `Expedition “${parsed.data.name}” saved.`);
   } else {
     Exp.create(parsed.data, slug, names);
-    flash(req, `Ekspeditsioon „${parsed.data.name}” on lisatud.`);
+    flash(req, `Expedition “${parsed.data.name}” added.`);
   }
   res.redirect('/admin');
 }
 
 // multer loeb vormi (koos failidega), alles siis saab CSRF-tokenit kontrollida
-r.post('/ekspeditsioonid', upload.array('images', 6), verifyCsrf, (req, res) => handleSave(req, res, null));
-r.post('/ekspeditsioonid/:id', upload.array('images', 6), verifyCsrf, (req, res) => {
+r.post('/expeditions', upload.array('images', 6), verifyCsrf, (req, res) => handleSave(req, res, null));
+r.post('/expeditions/:id', upload.array('images', 6), verifyCsrf, (req, res) => {
   const exp = Exp.byId(Number(req.params.id));
-  if (!exp) return res.status(404).render('404', { title: 'Ei leitud' });
+  if (!exp) return res.status(404).render('404', { title: 'Not found' });
   return handleSave(req, res, exp);
 });
 
-r.post('/ekspeditsioonid/:id/kustuta', requireRole('admin'), (req, res) => {
+r.post('/expeditions/:id/delete', requireRole('admin'), (req, res) => {
   const removed = Exp.remove(Number(req.params.id));
-  if (removed) { removed.forEach((i) => deleteImageFiles(i.base_name)); flash(req, 'Ekspeditsioon on kustutatud.'); }
+  if (removed) { removed.forEach((i) => deleteImageFiles(i.base_name)); flash(req, 'Expedition deleted.'); }
   res.redirect('/admin');
 });
 
-r.get('/sonumid', (req, res) => {
-  res.render('admin/messages', { title: 'Kontaktivormi sõnumid', messages: getDb().prepare('SELECT * FROM contact_messages ORDER BY created_at DESC, id DESC LIMIT 200').all() });
+r.get('/messages', (req, res) => {
+  res.render('admin/messages', { title: 'Contact form messages', messages: getDb().prepare('SELECT * FROM contact_messages ORDER BY created_at DESC, id DESC LIMIT 200').all() });
 });
-r.post('/sonumid/:id/loetud', (req, res) => {
+r.post('/messages/:id/read', (req, res) => {
   getDb().prepare('UPDATE contact_messages SET is_read = 1 WHERE id = ?').run(Number(req.params.id));
-  res.redirect('/admin/sonumid');
+  res.redirect('/admin/messages');
 });
-r.get('/registreerimised', (req, res) => {
+r.get('/bookings', (req, res) => {
   const rows = getDb().prepare(`SELECT r.*, e.name AS expedition_name FROM registrations r LEFT JOIN expeditions e ON e.id = r.expedition_id
     ORDER BY r.created_at DESC, r.id DESC LIMIT 200`).all();
-  res.render('admin/registrations', { title: 'Registreerimised ja annetused', rows });
+  res.render('admin/registrations', { title: 'Bookings and donations', rows });
 });
 
 function toForm(e) {

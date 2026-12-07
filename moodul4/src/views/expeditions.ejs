@@ -1,71 +1,49 @@
 <%- include('partials/top') %>
-    <main id="sisu">
-      <%- include('partials/page-hero', { crumb: 'Ekspeditsioonid', eyebrow: '2027. aasta hooaeg', heading: 'Ekspeditsioonid', lead: 'Vali endale sobiv laskumine — iga ekspeditsioon aitab vraki täpselt kaardile kanda.' }) %>
-      <section class="section section--tight" aria-label="Ekspeditsioonide nimekiri">
-        <div class="container">
-          <button class="btn btn--ghost filters-toggle" type="button" aria-expanded="false" aria-controls="filtrid" data-filters-toggle><%- T.icon('filter') %>Filtrid ja sorteerimine</button>
-          <form class="filters" id="filtrid" role="search" aria-label="Filtreeri ekspeditsioone" method="get" action="/ekspeditsioonid" data-filters data-mode="server">
+    <main id="main">
+      <%- include('partials/intro', { crumb: 'Expeditions', heading: 'Expeditions', lead: 'Pick your descent — every expedition helps put another wreck on the map.', extra: `<p class="kicker"><span>Season 2027</span><span>${result.total} entries</span><span>Log NX</span></p>` }) %>
+      <section class="section section--tight" aria-label="Expedition list">
+        <div class="wrap">
+          <button class="btn btn--line filters-toggle" type="button" aria-expanded="false" aria-controls="filters" data-filters-toggle><%- T.icon('filter') %>Filter &amp; sort</button>
+          <form class="filters" id="filters" role="search" aria-label="Filter expeditions" method="get" action="/expeditions" data-filters data-mode="server">
             <div class="filters__top">
-              <div class="field field--search">
-                <label for="f-q">Otsi</label>
-                <div class="input-icon"><%- T.icon('search') %><input id="f-q" name="q" type="search" value="<%= f.q %>" placeholder="Vraki nimi või koht" autocomplete="off"></div>
-              </div>
+              <div class="field"><label for="f-q">Search</label><input id="f-q" name="q" type="search" value="<%= f.q %>" placeholder="Wreck, sea or catalogue no." autocomplete="off"></div>
               <div class="field">
-                <label for="f-region">Asukoht</label>
+                <label for="f-region">Region</label>
                 <select id="f-region" name="region">
-                  <option value="">Kõik asukohad</option>
-                  <% for (const [k, v] of [['laanemeri', 'Läänemeri'], ['arktika', 'Arktika'], ['atlandi', 'Atlandi ookean'], ['vaikne', 'Vaikne ookean'], ['vahemeri', 'Vahemeri']]) { %>
-                  <option value="<%= k %>"<% if (f.region === k) { %> selected<% } %>><%= v %></option>
-                  <% } %>
+                  <option value="">All regions</option>
+                  <% for (const [k, v] of [['baltic', 'Baltic Sea'], ['arctic', 'Arctic Ocean'], ['atlantic', 'North Atlantic'], ['pacific', 'Pacific Ocean'], ['mediterranean', 'Mediterranean']]) { %><option value="<%= k %>"<% if (f.region === k) { %> selected<% } %>><%= v %></option><% } %>
                 </select>
               </div>
               <div class="field">
-                <label for="f-sort">Sorteeri</label>
+                <label for="f-sort">Sort by</label>
                 <select id="f-sort" name="sort">
-                  <% for (const [k, v] of [['date', 'Kuupäev (varasem enne)'], ['price-asc', 'Hind (odavam enne)'], ['price-desc', 'Hind (kallim enne)'], ['depth-desc', 'Sügavus (sügavam enne)']]) { %>
-                  <option value="<%= k %>"<% if ((f.sort || 'date') === k) { %> selected<% } %>><%= v %></option>
-                  <% } %>
+                  <% for (const [k, v] of [['date', 'Date (soonest first)'], ['price-asc', 'Price (low to high)'], ['price-desc', 'Price (high to low)'], ['depth-desc', 'Depth (deepest first)']]) { %><option value="<%= k %>"<% if ((f.sort || 'date') === k) { %> selected<% } %>><%= v %></option><% } %>
                 </select>
               </div>
             </div>
             <div class="filters__chips">
-              <fieldset class="chips">
-                <legend>Sügavus</legend>
-                <% for (const [k, v] of [['', 'Kõik'], ['madal', 'Kuni 200 m'], ['keskmine', '200–1000 m'], ['sugav', 'Üle 1000 m']]) { %>
-                <input type="radio" id="d-<%= k || 'all' %>" name="depth" value="<%= k %>"<% if ((f.depth || '') === k) { %> checked<% } %>><label for="d-<%= k || 'all' %>"><%= v %></label>
-                <% } %>
+              <fieldset class="chips"><legend>Depth</legend>
+                <% for (const [k, v] of [['', 'Any'], ['shallow', 'Under 200 m'], ['mid', '200–1,000 m'], ['deep', 'Over 1,000 m']]) { %><input type="radio" id="d-<%= k || 'all' %>" name="depth" value="<%= k %>"<% if ((f.depth || '') === k) { %> checked<% } %>><label for="d-<%= k || 'all' %>"><%= v %></label><% } %>
               </fieldset>
-              <fieldset class="chips">
-                <legend>Kestus</legend>
-                <% for (const [k, v] of [['', 'Kõik'], ['1', '1 päev'], ['2-3', '2–3 päeva'], ['4', '4+ päeva']]) { %>
-                <input type="radio" id="t-<%= k || 'all' %>" name="duration" value="<%= k %>"<% if ((f.duration || '') === k) { %> checked<% } %>><label for="t-<%= k || 'all' %>"><%= v %></label>
-                <% } %>
+              <fieldset class="chips"><legend>Duration</legend>
+                <% for (const [k, v] of [['', 'Any'], ['1', '1 day'], ['2-3', '2–3 days'], ['4', '4+ days']]) { %><input type="radio" id="t-<%= k || 'all' %>" name="duration" value="<%= k %>"<% if ((f.duration || '') === k) { %> checked<% } %>><label for="t-<%= k || 'all' %>"><%= v %></label><% } %>
               </fieldset>
             </div>
             <div class="filters__bar">
-              <p class="filters__count" role="status">Leitud <%= result.total %> <%= result.total === 1 ? 'ekspeditsioon' : 'ekspeditsiooni' %></p>
-              <div class="slider__controls"><button class="btn btn--primary btn--sm" type="submit">Näita tulemusi</button><a class="btn btn--text" href="/ekspeditsioonid">Tühjenda filtrid</a></div>
+              <p class="filters__count" role="status"><%= result.total %> expedition<%= result.total === 1 ? '' : 's' %> found</p>
+              <div class="actions"><button class="btn btn--plum btn--sm" type="submit">Show results</button><a class="btn btn--text" href="/expeditions">Clear filters</a></div>
             </div>
           </form>
-
           <% if (result.items.length) { %>
-          <div class="grid-cards" data-results><%- result.items.map((e) => T.card(e, { ...tpl, heading: 'h2' })).join('') %></div>
+          <div class="entries" data-results><%- result.items.map((e) => T.card(e, { ...tpl, heading: 'h2' })).join('') %></div>
           <% } else { %>
-          <div class="empty-state">
-            <img src="/img/meduus-tervitab-400.webp" alt="" width="200" height="200" loading="lazy">
-            <h2>Ühtegi ekspeditsiooni ei leitud</h2>
-            <p>Proovi teisi filtreid — või kirjuta meile ja koostame sulle eriekspeditsiooni.</p>
-            <a class="btn btn--primary" href="/ekspeditsioonid">Näita kõiki ekspeditsioone</a>
-          </div>
+          <div class="empty"><p class="kicker"><span>No signal</span></p><h2>No expedition matches those filters</h2><p>Try different filters — or write to us and we'll put together a private expedition.</p><a class="btn btn--plum" href="/expeditions">Show all expeditions</a></div>
           <% } %>
-
           <% if (result.pages > 1) { const qs = (p) => new URLSearchParams({ ...Object.fromEntries(Object.entries(f).filter(([k, v]) => v && k !== 'page')), page: p }).toString(); %>
-          <nav class="pagination" aria-label="Leheküljed">
-            <% if (result.page > 1) { %><a class="btn btn--ghost btn--sm" href="?<%= qs(result.page - 1) %>" rel="prev"><%- T.icon('arrow-left') %>Eelmine</a><% } %>
-            <% for (let p = 1; p <= result.pages; p++) { %>
-            <a class="btn btn--sm <%= p === result.page ? 'btn--primary' : 'btn--ghost' %>" href="?<%= qs(p) %>"<% if (p === result.page) { %> aria-current="page"<% } %>><span class="sr-only">Lehekülg </span><%= p %></a>
-            <% } %>
-            <% if (result.page < result.pages) { %><a class="btn btn--ghost btn--sm" href="?<%= qs(result.page + 1) %>" rel="next">Järgmine<%- T.icon('arrow-right') %></a><% } %>
+          <nav class="pagination" aria-label="Pages">
+            <% if (result.page > 1) { %><a class="btn btn--line btn--sm" href="?<%= qs(result.page - 1) %>" rel="prev"><%- T.icon('arrow-left') %>Previous</a><% } %>
+            <% for (let p = 1; p <= result.pages; p++) { %><a class="btn btn--sm <%= p === result.page ? 'btn--plum' : 'btn--line' %>" href="?<%= qs(p) %>"<% if (p === result.page) { %> aria-current="page"<% } %>><span class="sr-only">Page </span><%= p %></a><% } %>
+            <% if (result.page < result.pages) { %><a class="btn btn--line btn--sm" href="?<%= qs(result.page + 1) %>" rel="next">Next<%- T.icon('arrow-right') %></a><% } %>
           </nav>
           <% } %>
         </div>

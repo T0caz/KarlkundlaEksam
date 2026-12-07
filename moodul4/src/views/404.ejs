@@ -1,5 +1,5 @@
 <%- include('partials/top') %>
-    <main id="sisu">
-      <%- include('partials/page-hero', { crumb: '404', eyebrow: 'Viga 404 · sügavus tundmatu', heading: 'Selle lehe on hoovus minema viinud', lead: 'Otsitud lehte ei leitud. Võib-olla on ekspeditsioon kaardilt eemaldatud või aadressis on viga.', extra: '<div class="hero__actions"><a class="btn btn--primary" href="/">Tagasi avalehele</a><a class="btn btn--ghost" href="/ekspeditsioonid">Vaata ekspeditsioone</a></div>' }) %>
+    <main id="main">
+      <%- include('partials/intro', { crumb: '404', heading: 'Lost signal', lead: 'This page has drifted off the map. The expedition may have been removed, or the address has a typo.', extra: '<div class="actions"><a class="btn btn--plum" href="/">Back to the station</a><a class="btn btn--line" href="/expeditions">See expeditions</a></div>' }) %>
     </main>
 <%- include('partials/footer') %>

@@ -1,21 +1,19 @@
 <%- include('partials/top') %>
-    <main id="sisu" data-detail>
+    <main id="main" data-detail>
       <%- T.detailHero(exp, tpl) %>
       <%- T.detailBody(exp) %>
       <% if (related.length) { %>
-      <section class="section section--tight related" aria-labelledby="related-title">
-        <div class="container">
-          <div class="section-head">
-            <div><p class="eyebrow">Avasta veel</p><h2 class="section-title" id="related-title">Sarnased ekspeditsioonid</h2></div>
-            <a class="link-arrow" href="/ekspeditsioonid">Kõik ekspeditsioonid<%- T.icon('arrow-right') %></a>
-          </div>
-          <div class="grid-cards"><%- related.map((e) => T.card(e, tpl)).join('') %></div>
+      <section class="section section--tight" aria-labelledby="related-title">
+        <div class="wrap">
+          <p class="rule"><span>+</span><span>Related</span><span>Nearby depths</span></p>
+          <div class="head-row"><h2 class="display" id="related-title">More descents</h2><a class="link" href="/expeditions">All expeditions<%- T.icon('arrow-right') %></a></div>
+          <div class="entries"><%- related.map((e) => T.card(e, tpl)).join('') %></div>
         </div>
       </section>
       <% } %>
     </main>
-    <dialog class="lightbox" aria-label="Pilt täisekraanil" data-lightbox>
-      <button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label="Sulge"><%- T.icon('close') %></button>
+    <dialog class="lightbox" aria-label="Image, full screen" data-lightbox>
+      <button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label="Close"><%- T.icon('close') %></button>
       <div class="lightbox__body" data-lightbox-body></div>
     </dialog>
 <%- include('partials/footer') %>

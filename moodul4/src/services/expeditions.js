@@ -3,7 +3,7 @@
 // valitakse ainult valgest nimekirjast — kasutaja tekst ei satu kunagi otse SQL-i.
 import { getDb, transaction } from '../db/index.js';
 
-const DEPTH = { madal: 'depth_m < 200', keskmine: 'depth_m BETWEEN 200 AND 1000', sugav: 'depth_m > 1000' };
+const DEPTH = { shallow: 'depth_m < 200', mid: 'depth_m BETWEEN 200 AND 1000', deep: 'depth_m > 1000' };
 const DURATION = { 1: 'duration_days <= 1', '2-3': 'duration_days BETWEEN 2 AND 3', 4: 'duration_days >= 4' };
 const SORT = { date: 'start_date ASC, id ASC', 'price-asc': 'price_eur ASC, id ASC', 'price-desc': 'price_eur DESC, id ASC', 'depth-desc': 'depth_m DESC, id ASC' };
 const escapeLike = (s) => s.replace(/[\\%_]/g, (c) => `\\${c}`);

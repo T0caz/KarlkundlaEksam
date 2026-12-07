@@ -1,20 +1,20 @@
 <%- include('top') %>
-<hgroup><h1>Ekspeditsioonid</h1><p>Lisa, muuda ja kustuta ekspeditsioone. Muudatused on avalikul lehel kohe nähtavad.</p></hgroup>
+<hgroup><h1>Expeditions</h1><p>Add, edit and delete expeditions. Changes show on the public site immediately.</p></hgroup>
 <% if (flash) { %><p class="flash" role="status"><%= flash %></p><% } %>
-<section class="stats" aria-label="Ülevaade">
-  <article><strong><%= stats.expeditions %></strong>ekspeditsiooni</article>
-  <article><strong><%= stats.unread %></strong><a href="/admin/sonumid">lugemata sõnumit</a></article>
-  <article><strong><%= stats.registrations %></strong><a href="/admin/registreerimised">registreerimist</a></article>
-  <article><strong><%= T.fmtPrice(stats.donations) %></strong>annetusi kokku</article>
+<section class="stats" aria-label="Overview">
+  <article><strong><%= stats.expeditions %></strong>expeditions</article>
+  <article><strong><%= stats.unread %></strong><a href="/admin/messages">unread messages</a></article>
+  <article><strong><%= stats.registrations %></strong><a href="/admin/bookings">bookings</a></article>
+  <article><strong><%= T.fmtPrice(stats.donations) %></strong>donated in total</article>
 </section>
-<p><a role="button" href="/admin/ekspeditsioonid/uus">+ Lisa ekspeditsioon</a></p>
+<p><a role="button" href="/admin/expeditions/new">+ Add expedition</a></p>
 <div class="overflow-auto">
 <table class="striped">
-  <thead><tr><th scope="col">Nimi</th><th scope="col">Kuupäev</th><th scope="col">Asukoht</th><th scope="col">Sügavus</th><th scope="col">Kestus</th><th scope="col">Hind</th><th scope="col">Kohad</th><th scope="col">Toimingud</th></tr></thead>
+  <thead><tr><th scope="col">Name</th><th scope="col">Date</th><th scope="col">Location</th><th scope="col">Depth</th><th scope="col">Duration</th><th scope="col">Price</th><th scope="col">Seats</th><th scope="col">Actions</th></tr></thead>
   <tbody>
   <% for (const e of expeditions) { %>
     <tr>
-      <th scope="row"><a href="/ekspeditsioonid/<%= e.id %>" target="_blank" rel="noopener"><%= e.name %></a><small><%= e.published ? 'avaldatud' : 'peidetud' %><%= e.popular ? ' · populaarne' : '' %></small></th>
+      <th scope="row"><a href="/expeditions/<%= e.id %>" target="_blank" rel="noopener"><%= e.name %></a><small><%= e.published ? 'published' : 'hidden' %><%= e.popular ? ' · popular' : '' %></small></th>
       <td><%= T.fmtDateShort(e.date) %></td>
       <td><%= e.place %></td>
       <td><%= T.fmtDepth(e.depth) %></td>
@@ -23,11 +23,11 @@
       <td><%= e.seatsLeft %> / <%= e.seats %></td>
       <td>
         <div class="actions">
-          <a role="button" class="secondary" href="/admin/ekspeditsioonid/<%= e.dbId %>/muuda">Muuda</a>
+          <a role="button" class="secondary" href="/admin/expeditions/<%= e.dbId %>/edit">Edit</a>
           <% if (user.role === 'admin') { %>
-          <form method="post" action="/admin/ekspeditsioonid/<%= e.dbId %>/kustuta" data-confirm="Kas kustutada „<%= e.name %>”? Seda ei saa tagasi võtta.">
+          <form method="post" action="/admin/expeditions/<%= e.dbId %>/delete" data-confirm="Delete “<%= e.name %>”? This cannot be undone.">
             <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
-            <button class="contrast outline" type="submit">Kustuta</button>
+            <button class="contrast outline" type="submit">Delete</button>
           </form>
           <% } %>
         </div>

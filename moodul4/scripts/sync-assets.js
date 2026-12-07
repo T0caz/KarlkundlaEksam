@@ -13,7 +13,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const m3 = path.resolve(root, '../moodul3');
 if (!fs.existsSync(m3)) { console.error('moodul3 kausta ei leitud kõrvalt.'); process.exit(1); }
 
-console.log('→ ehitan moodul 3 (vite build)…');
+console.log('→ building module 3 (vite build)…');
 execSync('npm run build', { cwd: m3, stdio: 'inherit' });
 
 const pub = path.join(root, 'public');
@@ -36,4 +36,4 @@ fs.writeFileSync(path.join(root, 'src/shared/assets.json'), JSON.stringify({ css
 fs.copyFileSync(path.join(m3, 'src/js/templates.js'), path.join(root, 'src/shared/templates.js'));
 fs.copyFileSync(path.join(m3, 'src/js/data.js'), path.join(root, 'src/shared/data.js'));
 fs.copyFileSync(path.join(m3, 'src/partials/icons.html'), path.join(root, 'src/views/partials/icons.ejs'));
-console.log(`✓ varad sünkroonitud (css: ${css}, js: ${js})`);
+console.log(`✓ assets synced (css: ${css}, js: ${js})`);

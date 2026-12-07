@@ -31,6 +31,6 @@ export const config = {
 };
 
 if (!config.sessionSecret || config.sessionSecret.length < 32) {
-  console.error('VIGA: SESSION_SECRET puudub või on lühem kui 32 märki. Kopeeri .env.example -> .env ja täida see.');
+  console.error('ERROR: SESSION_SECRET is missing or shorter than 32 characters. Copy .env.example to .env and fill it in.');
   process.exit(1);
 }
