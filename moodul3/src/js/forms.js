@@ -1,24 +1,24 @@
-// Vormide valideerimine (kontakt + registreerimine) ja registreerimise kokkuvõte.
+// Form validation (contact + booking) and the booking summary.
 // Kliendipoolne kontroll on ainult mugavuseks — päris kontroll toimub serveris (moodul 4).
 // Kui vormil on data-submit="native", saadetakse see pärast kontrolli serverisse.
 
-const nf = new Intl.NumberFormat('et-EE');
-const eur = (n) => `${nf.format(n)} €`;
+const nf = new Intl.NumberFormat('en-GB');
+const eur = (n) => `€${nf.format(n)}`;
 
 function messageFor(el) {
   const v = el.validity;
   if (v.valid) return '';
   if (v.valueMissing) {
-    if (el.type === 'checkbox') return 'Palun kinnita, et oled tingimustega nõus.';
-    if (el.tagName === 'SELECT') return 'Palun tee valik.';
-    return 'See väli on kohustuslik.';
+    if (el.type === 'checkbox') return 'Please tick this box to continue.';
+    if (el.tagName === 'SELECT') return 'Please choose an option.';
+    return 'This field is required.';
   }
-  if (v.typeMismatch && el.type === 'email') return 'Sisesta korrektne e-posti aadress (nt nimi@domeen.ee).';
-  if (v.patternMismatch && el.type === 'tel') return 'Sisesta telefoninumber ainult numbritega (nt +372 5555 5555).';
-  if (v.tooShort) return `Sisesta vähemalt ${el.minLength} tähemärki (praegu ${el.value.length}).`;
-  if (v.tooLong) return `Maksimaalselt ${el.maxLength} tähemärki.`;
-  if (v.rangeUnderflow || v.rangeOverflow || v.badInput) return `Sisesta arv vahemikus ${el.min}–${el.max}.`;
-  return 'Kontrolli selle välja väärtust.';
+  if (v.typeMismatch && el.type === 'email') return 'Enter a valid email address (e.g. name@example.com).';
+  if (v.patternMismatch && el.type === 'tel') return 'Use digits only (e.g. +372 5555 5555).';
+  if (v.tooShort) return `Enter at least ${el.minLength} characters (now ${el.value.length}).`;
+  if (v.tooLong) return `At most ${el.maxLength} characters.`;
+  if (v.rangeUnderflow || v.rangeOverflow || v.badInput) return `Enter a number from ${el.min} to ${el.max}.`;
+  return 'Please check this field.';
 }
 
 function validateField(el) {
@@ -75,7 +75,7 @@ function initContact(form) {
   const msg = form.querySelector('#c-message');
   const counter = form.querySelector('[data-counter]');
   msg?.addEventListener('input', () => { counter.textContent = String(msg.value.length); });
-  const topic = new URLSearchParams(window.location.search).get('teema');
+  const topic = new URLSearchParams(window.location.search).get('topic');
   if (topic && form.querySelector(`#c-topic option[value="${CSS.escape(topic)}"]`)) form.querySelector('#c-topic').value = topic;
   setupForm(form, () => {
     form.reset();
@@ -115,7 +115,7 @@ function initRegister(form) {
     form.querySelectorAll('[data-sum-row="expedition"]').forEach((r) => { r.hidden = donateOnly; });
     zeroAmount.disabled = donateOnly;
     if (donateOnly && zeroAmount.checked) form.querySelector('#a-25').checked = true;
-    submitBtn.textContent = donateOnly ? 'Kinnita annetus' : 'Kinnita registreerimine';
+    submitBtn.textContent = donateOnly ? 'Confirm donation' : 'Confirm booking';
     steps[0]?.classList.toggle('is-done', donateOnly);
     applyAmount();
   }
@@ -133,10 +133,10 @@ function initRegister(form) {
     const trip = donateOnly ? 0 : price * n;
     const don = amount();
     const monthly = form.querySelector('#r-monthly').checked;
-    sum('expedition').textContent = opt && opt.value ? opt.textContent.split(' — ')[0] : 'Valimata';
+    sum('expedition').textContent = opt && opt.value ? opt.textContent.split(' — ')[0] : 'Not chosen';
     sum('date').textContent = opt && opt.value ? opt.textContent.split(' — ')[1] : '—';
     sum('people').textContent = `${n} × ${eur(price)}`;
-    sum('donation').textContent = don ? `${eur(don)}${monthly ? ' / kuus' : ''}` : '0 €';
+    sum('donation').textContent = don ? `${eur(don)}${monthly ? ' / month' : ''}` : '€0';
     sum('total').textContent = eur(trip + don);
   }
 
@@ -160,7 +160,9 @@ function initRegister(form) {
   });
 
   // "Toeta uuringuid" lingid (#annetus) avavad annetuse režiimi
-  if (window.location.hash === '#annetus') form.querySelector('#m-donate').checked = true;
+  if (window.location.hash === '#donate') form.querySelector('#m-donate').checked = true;
+  const preset = params.get('amount');
+  if (preset && form.querySelector(`#a-${CSS.escape(preset)}`)) form.querySelector(`#a-${CSS.escape(preset)}`).checked = true;
   applyMode();
 
   setupForm(form, () => {

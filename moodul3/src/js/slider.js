@@ -59,7 +59,7 @@ export function initSlider(root) {
   }
   const updatePauseBtn = () => {
     pauseBtn?.classList.toggle('is-paused', userPaused);
-    pauseBtn?.setAttribute('aria-label', userPaused ? 'Käivita automaatne vahetus' : 'Peata automaatne vahetus');
+    pauseBtn?.setAttribute('aria-label', userPaused ? 'Resume automatic rotation' : 'Pause automatic rotation');
   };
   pauseBtn?.addEventListener('click', () => { userPaused = !userPaused; updatePauseBtn(); restart(); });
   root.addEventListener('pointerenter', () => { hovering = true; });

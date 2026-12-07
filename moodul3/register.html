@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-sw="on">
+  <head>
+    <meta charset="utf-8">
+    <title>Join &amp; donate — Nautilus Deep-Sea Research Station</title>
+    <meta name="description" content="Book a seat on a Nautilus wreck expedition or support deep-sea research with a donation. Confirmation by email.">
+    <meta property="og:title" content="Join &amp; donate — Nautilus">
+    <meta property="og:description" content="Book a seat in the submersible or fund the map.">
+    <!-- @include head -->
+  </head>
+  <body data-page="register">
+    <!-- @include icons -->
+    <!-- @include header -->
+
+    <main id="main">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Station</a></li><li><span aria-current="page">Join &amp; donate</span></li></ol></nav>
+          <h1 class="intro__title" id="page-title">Book a seat below</h1>
+          <div class="intro__row">
+            <p class="lead">Fill in the form and we'll confirm by email. Add a donation if you like — every euro goes to mapping the seabed.</p>
+            <ol class="steps" aria-label="Booking steps">
+              <li class="steps__item is-current"><span>1</span>Expedition</li>
+              <li class="steps__item"><span>2</span>Your details</li>
+              <li class="steps__item"><span>3</span>Donation</li>
+              <li class="steps__item"><span>4</span>Confirm</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-label="Booking form">
+        <form class="wrap booking form" action="/register" method="post" novalidate data-form="register">
+          <div class="booking__main">
+            <fieldset class="panel">
+              <legend class="panel__title">What would you like to do?</legend>
+              <div class="segmented">
+                <input type="radio" id="m-both" name="mode" value="register" checked><label for="m-both"><span class="segmented__k">A</span>Book an expedition</label>
+                <input type="radio" id="m-donate" name="mode" value="donate"><label for="m-donate"><span class="segmented__k">B</span>Only donate</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="panel" data-step="1" data-expedition-fields>
+              <legend class="panel__title"><span class="step-num">1</span>Choose an expedition</legend>
+              <div class="form__row">
+                <div class="field">
+                  <label for="r-expedition">Expedition <span class="req" aria-hidden="true">*</span></label>
+                  <select id="r-expedition" name="expedition" required aria-describedby="r-expedition-err">
+                    <option value="">Choose an expedition…</option>
+                    <!-- @render expedition-options -->
+                  </select>
+                  <p class="field__error" id="r-expedition-err" data-error></p>
+                </div>
+                <div class="field">
+                  <label for="r-people">Guests <span class="req" aria-hidden="true">*</span></label>
+                  <div class="stepper">
+                    <button type="button" class="icon-btn" data-step-down aria-label="Fewer guests">−</button>
+                    <input id="r-people" name="people" type="number" inputmode="numeric" min="1" max="4" value="1" required aria-describedby="r-people-hint">
+                    <button type="button" class="icon-btn" data-step-up aria-label="More guests">+</button>
+                  </div>
+                  <p class="field__hint" id="r-people-hint">Up to four guests per submersible.</p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="r-experience">Diving experience</label>
+                <select id="r-experience" name="experience">
+                  <option value="none">I've never dived</option>
+                  <option value="some">I've snorkelled or dived</option>
+                  <option value="pro">Experienced diver</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <fieldset class="panel" data-step="2">
+              <legend class="panel__title"><span class="step-num">2</span>Your details</legend>
+              <div class="form__row">
+                <div class="field">
+                  <label for="r-first">First name <span class="req" aria-hidden="true">*</span></label>
+                  <input id="r-first" name="firstName" type="text" autocomplete="given-name" required minlength="2" maxlength="60" aria-describedby="r-first-err">
+                  <p class="field__error" id="r-first-err" data-error></p>
+                </div>
+                <div class="field">
+                  <label for="r-last">Last name <span class="req" aria-hidden="true">*</span></label>
+                  <input id="r-last" name="lastName" type="text" autocomplete="family-name" required minlength="2" maxlength="60" aria-describedby="r-last-err">
+                  <p class="field__error" id="r-last-err" data-error></p>
+                </div>
+              </div>
+              <div class="form__row">
+                <div class="field">
+                  <label for="r-email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input id="r-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="r-email-err">
+                  <p class="field__error" id="r-email-err" data-error></p>
+                </div>
+                <div class="field">
+                  <label for="r-phone">Phone</label>
+                  <input id="r-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" pattern="^\+?[0-9 ]{7,20}$" aria-describedby="r-phone-err">
+                  <p class="field__error" id="r-phone-err" data-error></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="panel" id="donate" data-step="3">
+              <legend class="panel__title"><span class="step-num">3</span>Fund the map</legend>
+              <p class="panel__hint">€25 maps one square kilometre of seabed. A donation is optional.</p>
+              <div class="chips" role="radiogroup" aria-label="Donation amount">
+                <input type="radio" id="a-0" name="amount" value="0" checked><label for="a-0">Not now</label>
+                <input type="radio" id="a-10" name="amount" value="10"><label for="a-10">€10</label>
+                <input type="radio" id="a-25" name="amount" value="25"><label for="a-25">€25</label>
+                <input type="radio" id="a-50" name="amount" value="50"><label for="a-50">€50</label>
+                <input type="radio" id="a-100" name="amount" value="100"><label for="a-100">€100</label>
+                <input type="radio" id="a-custom" name="amount" value="custom"><label for="a-custom">Other</label>
+              </div>
+              <div class="field" hidden data-custom-amount>
+                <label for="r-custom">Your amount (€)</label>
+                <input id="r-custom" name="customAmount" type="number" inputmode="numeric" min="1" max="10000" step="1" aria-describedby="r-custom-err">
+                <p class="field__error" id="r-custom-err" data-error></p>
+              </div>
+              <div class="field field--check">
+                <input id="r-monthly" name="monthly" type="checkbox" value="1">
+                <label for="r-monthly">Make it a monthly donation</label>
+              </div>
+              <div class="field">
+                <label for="r-note">A note for the science team (optional)</label>
+                <textarea id="r-note" name="note" rows="3" maxlength="500"></textarea>
+              </div>
+            </fieldset>
+
+            <div class="panel">
+              <div class="field field--check">
+                <input id="r-terms" name="terms" type="checkbox" value="1" required aria-describedby="r-terms-err">
+                <label for="r-terms">I have read and accept the <a href="contact.html">expedition terms</a> and how my data is handled. <span class="req" aria-hidden="true">*</span></label>
+                <p class="field__error" id="r-terms-err" data-error></p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="ticket" aria-labelledby="summary-title">
+            <div class="ticket__card">
+              <p class="ticket__head"><span>Nautilus · boarding pass</span><span>No. 0001</span></p>
+              <h2 class="ticket__title" id="summary-title"><span class="step-num">4</span>Summary</h2>
+              <dl class="ticket__list">
+                <div data-sum-row="expedition"><dt>Expedition</dt><dd data-sum="expedition">Not chosen</dd></div>
+                <div data-sum-row="expedition"><dt>Departure</dt><dd data-sum="date">—</dd></div>
+                <div data-sum-row="expedition"><dt>Guests</dt><dd data-sum="people">1 × €0</dd></div>
+                <div><dt>Donation</dt><dd data-sum="donation">€0</dd></div>
+              </dl>
+              <p class="ticket__total"><span>Total</span><strong data-sum="total">€0</strong></p>
+              <button class="btn btn--plum btn--lg btn--block" type="submit" data-submit-label>Confirm booking</button>
+              <p class="ticket__note">No payment is taken now. We'll email an invoice once your seat is confirmed.</p>
+              <div class="notice notice--ok" role="status" aria-live="polite" hidden data-success>
+                <p><strong>Welcome aboard.</strong> Your confirmation is on its way. See you at depth.</p>
+              </div>
+            </div>
+          </aside>
+        </form>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+  </body>
+</html>

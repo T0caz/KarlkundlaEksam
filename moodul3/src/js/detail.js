@@ -12,14 +12,14 @@ export function initDetail() {
 
   // Vaikimisi (build'i ajal) on lehel esimene ekspeditsioon; vajadusel vahetame sisu.
   if (exp && exp.id !== expeditions[0].id) {
-    main.querySelector('.detail-hero').outerHTML = detailHero(exp, { base });
-    main.querySelector('.detail-body').outerHTML = detailBody(exp);
+    main.querySelector('.dossier').outerHTML = detailHero(exp, { base });
+    main.querySelector('.dossier-body').outerHTML = detailBody(exp);
     const related = expeditions
       .filter((e) => e.id !== exp.id)
       .sort((a, b) => Math.abs(a.depth - exp.depth) - Math.abs(b.depth - exp.depth))
       .slice(0, 3);
     main.querySelector('[data-related]').innerHTML = related.map((e) => card(e, { base })).join('');
-    document.title = `${exp.name} — Nautiluse ekspeditsioon`;
+    document.title = `${exp.name} — Nautilus expedition`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', exp.tagline);
     observeReveal(main);
   }

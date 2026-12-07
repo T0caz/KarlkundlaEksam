@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-sw="on">
+  <head>
+    <meta charset="utf-8">
+    <title>Expeditions — Nautilus Deep-Sea Research Station</title>
+    <meta name="description" content="Every Nautilus wreck expedition: Baltic, Arctic, North Atlantic, Pacific and Mediterranean. Filter by location, depth and duration.">
+    <meta property="og:title" content="Expeditions — Nautilus">
+    <meta property="og:description" content="Pick a wreck and dive: 62 to 6,100 metres.">
+    <!-- @include head -->
+  </head>
+  <body data-page="expeditions">
+    <!-- @include icons -->
+    <!-- @include header -->
+
+    <main id="main">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Station</a></li><li><span aria-current="page">Expeditions</span></li></ol></nav>
+          <h1 class="intro__title" id="page-title">Expeditions</h1>
+          <div class="intro__row">
+            <p class="lead">Six wrecks, five seas, 62 to 6,100 metres. Pick your descent — every expedition helps put another wreck on the map.</p>
+            <p class="kicker"><span>Season 2027</span><span>6 entries</span><span>Log NX</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-label="Expedition list">
+        <div class="wrap">
+          <button class="btn btn--line filters-toggle" type="button" aria-expanded="false" aria-controls="filters" data-filters-toggle>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-filter"></use></svg>Filter &amp; sort
+          </button>
+          <form class="filters" id="filters" role="search" aria-label="Filter expeditions" data-filters>
+            <div class="filters__top">
+              <div class="field">
+                <label for="f-q">Search</label>
+                <input id="f-q" name="q" type="search" placeholder="Wreck, sea or catalogue no." autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="f-region">Region</label>
+                <select id="f-region" name="region">
+                  <option value="">All regions</option>
+                  <option value="baltic">Baltic Sea</option>
+                  <option value="arctic">Arctic Ocean</option>
+                  <option value="atlantic">North Atlantic</option>
+                  <option value="pacific">Pacific Ocean</option>
+                  <option value="mediterranean">Mediterranean</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-sort">Sort by</label>
+                <select id="f-sort" name="sort">
+                  <option value="date">Date (soonest first)</option>
+                  <option value="price-asc">Price (low to high)</option>
+                  <option value="price-desc">Price (high to low)</option>
+                  <option value="depth-desc">Depth (deepest first)</option>
+                </select>
+              </div>
+            </div>
+            <div class="filters__chips">
+              <fieldset class="chips">
+                <legend>Depth</legend>
+                <input type="radio" id="d-all" name="depth" value="" checked><label for="d-all">Any</label>
+                <input type="radio" id="d-shallow" name="depth" value="shallow"><label for="d-shallow">Under 200 m</label>
+                <input type="radio" id="d-mid" name="depth" value="mid"><label for="d-mid">200–1,000 m</label>
+                <input type="radio" id="d-deep" name="depth" value="deep"><label for="d-deep">Over 1,000 m</label>
+              </fieldset>
+              <fieldset class="chips">
+                <legend>Duration</legend>
+                <input type="radio" id="t-all" name="duration" value="" checked><label for="t-all">Any</label>
+                <input type="radio" id="t-1" name="duration" value="1"><label for="t-1">1 day</label>
+                <input type="radio" id="t-23" name="duration" value="2-3"><label for="t-23">2–3 days</label>
+                <input type="radio" id="t-4" name="duration" value="4"><label for="t-4">4+ days</label>
+              </fieldset>
+            </div>
+            <div class="filters__bar">
+              <p class="filters__count" role="status" aria-live="polite" data-count-label>6 expeditions found</p>
+              <button class="btn btn--text" type="reset">Clear filters</button>
+            </div>
+          </form>
+
+          <div class="entries entries--list" data-results>
+            <!-- @render all -->
+          </div>
+          <div class="empty" hidden data-empty>
+            <p class="kicker"><span>No signal</span></p>
+            <h2>No expedition matches those filters</h2>
+            <p>Try different filters — or write to us and we'll put together a private expedition.</p>
+            <button class="btn btn--plum" type="button" data-reset>Show all expeditions</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+  </body>
+</html>

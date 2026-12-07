@@ -1,7 +1,7 @@
 // Nautilus service worker: lihtne offline-tugi (PWA).
 // HTML: võrk enne, vahemälu varuks. Pildid, fondid, CSS/JS: vahemälu enne.
-const CACHE = 'nautilus-v1';
-const CORE = ['./', './index.html', './ekspeditsioonid.html', './ekspeditsioon.html', './kontakt.html', './registreeru.html', './manifest.webmanifest', './favicon.svg'];
+const CACHE = 'nautilus-v2';
+const CORE = ['./', './index.html', './expeditions.html', './expedition.html', './contact.html', './register.html', './manifest.webmanifest', './favicon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

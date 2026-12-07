@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-sw="on">
+  <head>
+    <meta charset="utf-8">
+    <title>The Silver Lion — Nautilus expedition</title>
+    <meta name="description" content="Expedition details: location, depth, duration, price, date, dive plan and the wreck record. Book a seat in the Nautilus submersible.">
+    <meta property="og:title" content="Expedition — Nautilus">
+    <meta property="og:description" content="Dive to a wreck in the Nautilus research submersible.">
+    <!-- @include head -->
+  </head>
+  <body data-page="expedition">
+    <!-- @include icons -->
+    <!-- @include header -->
+
+    <main id="main" data-detail>
+      <!-- The Silver Lion by default; JS swaps the content using ?id= -->
+      <!-- @render detail-hero -->
+      <!-- @render detail-body -->
+
+      <section class="section section--tight" aria-labelledby="related-title">
+        <div class="wrap">
+          <p class="rule"><span>+</span><span>Related</span><span>Nearby depths</span></p>
+          <div class="head-row">
+            <h2 class="display" id="related-title">More descents</h2>
+            <a class="link" href="expeditions.html">All expeditions<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+          <div class="entries" data-related>
+            <!-- @render detail-related -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="lightbox" aria-label="Image, full screen" data-lightbox>
+      <button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>
+      <div class="lightbox__body" data-lightbox-body></div>
+    </dialog>
+
+    <!-- @include footer -->
+  </body>
+</html>

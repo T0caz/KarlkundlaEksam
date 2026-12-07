@@ -1,164 +1,153 @@
 <!doctype html>
-<html lang="et" data-sw="on">
+<html lang="en" data-sw="on">
   <head>
     <meta charset="utf-8">
-    <title>Nautilus — süvamere uurimisjaam | Vrakiekspeditsioonid</title>
-    <meta name="description" content="Nautilus kaardistab maailma vrakke ja viib sind uurimisallveelaevaga nende juurde — Läänemerest Filipiini süvikuni. Vaata ekspeditsioone ja toeta süvamere teadust.">
-    <meta property="og:title" content="Nautilus — sukeldu sinna, kuhu valgus ei ulatu">
-    <meta property="og:description" content="Vrakiekspeditsioonid uurimisallveelaevaga 62–6100 meetri sügavusele.">
-    <link rel="preload" as="image" type="image/avif" imagesrcset="/img/hero-abyss-640.avif 640w, /img/hero-abyss-1024.avif 1024w, /img/hero-abyss-1600.avif 1600w, /img/hero-abyss-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">
+    <title>Nautilus — Deep-Sea Research Station · Wreck expeditions</title>
+    <meta name="description" content="Nautilus maps the world's shipwrecks with sonar and takes you down to them in a research submersible — from a Baltic galleon to the vents of the Philippine Trench.">
+    <meta property="og:title" content="Nautilus — we map the wrecks the light forgot">
+    <meta property="og:description" content="Wreck expeditions by research submersible, 62 to 6,100 metres deep.">
     <!-- @include head -->
   </head>
   <body data-page="index">
     <!-- @include icons -->
     <!-- @include header -->
 
-    <main id="sisu">
+    <main id="main">
       <!-- HERO -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__bg" data-parallax>
-          <picture>
-            <source type="image/avif" srcset="/img/hero-abyss-640.avif 640w, /img/hero-abyss-1024.avif 1024w, /img/hero-abyss-1600.avif 1600w, /img/hero-abyss-2400.avif 2400w" sizes="100vw">
-            <source type="image/webp" srcset="/img/hero-abyss-640.webp 640w, /img/hero-abyss-1024.webp 1024w, /img/hero-abyss-1600.webp 1600w, /img/hero-abyss-2400.webp 2400w" sizes="100vw">
-            <img src="/img/hero-abyss-1600.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
-          </picture>
-        </div>
-        <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="container hero__inner">
-          <div class="hero__content">
-            <p class="eyebrow">Süvamere uurimisjaam · vrakkide kaardistamine</p>
-            <h1 class="hero__title" id="hero-title">Sukeldu sinna, kuhu <span class="text-glow">valgus</span> ei ulatu</h1>
-            <p class="hero__lead">Nautilus kaardistab maailma vrakke ja viib sind uurimisallveelaevaga nende juurde — Läänemere galeonidest Filipiini süviku mustade suitsetajateni. Iga ekspeditsioon toetab avatud mereteadust.</p>
-            <div class="hero__actions">
-              <a class="btn btn--primary btn--lg" href="ekspeditsioonid.html">Vaata ekspeditsioone<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
-              <a class="btn btn--ghost btn--lg" href="registreeru.html#annetus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"></use></svg>Toeta uuringuid</a>
+        <div class="wrap hero__grid">
+          <p class="kicker hero__kicker"><span>Deep-sea research station</span><span>Est. 2019</span><span>57°41′ N · 19°02′ E</span></p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line">We map</span>
+            <span class="hero__line">the wrecks</span>
+            <span class="hero__line">the <em>light</em> forgot.</span>
+          </h1>
+          <div class="hero__side">
+            <p class="hero__lead">Nautilus scans shipwrecks with sonar and robots, publishes every model for free — and takes curious people down with us in a research submersible.</p>
+            <div class="actions">
+              <a class="btn btn--plum btn--lg" href="expeditions.html">Choose an expedition<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+              <a class="btn btn--line btn--lg" href="register.html#donate">Fund the map</a>
             </div>
           </div>
-          <ul class="hero__stats" aria-label="Nautilus numbrites">
-            <li><strong>1 247</strong><span>kaardistatud vrakki</span></li>
-            <li><strong>6 100 m</strong><span>sügavaim laskumine</span></li>
-            <li><strong>3 800+</strong><span>külalist vee all</span></li>
-            <li><strong>4,9 / 5</strong><span>osalejate hinnang</span></li>
-          </ul>
-        </div>
-        <a class="scroll-cue" href="#missioon"><span>Keri sügavamale</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></a>
-      </section>
-
-      <!-- MISSIOON -->
-      <section class="section mission" id="missioon" aria-labelledby="mission-title">
-        <div class="container mission__grid">
-          <div class="mission__text" data-reveal>
-            <p class="eyebrow">Meie missioon</p>
-            <h2 class="section-title" id="mission-title">Iga vrakk on ajalookapsel</h2>
-            <p class="lead">Merepõhjas on üle kolme miljoni vraki ja enamikku neist pole keegi näinud. Nautilus on 2019. aastal loodud süvamere uurimisjaam, mis kaardistab vrakke sonari ja robotite abil ning avaldab kõik andmed tasuta.</p>
-            <p>Uurimistööd rahastame ekspeditsioonidega: sina saad istuda allveelaeva ja näha vrakki oma silmaga, teadlased saavad iga laskumisega uusi andmeid.</p>
-            <ul class="features">
-              <li class="feature">
-                <span class="feature__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sonar"></use></svg></span>
-                <div><h3 class="feature__title">Kaardistame</h3><p>Mitmekiire sonar ja ROV-robotid teevad igast vrakist sentimeetri täpsusega 3D-mudeli.</p></div>
-              </li>
-              <li class="feature">
-                <span class="feature__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
-                <div><h3 class="feature__title">Kaitseme</h3><p>Me ei too pinnale ühtegi eset. Vrakid jäävad puutumata veealusteks mälestisteks.</p></div>
-              </li>
-              <li class="feature">
-                <span class="feature__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg></span>
-                <div><h3 class="feature__title">Kaasame</h3><p>Iga külaline on meeskonna liige — sinu laskumise andmed lähevad avatud andmebaasi.</p></div>
-              </li>
-            </ul>
+          <div class="next" aria-label="Next descent">
+            <!-- @render next-dive -->
           </div>
-          <figure class="mission__visual" data-reveal>
-            <div class="sonar-rings" aria-hidden="true"><span></span><span></span><span></span></div>
-            <picture>
-              <source type="image/avif" srcset="/img/meduus-tervitab-400.avif 400w, /img/meduus-tervitab-800.avif 800w" sizes="(min-width: 1200px) 520px, (min-width: 768px) 40vw, 80vw">
-              <source type="image/webp" srcset="/img/meduus-tervitab-400.webp 400w, /img/meduus-tervitab-800.webp 800w" sizes="(min-width: 1200px) 520px, (min-width: 768px) 40vw, 80vw">
-              <img class="mascot" src="/img/meduus-tervitab-800.webp" alt="Nautiluse maskott meduus Medu lehvitab ja naeratab" width="1200" height="1200" loading="lazy" decoding="async">
-            </picture>
-            <figcaption><strong>Tere, mina olen Medu!</strong> Nautiluse maskott ja sinu giid süvamerre.</figcaption>
-          </figure>
+          <p class="hero__hint" aria-hidden="true"><span class="hero__hint-dot"></span>Move to steer the current · click to send a sonar ping</p>
+        </div>
+        <div class="wrap">
+          <dl class="stats" aria-label="Nautilus in numbers">
+            <div><dt>Wrecks mapped</dt><dd data-count="1247">1,247</dd></div>
+            <div><dt>Deepest descent</dt><dd><span data-count="6100">6,100</span> m</dd></div>
+            <div><dt>Guests below</dt><dd><span data-count="3800">3,800</span>+</dd></div>
+            <div><dt>Guest rating</dt><dd>4.9<small>/5</small></dd></div>
+          </dl>
         </div>
       </section>
 
-      <!-- UUSIMAD EKSPEDITSIOONID -->
-      <section class="section latest" aria-labelledby="latest-title">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div>
-              <p class="eyebrow">Uusimad ekspeditsioonid</p>
-              <h2 class="section-title" id="latest-title">Värskelt kaardile lisatud</h2>
+      <!-- 01 STATION -->
+      <section class="section" id="station" aria-labelledby="station-title">
+        <div class="wrap">
+          <p class="rule"><span>01</span><span>The station</span><span>Mission</span></p>
+          <div class="station">
+            <h2 class="display" id="station-title" data-reveal>Every wreck is a <em>time capsule</em>.</h2>
+            <div class="station__text" data-reveal>
+              <p class="lead">There are more than three million shipwrecks on the seabed and almost nobody has seen them. Nautilus is a deep-sea research station founded in 2019 to map them with sonar and robots — and to publish every scan for free.</p>
+              <p>We fund the science with expeditions. You get a seat in the submersible and see a wreck with your own eyes; the science team gets new data from every descent.</p>
             </div>
-            <a class="link-arrow" href="ekspeditsioonid.html">Kõik ekspeditsioonid<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+            <figure class="specimen" data-reveal>
+              <picture>
+                <source type="image/avif" srcset="/img/medu-1-400.avif 400w, /img/medu-1-800.avif 800w" sizes="(min-width: 1200px) 30vw, 70vw">
+                <source type="image/webp" srcset="/img/medu-1-400.webp 400w, /img/medu-1-800.webp 800w" sizes="(min-width: 1200px) 30vw, 70vw">
+                <img src="/img/medu-1-800.webp" alt="Medu, the Nautilus mascot: a glowing jellyfish rendered as a point cloud" width="1200" height="1200" loading="lazy" decoding="async">
+              </picture>
+              <figcaption><span>Specimen 001</span>Medu — our mascot and your guide to the deep.</figcaption>
+            </figure>
           </div>
-          <div class="grid-cards">
+          <ol class="principles">
+            <li data-reveal><span class="principles__num">P.01</span><h3>Map</h3><p>Multibeam sonar and ROVs turn every wreck into a centimetre-accurate 3D model.</p></li>
+            <li data-reveal><span class="principles__num">P.02</span><h3>Protect</h3><p>Nothing is ever brought to the surface. Wrecks stay untouched underwater monuments.</p></li>
+            <li data-reveal><span class="principles__num">P.03</span><h3>Include</h3><p>Every guest is crew. The data from your descent goes into the open archive.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 02 LATEST -->
+      <section class="section" aria-labelledby="latest-title">
+        <div class="wrap">
+          <p class="rule"><span>02</span><span>Log</span><span>Latest entries</span></p>
+          <div class="head-row">
+            <h2 class="display" id="latest-title" data-reveal>Fresh on the map</h2>
+            <a class="link" href="expeditions.html">All expeditions<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+          <div class="entries">
             <!-- @render latest -->
           </div>
         </div>
       </section>
 
-      <!-- AJAKAVA -->
-      <section class="section schedule-section" aria-labelledby="schedule-title">
-        <div class="container schedule-grid">
-          <div class="schedule-intro" data-reveal>
-            <p class="eyebrow">Ajakava ja uudised</p>
-            <h2 class="section-title" id="schedule-title">Mis toimub jaamas</h2>
-            <p>Avalikud loengud, uued 3D-mudelid ja eelseisvad laskumised. Kohad täituvad kiiresti — registreeri aegsasti.</p>
-            <a class="btn btn--ghost" href="registreeru.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg>Broneeri koht</a>
-          </div>
-          <div class="table-wrap" data-reveal>
-            <table class="schedule">
-              <caption class="sr-only">Nautiluse sündmuste ja ekspeditsioonide ajakava</caption>
-              <thead><tr><th scope="col">Kuupäev</th><th scope="col">Sündmus</th><th scope="col">Asukoht</th><th scope="col">Staatus</th></tr></thead>
-              <tbody>
-                <!-- @render events -->
-              </tbody>
-            </table>
+      <!-- 03 STATION LOG -->
+      <section class="section" aria-labelledby="log-title">
+        <div class="wrap">
+          <p class="rule"><span>03</span><span>Station log</span><span>Schedule &amp; news</span></p>
+          <div class="log">
+            <div class="log__intro" data-reveal>
+              <h2 class="display" id="log-title">What's happening on board</h2>
+              <p>Public lectures, new 3D models and upcoming descents. Seats go quickly — book early.</p>
+              <a class="btn btn--line" href="register.html">Book a seat<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+            </div>
+            <div class="table-wrap" data-reveal>
+              <table class="logtable">
+                <caption class="sr-only">Nautilus station log: events and expeditions</caption>
+                <thead><tr><th scope="col">Date</th><th scope="col">Entry</th><th scope="col">Location</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  <!-- @render events -->
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- SLAIDER: POPULAARSED -->
-      <section class="section popular" aria-labelledby="popular-title">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div>
-              <p class="eyebrow">Populaarseimad</p>
-              <h2 class="section-title" id="popular-title">Külaliste lemmikud</h2>
-            </div>
-            <div class="slider__controls">
-              <button class="icon-btn" type="button" data-slider-pause aria-label="Peata automaatne vahetus"><svg class="icon icon--pause" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg><svg class="icon icon--play" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></button>
-              <button class="icon-btn" type="button" data-slider-prev aria-label="Eelmine slaid"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg></button>
-              <button class="icon-btn" type="button" data-slider-next aria-label="Järgmine slaid"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></button>
+      <!-- 04 REEL -->
+      <section class="section reel-section" aria-labelledby="reel-title">
+        <div class="wrap">
+          <p class="rule"><span>04</span><span>Most requested</span><span>Dive reel</span></p>
+          <div class="head-row">
+            <h2 class="display" id="reel-title" data-reveal>Guests' favourites</h2>
+            <div class="reel__controls">
+              <button class="icon-btn" type="button" data-slider-pause aria-label="Pause automatic rotation"><svg class="icon icon--pause" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg><svg class="icon icon--play" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></button>
+              <button class="icon-btn" type="button" data-slider-prev aria-label="Previous slide"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg></button>
+              <button class="icon-btn" type="button" data-slider-next aria-label="Next slide"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></button>
             </div>
           </div>
         </div>
-        <div class="slider" data-slider aria-roledescription="karussell" aria-label="Populaarsed ekspeditsioonid">
-          <div class="slider__track" data-slider-track tabindex="0" aria-label="Slaidid, keri vasakule või paremale">
+        <div class="reel" data-slider aria-roledescription="carousel" aria-label="Most requested expeditions">
+          <div class="reel__track" data-slider-track tabindex="0" aria-label="Slides — scroll sideways or use the arrow keys">
             <!-- @render popular -->
           </div>
-          <div class="container slider__dots" role="group" aria-label="Vali slaid">
+          <div class="wrap reel__dots" role="group" aria-label="Choose a slide">
             <!-- @render popular-dots -->
           </div>
         </div>
       </section>
 
-      <!-- CTA: ANNETUS -->
-      <section class="section cta-section" aria-labelledby="cta-title">
-        <div class="container">
-          <div class="cta-band" data-reveal>
-            <div class="cta-band__text">
-              <p class="eyebrow">Toeta teadust</p>
-              <h2 class="section-title" id="cta-title">Iga annetus viib meid sügavamale</h2>
-              <p>25 eurost piisab, et kaardistada sonariga üks ruutkilomeeter merepõhja. Kõik annetused lähevad otse uurimistööle ja andmed avaldame tasuta.</p>
-              <div class="hero__actions">
-                <a class="btn btn--accent btn--lg" href="registreeru.html#annetus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"></use></svg>Anneta</a>
-                <a class="btn btn--ghost btn--lg" href="kontakt.html">Koostöö ettevõtetele</a>
+      <!-- 05 FUND -->
+      <section class="section fund" aria-labelledby="fund-title">
+        <div class="wrap">
+          <p class="rule"><span>05</span><span>Fund the map</span><span>Donations</span></p>
+          <div class="fund__grid">
+            <h2 class="display display--xl" id="fund-title" data-reveal><em>€25</em> maps one square kilometre of seabed.</h2>
+            <div class="fund__side" data-reveal>
+              <p class="fund__count"><span data-count="18420">18,420</span> km²<small>mapped this year with donations</small></p>
+              <p>Every euro goes to sonar time and publishing the data. We report where the money went every year.</p>
+              <div class="amounts">
+                <a class="chip-link" href="register.html?amount=10#donate">€10</a>
+                <a class="chip-link" href="register.html?amount=25#donate">€25</a>
+                <a class="chip-link" href="register.html?amount=50#donate">€50</a>
+                <a class="chip-link" href="register.html?amount=100#donate">€100</a>
               </div>
+              <a class="btn btn--plum btn--lg" href="register.html#donate">Donate<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
             </div>
-            <picture class="cta-band__mascot">
-              <source type="image/avif" srcset="/img/meduus-avastaja-400.avif 400w, /img/meduus-avastaja-800.avif 800w" sizes="(min-width: 768px) 360px, 60vw">
-              <source type="image/webp" srcset="/img/meduus-avastaja-400.webp 400w, /img/meduus-avastaja-800.webp 800w" sizes="(min-width: 768px) 360px, 60vw">
-              <img src="/img/meduus-avastaja-400.webp" alt="Maskott Medu pealambi ja laternaga" width="1200" height="1200" loading="lazy" decoding="async">
-            </picture>
           </div>
         </div>
       </section>

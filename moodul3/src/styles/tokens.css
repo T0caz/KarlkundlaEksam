@@ -1,109 +1,99 @@
 /* =========================================================
-   Disainitokenid: fondid, värvid, mõõdud (CSS-muutujad)
-   Samad väärtused on Figmas Variables'itena (moodul 1).
+   Design tokens — v2 "instrument log"
+   Same values live in Figma as Variables (module 1).
    ========================================================= */
-
-/* --- Fondid (isehostitud, SIL Open Font License) --- */
 @font-face {
-  font-family: 'Unbounded';
-  src: url('../assets/fonts/unbounded-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 900;
-  font-display: swap;
+  font-family: 'Big Shoulders Display';
+  src: url('../assets/fonts/big-shoulders-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900; font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Unbounded';
-  src: url('../assets/fonts/unbounded-latin-ext-wght-normal.woff2') format('woff2');
-  font-weight: 200 900;
-  font-display: swap;
+  font-family: 'Big Shoulders Display';
+  src: url('../assets/fonts/big-shoulders-display-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 100 900; font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Manrope';
-  src: url('../assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 800;
-  font-display: swap;
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/newsreader-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800; font-style: normal; font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Manrope';
-  src: url('../assets/fonts/manrope-latin-ext-wght-normal.woff2') format('woff2');
-  font-weight: 200 800;
-  font-display: swap;
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/newsreader-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 200 800; font-style: normal; font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'JetBrains Mono';
-  src: url('../assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 800;
-  font-display: swap;
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/newsreader-latin-wght-italic.woff2') format('woff2');
+  font-weight: 200 800; font-style: italic; font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'JetBrains Mono';
-  src: url('../assets/fonts/jetbrains-mono-latin-ext-wght-normal.woff2') format('woff2');
-  font-weight: 100 800;
-  font-display: swap;
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/newsreader-latin-ext-wght-italic.woff2') format('woff2');
+  font-weight: 200 800; font-style: italic; font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-/* Varufondid sarnaste mõõtudega — vähendavad paigutuse hüpet (CLS) fondi laadimisel */
-@font-face { font-family: 'Unbounded Fallback'; src: local('Arial'); size-adjust: 118%; ascent-override: 82%; descent-override: 20%; }
-@font-face { font-family: 'Manrope Fallback'; src: local('Arial'); size-adjust: 102%; ascent-override: 104%; descent-override: 29%; }
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../assets/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../assets/fonts/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2');
+  font-weight: 500; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face { font-family: 'Display Fallback'; src: local('Arial Narrow'), local('Arial'); size-adjust: 88%; }
+@font-face { font-family: 'Serif Fallback'; src: local('Georgia'), local('Times New Roman'); size-adjust: 96%; }
 
 :root {
-  /* Süvameri (taustad) */
-  --abyss-950: #04050d;
-  --abyss-900: #080b1d;
-  --abyss-800: #0e1330;
-  --abyss-700: #161c44;
-  --abyss-600: #222a5e;
-  --abyss-500: #36407f;
+  /* ink — violet-black water at depth */
+  --ink: #0b0812;
+  --ink-0: #070509;
+  --ink-2: #120d1b;
+  --ink-3: #1b1428;
+  --ink-4: #2a2038;
+  /* bone — warm paper white for text */
+  --bone: #ede6df;
+  --bone-2: #bcb2bd;
+  --bone-3: #918699;
+  /* plum-lilac — the client's colour; plum-500 is the brand core */
+  --plum-50: #f5eef8;
+  --plum-200: #d7c1e7;
+  --plum-300: #c29fdb;
+  --plum-400: #b085d2;
+  --plum-500: #a066c4;
+  --plum-600: #8549ab;
+  --plum-700: #67358a;
+  --plum-800: #4a2464;
+  /* signal — ROV orange, only for live data, pings and urgency */
+  --signal: #ff6b3d;
+  --signal-2: #ffa184;
+  --coral: #ff7d8e;
 
-  /* Ploomililla — kliendi eelisvärv (põhivärv = plum-500) */
-  --plum-50: #f6eefb;
-  --plum-100: #ebddf7;
-  --plum-200: #dcc2f0;
-  --plum-300: #c9a0e6;
-  --plum-400: #b47dd8;
-  --plum-500: #9b5bc4;
-  --plum-600: #7e40a6;
-  --plum-700: #622f83;
-  --plum-800: #45205d;
-  --plum-900: #2a1238;
+  --rule: rgba(237, 230, 223, 0.14);
+  --rule-2: rgba(237, 230, 223, 0.3);
+  --panel: rgba(11, 8, 18, 0.86);
 
-  /* Bioluminestsents-roheline aktsent */
-  --glow-300: #93f8d5;
-  --glow-400: #3cf0b1;
-  --glow-500: #19c98d;
+  --f-display: 'Big Shoulders Display', 'Display Fallback', 'Arial Narrow', sans-serif;
+  --f-serif: 'Newsreader', 'Serif Fallback', Georgia, serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --coral-400: #ff8a9b;
-
-  /* Tekst */
-  --text: #eceaf7;
-  --text-muted: #b4b6d8;
-  --text-subtle: #8c91bd;
-
-  /* Pinnad ja jooned */
-  --surface: rgba(14, 19, 48, 0.78);
-  --surface-raised: linear-gradient(180deg, rgba(34, 42, 94, 0.55), rgba(14, 19, 48, 0.88));
-  --line: rgba(180, 125, 216, 0.2);
-  --line-soft: rgba(255, 255, 255, 0.08);
-
-  /* Tüpograafia */
-  --font-display: 'Unbounded', 'Unbounded Fallback', system-ui, sans-serif;
-  --font-body: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-
-  /* Mõõdud */
-  --container: 1440px;
-  --gutter: clamp(20px, 4vw, 64px);
-  --header-h: 68px;
-  --radius-sm: 12px;
-  --radius: 20px;
-  --radius-lg: 28px;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-@media (min-width: 1200px) {
-  :root { --header-h: 84px; }
+  --wrap: 1520px;
+  --gutter: clamp(20px, 4vw, 72px);
+  --header-h: 64px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
