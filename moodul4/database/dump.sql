@@ -1,10 +1,11 @@
 -- Nautilus andmebaasi dump
--- Loodud: 2026-11-30T09:14:59.938Z
+-- Loodud: 2026-12-07T08:17:28.561Z
 PRAGMA foreign_keys = OFF;
 BEGIN TRANSACTION;
 
 CREATE TABLE _migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT (datetime('now')));
-INSERT INTO "_migrations" ("name", "applied_at") VALUES ('001_init.sql', '2026-11-30 09:06:55');
+INSERT INTO "_migrations" ("name", "applied_at") VALUES ('001_init.sql', '2026-12-07 07:42:42');
+INSERT INTO "_migrations" ("name", "applied_at") VALUES ('002_english_regions.sql', '2026-12-07 07:42:42');
 
 CREATE TABLE users (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -14,56 +15,7 @@ CREATE TABLE users (
   role          TEXT    NOT NULL DEFAULT 'editor' CHECK (role IN ('admin', 'editor')),
   created_at    TEXT    NOT NULL DEFAULT (datetime('now'))
 );
-INSERT INTO "users" ("id", "email", "name", "password_hash", "role", "created_at") VALUES (1, 'admin@nautilus-uurimisjaam.ee', 'Administraator', '$2b$12$Ni7uCozZuaVPe90sUQeb2eBblfOLDrNOY2I3.Cya/X1GRmhDUdi.q', 'admin', '2026-11-30 09:06:56');
-
-CREATE TABLE expeditions (
-  id            INTEGER PRIMARY KEY AUTOINCREMENT,
-  slug          TEXT    NOT NULL UNIQUE,
-  name          TEXT    NOT NULL,                      -- nimi
-  tagline       TEXT    NOT NULL DEFAULT '',
-  description   TEXT    NOT NULL,                      -- kirjeldus (lõigud tühja reaga eraldatud)
-  region        TEXT    NOT NULL CHECK (region IN ('laanemeri', 'arktika', 'atlandi', 'vaikne', 'vahemeri')),
-  place         TEXT    NOT NULL,                      -- asukoht
-  coords        TEXT    NOT NULL DEFAULT '',
-  depth_m       INTEGER NOT NULL CHECK (depth_m BETWEEN 1 AND 11000),   -- sügavus
-  duration_days INTEGER NOT NULL CHECK (duration_days BETWEEN 1 AND 30), -- kestus
-  price_eur     INTEGER NOT NULL CHECK (price_eur >= 0),                 -- hind
-  start_date    TEXT    NOT NULL,                                        -- kuupäev (YYYY-MM-DD)
-  seats         INTEGER NOT NULL DEFAULT 6 CHECK (seats BETWEEN 1 AND 50),
-  seats_left    INTEGER NOT NULL DEFAULT 6 CHECK (seats_left >= 0),
-  rating        REAL    NOT NULL DEFAULT 5.0,
-  reviews       INTEGER NOT NULL DEFAULT 0,
-  temperature   TEXT    NOT NULL DEFAULT '',
-  visibility    TEXT    NOT NULL DEFAULT '',
-  wreck_type    TEXT    NOT NULL DEFAULT '',
-  wreck_sank    TEXT    NOT NULL DEFAULT '',
-  wreck_length  TEXT    NOT NULL DEFAULT '',
-  wreck_found   TEXT    NOT NULL DEFAULT '',
-  program_json  TEXT    NOT NULL DEFAULT '[]',
-  included_json TEXT    NOT NULL DEFAULT '[]',
-  is_popular    INTEGER NOT NULL DEFAULT 0,
-  is_published  INTEGER NOT NULL DEFAULT 1,
-  created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
-  updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
-);
-INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (1, 'hobelovi', 'Hõbelõvi galeon', '17. sajandi kaubalaev, mida Läänemere külm ja magedavõitu vesi on 370 aastat puutumatuna hoidnud.', 'Hõbelõvi oli Hollandis ehitatud galeon, mis uppus 1654. aasta sügistormis teel Stockholmist Amsterdami. Läänemere madal soolsus ei sobi laevaussidele, mistõttu on laeva tammepuust kere, ahtrikaunistused ja isegi osa taglasest säilinud peaaegu algsel kujul.
-
-Sukeldume kolmekesi Nautiluse allveelaevaga 118 meetri sügavusele, tiirleme ümber vraki ning vaatame, kuidas meie ROV-robot skaneerib kere sentimeetri täpsusega 3D-mudeliks. Sinu sukeldumise ajal kogutud andmed lähevad otse Läänemere vrakkide avatud andmebaasi.', 'laanemeri', 'Gotlandi süvik', '57°41′ N, 19°02′ E', 118, 1, 890, '2027-05-15', 6, 2, 4.9, 128, '4 °C', '8–12 m', 'Galeon', '1654', '34 m', '2021', '[["07:30","Kogunemine Visby sadamas ja ohutusinstruktaaž"],["09:00","Laskumine allveelaevaga (umbes 25 minutit)"],["09:30","2,5 tundi vraki juures, ROV-skaneerimine"],["12:30","Tõus pinnale ja lõuna uurimislaeval"],["14:00","3D-mudeli esmane ülevaade koos teadlastega"]]', '["Koht allveelaevas (3 h vee all)","Ohutuskoolitus ja varustus","Lõuna uurimislaeval","Isiklik 3D-skaneeringu koopia","Sukeldumistunnistus"]', 1, 1, '2026-10-02 12:00:00', '2026-11-30 09:06:56');
-INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (2, 'pohjataht', 'Aurik Põhjatäht', '1912. aastal tormis lekkima hakanud reisiaurik, mille illuminaatorite taga on säilinud salongide sisustus.', 'Põhjatäht vedas reisijaid Tallinna ja Helsingi vahel, kuni 1912. aasta novembritormis tekkis kerre leke. Kõik 46 reisijat päästeti, kuid laev vajus Soome lahe keskel 86 meetri sügavusele, kus see püstiasendis tänini seisab.
-
-See on meie algajasõbralikem ekspeditsioon: lühike laskumine, rahulik hoovus ja hea nähtavus. Vaatleme laeva aurumasinat, kaptenisilda ja salongide illuminaatoreid ning aitame kaardistada kere korrosiooni muutusi.', 'laanemeri', 'Soome laht', '59°48′ N, 24°41′ E', 86, 1, 640, '2027-06-05', 6, 4, 4.8, 214, '5 °C', '6–10 m', 'Reisiaurik', '1912', '52 m', '2016', '[["08:00","Kogunemine Tallinna Vanasadamas"],["09:30","Sõit uurimislaevaga vraki kohale"],["10:30","Laskumine ja 2 tundi vraki juures"],["13:00","Lõuna ja andmete ülevaade"],["15:30","Tagasi sadamas"]]', '["Koht allveelaevas (2,5 h vee all)","Transport uurimislaevaga","Lõuna ja kohv","Fotod ja videod sukeldumisest"]', 0, 1, '2026-11-12 12:00:00', '2026-11-30 09:06:56');
-INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (3, 'jaalind', 'Parklaev Jäälind', '1897. aasta polaarekspeditsiooni laev, mis puhkab Svalbardi jää all püstiste mastidega.', 'Jäälind lahkus 1897. aastal Tromsøst, et jõuda põhjapoolusele lähemale kui ükski laev enne teda. Jää surus kere puruks ja meeskond jõudis paatidega rannikule, kuid laev vajus 310 meetri sügavusele, kus jääkülm vesi on hoidnud alles mastid, raad ja isegi laevakella.
-
-Neljapäevane ekspeditsioon algab Longyearbyenist. Iga päev teeb rühm ühe laskumise jäälae alla, kus päikesevalgus paistab läbi jää türkiissinisena. Õhtuti analüüsime koos teadlastega sonariandmeid ja koostame vrakist täpse kaardi.', 'arktika', 'Svalbard', '78°14′ N, 15°38′ E', 310, 4, 7400, '2027-07-12', 6, 3, 5, 47, '−1 °C', '15–20 m', 'Kolmemastiline parklaev', '1897', '47 m', '2019', '[["1. päev","Saabumine Longyearbyeni, ohutus- ja külmakoolitus"],["2. päev","Esimene laskumine ja vraki ülevaatus"],["3. päev","Taglase ja tekiehitiste skaneerimine"],["4. päev","Viimane laskumine ja kokkuvõte"]]', '["3 laskumist allveelaevaga","Majutus uurimislaeval","Kõik toidukorrad","Polaarvarustus ja termokostüüm","Isiklik 3D-mudel vrakist"]', 1, 1, '2026-09-18 12:00:00', '2026-11-30 09:06:56');
-INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (4, 'polaris', 'Polaris Meridian', '1961. aasta tormis uppunud kaubalaev, mille lastiruumid on siiani avastamata.', 'Kaubalaev Polaris Meridian vedas puitu ja masinaosi Bergenist Reykjavíki, kui 1961. aasta jaanuaritormis lasti kinnitused purunesid. Meeskond päästeti naaberlaevale, laev aga vajus Norra meres 1240 meetri sügavusele.
-
-Sellele sügavusele ei ulatu ükski päikesekiir. Meie allveelaeva prožektorid on ainsad valgusallikad, mida see vrakk on 65 aasta jooksul näinud. Ekspeditsiooni eesmärk on kaardistada laeva lastiruumid ja jälgida, kuidas süvamere elustik on vraki asustanud.', 'atlandi', 'Norra meri', '63°02′ N, 3°55′ E', 1240, 3, 12900, '2027-08-09', 4, 4, 4.9, 31, '−0,8 °C', 'prožektori valgusvihk', 'Kaubalaev', '1961', '98 m', '2024', '[["1. päev","Väljasõit Ålesundist, instruktaaž"],["2. päev","Laskumine (90 min) ja 3 tundi vraki juures"],["3. päev","Andmete analüüs ja tagasisõit"]]', '["1 süvalaskumine (kokku 6 h)","Majutus uurimislaeval","Kõik toidukorrad","Süvamere bioloogi loeng","Sukeldumistunnistus"]', 0, 1, '2026-11-20 12:00:00', '2026-11-30 09:06:56');
-INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (5, 'kuristiku-kroon', 'Kuristiku kroon', 'Hüdrotermaalsete allikate väli 6100 meetri sügavusel ja selle keskel lebav 1970. aastate batüskaaf.', 'Kuristiku krooniks nimetatakse Filipiini süviku nõlval asuvat mustade suitsetajate välja, mille ümber elab terve ökosüsteem torujaid usse, krabisid ja kalu. 1974. aastal kaotati siin kontroll mehitamata uurimisbatüskaafi Kroon üle ning see on sestpeale lebanud otse allikate kõrval.
-
-See on meie sügavaim ja kõige erilisem ekspeditsioon. Laskumine kestab üle kahe tunni ning korraga osaleb ainult kaks külalist. Iga sukeldumine annab teadlastele haruldasi andmeid elu kohta äärmuslikes tingimustes.', 'vaikne', 'Filipiini süvik', '10°19′ N, 126°40′ E', 6100, 6, 24900, '2027-09-03', 2, 0, 5, 12, '2 °C', 'prožektori valgusvihk', 'Batüskaaf', '1974', '15 m', '2022', '[["1.–2. päev","Saabumine, tervisekontroll ja simulaatoriõpe"],["3. päev","Esimene süvalaskumine"],["4. päev","Puhkepäev ja andmete analüüs"],["5. päev","Teine süvalaskumine"],["6. päev","Kokkuvõte ja tagasisõit"]]', '["2 süvalaskumist","Majutus uurimislaeval","Tervisekontroll","Simulaatoriõpe","Isiklik dokumentaalvideo"]', 1, 1, '2026-08-30 12:00:00', '2026-11-30 09:06:56');
-INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (6, 'amfoorad', 'Amfooride laev', 'Kaks tuhat aastat vana Rooma kaubalaev, mille lastist on säilinud üle 300 savikannu.', 'Rooma kaubalaev uppus umbes 60. aastal pKr Kreeta lõunarannikul. Puidust kere on ammu lagunenud, kuid 62 meetri sügavusel liival lebab endiselt kuhi amfoore — savikannusid, milles veeti veini ja oliiviõli üle kogu Vahemere.
-
-Hele ja soe vesi teeb sellest kõige värvikama ekspeditsiooni. Kahe päeva jooksul teeme kaks laskumist, loendame ja kaardistame amfoore ning aitame arheoloogidel mõista, kust laev teele asus. Esemeid me pinnale ei too — vrakk jääb kaitstud mälestiseks.', 'vahemeri', 'Kreeta', '34°58′ N, 24°45′ E', 62, 2, 1450, '2027-10-02', 6, 6, 4.8, 96, '19 °C', '20–30 m', 'Rooma kaubalaev', '≈ 60 pKr', '≈ 20 m', '2018', '[["1. päev","Kogunemine Chania sadamas, instruktaaž ja esimene laskumine"],["2. päev","Teine laskumine ja arheoloogi loeng"]]', '["2 laskumist allveelaevaga","1 öö hotellis","Lõunad uurimislaeval","Arheoloogi loeng","Fotod ja videod"]', 1, 1, '2026-11-25 12:00:00', '2026-11-30 09:06:56');
+INSERT INTO "users" ("id", "email", "name", "password_hash", "role", "created_at") VALUES (1, 'admin@nautilus-uurimisjaam.ee', 'Administraator', '$2b$12$6y9sGMLT.inwtxxNf60tVuBvYOrYkhVamxYKYLsYP3O1AW0hGJJJ6', 'admin', '2026-12-07 07:42:42');
 
 CREATE TABLE expedition_images (               -- pildid (1 ekspeditsioon : mitu pilti)
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -73,24 +25,24 @@ CREATE TABLE expedition_images (               -- pildid (1 ekspeditsioon : mitu
   alt           TEXT    NOT NULL DEFAULT '',
   position      INTEGER NOT NULL DEFAULT 0
 );
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (1, 1, 'exp-hobelovi-1', 'static', '', 0);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (2, 1, 'exp-hobelovi-2', 'static', '', 1);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (3, 1, 'sonar-hobelovi', 'static', '', 2);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (4, 2, 'exp-pohjataht-1', 'static', '', 0);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (5, 2, 'exp-pohjataht-2', 'static', '', 1);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (6, 2, 'sonar-pohjataht', 'static', '', 2);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (7, 3, 'exp-jaalind-1', 'static', '', 0);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (8, 3, 'exp-jaalind-2', 'static', '', 1);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (9, 3, 'sonar-jaalind', 'static', '', 2);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (10, 4, 'exp-polaris-1', 'static', '', 0);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (11, 4, 'exp-polaris-2', 'static', '', 1);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (12, 4, 'sonar-polaris', 'static', '', 2);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (13, 5, 'exp-kuristiku-kroon-1', 'static', '', 0);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (14, 5, 'exp-kuristiku-kroon-2', 'static', '', 1);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (15, 5, 'sonar-kuristiku-kroon', 'static', '', 2);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (16, 6, 'exp-amfoorad-1', 'static', '', 0);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (17, 6, 'exp-amfoorad-2', 'static', '', 1);
-INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (18, 6, 'sonar-amfoorad', 'static', '', 2);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (1, 1, 'scan-silver-lion-1', 'static', '', 0);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (2, 1, 'scan-silver-lion-2', 'static', '', 1);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (3, 1, 'sonar-silver-lion', 'static', '', 2);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (4, 2, 'scan-northern-star-1', 'static', '', 0);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (5, 2, 'scan-northern-star-2', 'static', '', 1);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (6, 2, 'sonar-northern-star', 'static', '', 2);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (7, 3, 'scan-ice-bird-1', 'static', '', 0);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (8, 3, 'scan-ice-bird-2', 'static', '', 1);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (9, 3, 'sonar-ice-bird', 'static', '', 2);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (10, 4, 'scan-polaris-meridian-1', 'static', '', 0);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (11, 4, 'scan-polaris-meridian-2', 'static', '', 1);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (12, 4, 'sonar-polaris-meridian', 'static', '', 2);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (13, 5, 'scan-abyss-crown-1', 'static', '', 0);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (14, 5, 'scan-abyss-crown-2', 'static', '', 1);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (15, 5, 'sonar-abyss-crown', 'static', '', 2);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (16, 6, 'scan-amphora-wreck-1', 'static', '', 0);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (17, 6, 'scan-amphora-wreck-2', 'static', '', 1);
+INSERT INTO "expedition_images" ("id", "expedition_id", "base_name", "source", "alt", "position") VALUES (18, 6, 'sonar-amphora-wreck', 'static', '', 2);
 
 CREATE TABLE events (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -101,12 +53,12 @@ CREATE TABLE events (
   status_label TEXT NOT NULL,
   href         TEXT
 );
-INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (1, '2026-12-10', 'Avalik loeng „Läänemere vrakkide saladused”', 'Nautiluse külastuskeskus, Tallinn', 'news', 'Tasuta', NULL);
-INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (2, '2027-01-15', '2027. aasta hooaja registreerimine algab', 'Veebis', 'news', 'Uudis', NULL);
-INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (3, '2027-02-20', 'Polaris Meridiani 3D-mudel avalikustatakse', 'Veebis', 'news', 'Uudis', NULL);
-INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (4, '2027-05-15', 'Ekspeditsioon: Hõbelõvi galeon', 'Läänemeri', 'few', 'Viimased kohad', '/ekspeditsioonid/hobelovi');
-INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (5, '2027-06-05', 'Ekspeditsioon: Aurik Põhjatäht', 'Soome laht', 'free', 'Kohti vaba', '/ekspeditsioonid/pohjataht');
-INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (6, '2027-09-03', 'Ekspeditsioon: Kuristiku kroon', 'Vaikne ookean', 'sold', 'Välja müüdud', '/ekspeditsioonid/kuristiku-kroon');
+INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (1, '2026-12-10', 'Public lecture: secrets of the Baltic wrecks', 'Nautilus visitor centre, Tallinn', 'news', 'Free', NULL);
+INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (2, '2027-01-15', 'Booking opens for the 2027 season', 'Online', 'news', 'News', NULL);
+INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (3, '2027-02-20', 'Polaris Meridian 3D model goes public', 'Online', 'news', 'News', NULL);
+INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (4, '2027-05-15', 'Expedition: The Silver Lion', 'Baltic Sea', 'few', 'Last seats', '/expeditions/silver-lion');
+INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (5, '2027-06-05', 'Expedition: SS Northern Star', 'Gulf of Finland', 'free', 'Open', '/expeditions/northern-star');
+INSERT INTO "events" ("id", "date", "title", "place", "status", "status_label", "href") VALUES (6, '2027-09-03', 'Expedition: The Abyss Crown', 'Pacific Ocean', 'sold', 'Sold out', '/expeditions/abyss-crown');
 
 CREATE TABLE contact_messages (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -143,7 +95,56 @@ CREATE TABLE sessions (
   sess    TEXT    NOT NULL,
   expires INTEGER NOT NULL
 );
+
+CREATE TABLE "expeditions" (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug          TEXT    NOT NULL UNIQUE,
+  name          TEXT    NOT NULL,
+  tagline       TEXT    NOT NULL DEFAULT '',
+  description   TEXT    NOT NULL,
+  region        TEXT    NOT NULL CHECK (region IN ('baltic', 'arctic', 'atlantic', 'pacific', 'mediterranean')),
+  place         TEXT    NOT NULL,
+  coords        TEXT    NOT NULL DEFAULT '',
+  depth_m       INTEGER NOT NULL CHECK (depth_m BETWEEN 1 AND 11000),
+  duration_days INTEGER NOT NULL CHECK (duration_days BETWEEN 1 AND 30),
+  price_eur     INTEGER NOT NULL CHECK (price_eur >= 0),
+  start_date    TEXT    NOT NULL,
+  seats         INTEGER NOT NULL DEFAULT 6 CHECK (seats BETWEEN 1 AND 50),
+  seats_left    INTEGER NOT NULL DEFAULT 6 CHECK (seats_left >= 0),
+  rating        REAL    NOT NULL DEFAULT 5.0,
+  reviews       INTEGER NOT NULL DEFAULT 0,
+  temperature   TEXT    NOT NULL DEFAULT '',
+  visibility    TEXT    NOT NULL DEFAULT '',
+  wreck_type    TEXT    NOT NULL DEFAULT '',
+  wreck_sank    TEXT    NOT NULL DEFAULT '',
+  wreck_length  TEXT    NOT NULL DEFAULT '',
+  wreck_found   TEXT    NOT NULL DEFAULT '',
+  program_json  TEXT    NOT NULL DEFAULT '[]',
+  included_json TEXT    NOT NULL DEFAULT '[]',
+  is_popular    INTEGER NOT NULL DEFAULT 0,
+  is_published  INTEGER NOT NULL DEFAULT 1,
+  created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
+  updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (1, 'silver-lion', 'The Silver Lion', 'A 17th-century merchant galleon the cold, brackish Baltic has kept untouched for 370 years.', 'The Silver Lion was a Dutch-built galleon that went down in an autumn storm in 1654, bound from Stockholm to Amsterdam. The Baltic is too fresh for shipworms, so her oak hull, carved stern and even parts of the rigging survive almost as they were built.
+
+Three guests descend with our pilot to 118 metres, circle the wreck and watch our ROV scan the hull into a centimetre-accurate 3D model. The data collected on your dive goes straight into the open Baltic wreck archive.', 'baltic', 'Gotland Deep', '57°41′ N, 19°02′ E', 118, 1, 890, '2027-05-15', 6, 2, 4.9, 128, '4 °C', '8–12 m', 'Dutch galleon', '1654', '34 m', '2021', '[["07:30","Muster at Visby harbour, safety briefing"],["09:00","Descent in the submersible (about 25 minutes)"],["09:30","2.5 hours at the wreck while the ROV scans"],["12:30","Ascent and lunch on the research vessel"],["14:00","First look at the 3D model with the science team"]]', '["A seat in the submersible (3 h underwater)","Safety training and gear","Lunch on the research vessel","Your own copy of the 3D scan","Dive certificate"]', 1, 1, '2026-10-02 12:00:00', '2026-12-07 07:42:42');
+INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (2, 'northern-star', 'SS Northern Star', 'A 1912 passenger steamer that sank upright — the saloon furniture is still behind her portholes.', 'Northern Star carried passengers between Tallinn and Helsinki until a November storm in 1912 opened a leak in her hull. All 46 passengers were rescued, and the ship settled upright on the floor of the Gulf of Finland, 86 metres down.
+
+This is our most beginner-friendly dive: a short descent, gentle current and good visibility. We look at the engine, the bridge and the saloon portholes, and help map how the hull is corroding year by year.', 'baltic', 'Gulf of Finland', '59°48′ N, 24°41′ E', 86, 1, 640, '2027-06-05', 6, 4, 4.8, 214, '5 °C', '6–10 m', 'Passenger steamer', '1912', '52 m', '2016', '[["08:00","Muster at Tallinn Old Harbour"],["09:30","Transit on the research vessel"],["10:30","Descent and two hours at the wreck"],["13:00","Lunch and data review"],["15:30","Back in harbour"]]', '["A seat in the submersible (2.5 h underwater)","Research vessel transfer","Lunch and coffee","Photos and video of your dive"]', 0, 1, '2026-11-12 12:00:00', '2026-12-07 07:42:42');
+INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (3, 'ice-bird', 'The Ice Bird', 'A polar barque from 1897, resting under the Svalbard ice with all three masts still standing.', 'The Ice Bird left Tromsø in 1897 to sail closer to the North Pole than any ship before her. The pack ice crushed her hull; the crew reached the coast in open boats, and the ship sank to 310 metres, where near-freezing water has kept her masts, yards and even the ship’s bell.
+
+Four days out of Longyearbyen. Each day the group makes one descent beneath the ice ceiling, where sunlight filters down turquoise. In the evenings we work through the sonar data with the scientists and draw up an exact map of the wreck.', 'arctic', 'Svalbard', '78°14′ N, 15°38′ E', 310, 4, 7400, '2027-07-12', 6, 3, 5, 47, '−1 °C', '15–20 m', 'Three-masted barque', '1897', '47 m', '2019', '[["Day 1","Arrival in Longyearbyen, safety and cold-water training"],["Day 2","First descent and survey of the wreck"],["Day 3","Scanning the rigging and deck structures"],["Day 4","Final descent and debrief"]]', '["3 descents in the submersible","Berth on the research vessel","All meals","Polar gear and thermal suit","Your own 3D model of the wreck"]', 1, 1, '2026-09-18 12:00:00', '2026-12-07 07:42:42');
+INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (4, 'polaris-meridian', 'Polaris Meridian', 'A freighter lost in a 1961 storm. Her cargo holds have never been seen.', 'The freighter Polaris Meridian was carrying timber and machine parts from Bergen to Reykjavík when her cargo broke loose in a January storm in 1961. The crew was taken off by a nearby ship; the freighter sank to 1,240 metres in the Norwegian Sea.
+
+No sunlight reaches this depth. Our floodlights are the only light this wreck has seen in 65 years. The goal of the expedition is to map the cargo holds and record how deep-sea life has colonised the hull.', 'atlantic', 'Norwegian Sea', '63°02′ N, 3°55′ E', 1240, 3, 12900, '2027-08-09', 4, 4, 4.9, 31, '−0.8 °C', 'floodlight range', 'Cargo ship', '1961', '98 m', '2024', '[["Day 1","Departure from Ålesund, briefing"],["Day 2","90-minute descent and 3 hours at the wreck"],["Day 3","Data analysis and return"]]', '["1 deep descent (6 h in total)","Berth on the research vessel","All meals","Lecture by a deep-sea biologist","Dive certificate"]', 0, 1, '2026-11-20 12:00:00', '2026-12-07 07:42:42');
+INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (5, 'abyss-crown', 'The Abyss Crown', 'A field of hydrothermal vents 6,100 metres down, with a 1970s bathyscaphe lying in the middle.', 'The Abyss Crown is a field of black smokers on the slope of the Philippine Trench, home to a whole ecosystem of tube worms, crabs and fish. In 1974 an uncrewed research bathyscaphe called Crown was lost here; it has rested beside the vents ever since.
+
+This is our deepest and most exceptional expedition. The descent alone takes more than two hours and only two guests go at a time. Every dive gives scientists rare data about life in extreme conditions.', 'pacific', 'Philippine Trench', '10°19′ N, 126°40′ E', 6100, 6, 24900, '2027-09-03', 2, 0, 5, 12, '2 °C', 'floodlight range', 'Bathyscaphe', '1974', '15 m', '2022', '[["Day 1–2","Arrival, medical check and simulator training"],["Day 3","First deep descent"],["Day 4","Rest day and data analysis"],["Day 5","Second deep descent"],["Day 6","Debrief and departure"]]', '["2 deep descents","Berth on the research vessel","Medical check","Simulator training","Your own documentary film"]', 1, 1, '2026-08-30 12:00:00', '2026-12-07 07:42:42');
+INSERT INTO "expeditions" ("id", "slug", "name", "tagline", "description", "region", "place", "coords", "depth_m", "duration_days", "price_eur", "start_date", "seats", "seats_left", "rating", "reviews", "temperature", "visibility", "wreck_type", "wreck_sank", "wreck_length", "wreck_found", "program_json", "included_json", "is_popular", "is_published", "created_at", "updated_at") VALUES (6, 'amphora-wreck', 'The Amphora Wreck', 'A Roman cargo ship two thousand years old — more than 300 clay amphorae still lie where she sank.', 'A Roman merchant ship sank off the south coast of Crete around AD 60. The wooden hull is long gone, but at 62 metres a mound of amphorae still lies on the sand — the clay jars that carried wine and olive oil across the whole Mediterranean.
+
+Clear, warm water makes this our most colourful expedition. Over two days we make two descents, count and map the amphorae and help archaeologists work out where the ship sailed from. Nothing is brought to the surface — the wreck stays a protected monument.', 'mediterranean', 'Crete', '34°58′ N, 24°45′ E', 62, 2, 1450, '2027-10-02', 6, 6, 4.8, 96, '19 °C', '20–30 m', 'Roman merchant ship', 'c. AD 60', 'c. 20 m', '2018', '[["Day 1","Muster at Chania harbour, briefing and first descent"],["Day 2","Second descent and a talk by the archaeologist"]]', '["2 descents in the submersible","1 night in a hotel","Lunches on the research vessel","Talk by an archaeologist","Photos and video"]', 1, 1, '2026-11-25 12:00:00', '2026-12-07 07:42:42');
+CREATE INDEX idx_images_expedition ON expedition_images (expedition_id, position);
 CREATE INDEX idx_expeditions_region ON expeditions (region);
 CREATE INDEX idx_expeditions_date ON expeditions (start_date);
-CREATE INDEX idx_images_expedition ON expedition_images (expedition_id, position);
 COMMIT;

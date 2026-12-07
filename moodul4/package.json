@@ -2,7 +2,7 @@
   "name": "nautilus-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Nautilus — süvamere uurimisjaam. Moodul 4: custom back-end (Node.js, Express, SQLite).",
+  "description": "Nautilus deep-sea research station. Module 4: custom back-end (Node.js, Express, SQLite).",
   "type": "module",
   "engines": {
     "node": ">=22.13"
